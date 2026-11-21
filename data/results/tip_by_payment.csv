@@ -1,0 +1,12 @@
+service,year,payment,trips,avg_tip_pct
+green,2024,Cash,14944,0.0
+green,2024,Credit card,34094,22.7828
+green,2024,Dispute,48,0.0
+green,2024,No charge,149,0.1712
+green,2024,Other,3228,11.2368
+green,2024,Unknown,1,0.0
+yellow,2024,Cash,414203,0.001
+yellow,2024,Credit card,2272390,25.6681
+yellow,2024,Dispute,21341,0.0312
+yellow,2024,Flex fare,114355,9.1185
+yellow,2024,No charge,9518,0.0397

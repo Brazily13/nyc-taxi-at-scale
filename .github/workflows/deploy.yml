@@ -1,0 +1,69 @@
+name: Deploy
+
+# Builds the API image, deploys it to Cloud Run, deploys the front end to Firebase Hosting,
+# then smoke-tests the live URL. Skipped until the GCP variables exist in the repo settings.
+on:
+  push:
+    branches: [main]
+    paths: ["api/**", "web/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # keyless auth to GCP (Workload Identity Federation)
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ vars.GCP_PROJECT_ID }}
+  REGION: ${{ vars.GCP_REGION }}
+  SERVICE: nyc-taxi-api
+
+jobs:
+  deploy:
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOYER_SA }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and push API image
+        run: |
+          IMAGE="$REGION-docker.pkg.dev/$PROJECT/nyc-taxi/api:${GITHUB_SHA::12}"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -f api/Dockerfile -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloud Run
+        run: gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --quiet
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Deploy front end to Firebase Hosting
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund
+          npx firebase target:apply hosting app "${{ vars.HOSTING_SITE }}" --project "$PROJECT"
+          npx firebase deploy --only hosting:app --project "$PROJECT" --non-interactive
+
+      - name: Smoke test the live site
+        run: |
+          URL="https://${{ vars.HOSTING_SITE }}.web.app"
+          sleep 10
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/")" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/health")" = 200
+          # Security: data endpoints must refuse requests without a login token
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/meta")" = 401
+          echo "Live at $URL"

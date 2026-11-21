@@ -1,0 +1,12 @@
+{
+  "name": "nyc-taxi-web",
+  "private": true,
+  "description": "Static front end + Firebase tooling (Auth emulator locally, Hosting deploy in CI).",
+  "scripts": {
+    "emulator": "firebase emulators:start --only auth --project demo-nyc-taxi",
+    "deploy": "firebase deploy --only hosting --non-interactive"
+  },
+  "devDependencies": {
+    "firebase-tools": "13.29.1"
+  }
+}

@@ -1,0 +1,3 @@
+service,company,year,month,trips,avg_fare,avg_distance_mi,avg_duration_min,total_revenue
+green,Green taxi,2024,1,52464,16.3681,2.7338,13.93,1154118.06
+yellow,Yellow taxi,2024,1,2831807,18.1434,3.2412,14.9322,7.631312334E7

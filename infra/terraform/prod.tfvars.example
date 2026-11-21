@@ -1,0 +1,8 @@
+# Copy to prod.tfvars (git-ignored) and fill in.
+project_id         = "your-project-id"
+region             = "us-central1"
+data_bucket        = "your-project-id-tlc-data"
+alert_email        = "team-alerts@example.com"
+github_repo        = "your-github-user/nyc-taxi-at-scale"
+billing_account_id = "" # e.g. 0123AB-4567CD-89EF01 to create the $20 budget alert
+api_min_instances  = 0  # set to 1 on demo day

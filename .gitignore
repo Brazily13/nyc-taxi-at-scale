@@ -1,0 +1,38 @@
+# Python / Spark
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# data: raw + curated are big and re-downloadable; data/results/*.csv IS committed (small)
+data/raw/
+data/curated/
+data/local_out/
+data/mr/
+
+# local tools (JDK, terraform binary)
+.tools/
+
+# secrets / local config
+config.env
+*.tfvars
+!*.tfvars.example
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl.bak
+
+# web
+web/node_modules/
+web/.firebase/
+web/.firebaserc
+*-debug.log
+firebase-debug*.log
+
+# misc
+report/logs/
+report/runs/
+.DS_Store

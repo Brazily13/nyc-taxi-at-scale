@@ -1,0 +1,3 @@
+service,year,month,total_rows,valid_rows,missing_timestamp,pickup_outside_file_month,bad_duration,bad_distance,bad_speed,negative_fare,bad_zone
+green,2024,1,56551,52464,0,2,1818,1909,10,56,292
+yellow,2024,1,2964624,2831807,0,18,36893,36256,102,31930,27618

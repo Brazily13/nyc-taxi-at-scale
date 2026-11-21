@@ -1,0 +1,3 @@
+service,year,month,trips,avg_speed_mph,avg_duration_min
+green,2024,1,30007,10.8838,12.0416
+yellow,2024,1,2416590,9.6601,11.9277

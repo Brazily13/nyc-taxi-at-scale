@@ -1,0 +1,7 @@
+service,year,month,airport,trips,avg_fare
+green,2024,1,EWR,20,98.9025
+green,2024,1,JFK,430,51.5438
+green,2024,1,LGA,1247,23.5483
+yellow,2024,1,EWR,6409,90.7894
+yellow,2024,1,JFK,154554,62.4023
+yellow,2024,1,LGA,112063,41.8392

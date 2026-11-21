@@ -1,0 +1,68 @@
+name: Data pipeline (Dataproc)
+
+# Manual button: runs the Spark pipeline on an ephemeral Dataproc cluster,
+# loads the results into BigQuery (the app updates automatically) and validates them.
+on:
+  workflow_dispatch:
+    inputs:
+      cluster:
+        description: "Cluster size: S (4 vCPU), M (6), L (8)"
+        default: L
+        type: choice
+        options: [S, M, L]
+      years:
+        description: "Years to process, e.g. 2019-2026"
+        default: "2019-2026"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  pipeline:
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOYER_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas pyarrow
+
+      - name: Write config.env from repository variables
+        run: |
+          cat > config.env <<EOF
+          PROJECT_ID=${{ vars.GCP_PROJECT_ID }}
+          REGION=${{ vars.GCP_REGION }}
+          BUCKET=${{ vars.GCP_BUCKET }}
+          IMAGE_VERSION=2.2-debian12
+          DATAPROC_SA=${{ vars.DATAPROC_SA }}
+          DATAPROC_SUBNET=${{ vars.DATAPROC_SUBNET }}
+          BQ_DATASET=${{ vars.GCP_PROJECT_ID }}.tlc
+          EOF
+
+      - name: Run Spark pipeline (cluster is created and deleted automatically)
+        run: infra/run_pipeline.sh "${{ inputs.cluster }}" "${{ inputs.years }}"
+
+      - name: Load results into BigQuery
+        run: tools/load_bigquery.sh
+
+      - name: Validate results
+        run: |
+          mkdir -p data/results
+          gcloud storage cp "gs://${{ vars.GCP_BUCKET }}/results/*.csv" data/results/
+          python validation/check_results.py --results data/results
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-and-benchmarks
+          path: |
+            data/results/
+            report/benchmarks.csv
+            report/runs/

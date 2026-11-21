@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC Taxi at Scale</title>
+  <meta name="description" content="Validated insights from over a billion NYC taxi and rideshare trips, processed with Spark on Google Cloud.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="login hidden" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="brand">🚕</div>
+      <h1 id="login-title">NYC Taxi at Scale</h1>
+      <p class="muted">Insights from NYC taxi &amp; rideshare trips, processed with Spark on Google Cloud.</p>
+      <form id="login-form" autocomplete="on">
+        <label>Email <input id="email" type="email" required autocomplete="username"></label>
+        <label>Password <input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+        <div class="row">
+          <button type="submit" class="primary" id="signin-btn">Sign in</button>
+          <button type="button" id="signup-btn">Create account</button>
+        </div>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <p id="env-note" class="muted small"></p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="title"><span class="brand-sm">🚕</span> NYC Taxi at Scale</div>
+      <div class="filters">
+        <label>Year <select id="year"></select></label>
+        <fieldset id="services" class="services"><legend class="sr-only">Services</legend></fieldset>
+      </div>
+      <div class="user"><span id="user-email" class="muted small"></span><button id="signout-btn">Sign out</button></div>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="overview" class="active">Overview</button>
+      <button role="tab" data-tab="demand">Demand</button>
+      <button role="tab" data-tab="geography">Geography</button>
+      <button role="tab" data-tab="money">Money</button>
+      <button role="tab" data-tab="congestion">Congestion</button>
+      <button role="tab" data-tab="quality">Data quality</button>
+      <button role="tab" data-tab="performance">Cloud performance</button>
+    </nav>
+    <main>
+      <section data-panel="overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="chart" id="c-monthly"></div>
+        <div class="chart" id="c-share"></div>
+      </section>
+      <section data-panel="demand" class="hidden">
+        <div class="chart tall" id="c-heatmap"></div>
+        <p class="note">Darker = more pickups. Weekday peaks are the evening rush; Friday and Saturday stay busy late at night.</p>
+      </section>
+      <section data-panel="geography" class="hidden">
+        <div class="chart tall" id="c-zones"></div>
+        <div class="chart" id="c-airports"></div>
+      </section>
+      <section data-panel="money" class="hidden">
+        <div class="grid2"><div class="chart" id="c-fare"></div><div class="chart" id="c-fpm"></div></div>
+        <div class="chart" id="c-tips"></div>
+        <p class="note">Cash tips are not recorded in the data, so cash trips show 0% tips.</p>
+      </section>
+      <section data-panel="congestion" class="hidden">
+        <div class="chart" id="c-manhattan"></div>
+        <div class="chart" id="c-speedhour"></div>
+        <p class="note">Manhattan congestion pricing started on 5 January 2025 (dashed line).</p>
+      </section>
+      <section data-panel="quality" class="hidden">
+        <div class="chart" id="c-reasons"></div>
+        <div class="chart" id="c-rejectrate"></div>
+      </section>
+      <section data-panel="performance" class="hidden">
+        <div class="grid2"><div class="chart" id="c-bench-time"></div><div class="chart" id="c-bench-cost"></div></div>
+        <div id="perf-table"></div>
+      </section>
+      <p id="app-error" class="error" role="alert"></p>
+    </main>
+    <footer class="muted small">Data: NYC Taxi &amp; Limousine Commission trip records · Processed with Apache Spark on Google Cloud Dataproc</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
