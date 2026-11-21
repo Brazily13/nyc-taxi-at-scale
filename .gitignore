@@ -36,3 +36,4 @@ firebase-debug*.log
 report/logs/
 report/runs/
 .DS_Store
+*.crc

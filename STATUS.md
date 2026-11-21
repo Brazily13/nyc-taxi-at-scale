@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-22 01:10 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-22 02:00 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** all data downloaded (21 GB). The **full local Spark run is in progress** (`scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, restarted 2026-11-22 ~01:45 after re-downloading one truncated file; logs in `report/logs/local_clean.log` and `local_aggregate.log`). If it was interrupted, re-run that command. Next: check the dashboard with the full data, then commit `data/results/` + `report/validation_local.txt`.
+> **Where we stopped exactly:** ✅ the full local run is done and validated (1,026,191,174 rows, 219 months, all checks pass). The dashboard shows the full data and everything is pushed. **Next: QA by teammates** (see the QA checklist below) and the report draft. Then cloud day.
 
 ## Done ✅
 
@@ -18,25 +18,41 @@
 | IaC | Terraform for all GCP resources (KMS, GCS, BigQuery, VPC, IAM, WIF, Cloud Run, Firebase, monitoring, alerts, budget); `terraform validate` passes | `infra/terraform/` |
 | CI/CD | `ci.yml` green on GitHub; `deploy.yml` + `pipeline.yml` ready (skip until GCP vars exist) | GitHub Actions |
 | GitHub | Repo [Brazily13/nyc-taxi-at-scale](https://github.com/Brazily13/nyc-taxi-at-scale) (**private**); `gh` CLI installed and logged in | `gh repo view` |
+| Full local run | 1,026,191,174 rows from 219 monthly files processed in **474 s** on a laptop (clean 338 s, aggregate 136 s); 978,888,410 valid (4.61% rejected); validation 7 pass / 0 fail / 1 warning (green-taxi months with >5% rejects, to explain in the report) | `report/validation_local.txt`, `data/results/` |
 | Data | Yellow + Green 2019-01 → 2026-09 (93 months each) + Uber/Lyft 2024-01 → 2026-09 (33 months), 21 GB; Oct–Dec 2026 not published yet | `data/raw/` (not in git) |
 
 ## In progress ⏳
 
-- Full local Spark pipeline on all years (started ~01:20)
+- Nothing running.
 
 ## Not committed yet 📝
 
-- Nothing: everything is pushed (latest commit `f12a8f9`: STATUS.md + plan checklists + GitHub Actions version bump).
+- Nothing: everything is pushed to `main` (see `git log`).
+
+## Headline findings (for the report and demo)
+
+- **COVID:** yellow-taxi trips in April 2020 were **96.9% below** April 2019; yearly yellow trips fell from 82.2M (2019) to 23.8M (2020) and had only recovered to 43.7M by 2025.
+- **Market share 2025:** Uber 60.6%, Lyft 23.4%, Yellow taxi 15.8%, Green taxi 0.2%.
+- **Tips:** yellow credit-card tips average **25.3%** of the fare; cash tips are not recorded (≈0%).
+- **Congestion pricing (from 5 Jan 2025):** average speed of trips inside Manhattan, Jan–Jun 2024 → 2025: yellow 9.43 → 9.50 mph (+0.8%), Uber/Lyft 10.04 → 10.08 mph (+0.4%). Only a small change *at borough level*. Honest caveat for the report: the charge zone is Manhattan below 60th St, and our metric covers all of Manhattan.
+- **Busiest yellow pickup zones:** Upper East Side South (237), Midtown Center (161), Upper East Side North (236), JFK (132).
+
+## QA checklist (teammates)
+
+- [ ] Fresh clone → follow README §1 → tests pass, `scripts/dev.sh` works
+- [ ] Create account, sign in, sign out; wrong password and short password show friendly errors
+- [ ] Every tab, every year in the dropdown, every service checkbox combination (including none)
+- [ ] Phone-width layout (browser dev tools)
+- [ ] `curl -i localhost:8000/api/meta` returns 401
+- [ ] `scripts/loadtest.sh` runs and produces the HTML report
 
 ## Next steps (in order)
 
-1. **Full local pipeline:** `scripts/run_local_pipeline.sh` → `data/results/*.csv` + `report/validation_local.txt`
-2. Check the dashboard with the full data (all 7 tabs; COVID drop and congestion-pricing charts)
-3. Commit + push; confirm CI green
-4. **QA (teammates):** run the app locally, try every tab and filter, try logging in with wrong passwords, report bugs
-5. Report draft: sections 1–5 (problem, architecture diagram, service/deployment model, pipeline + validation, security)
-6. **Cloud day:** create GCP account → bootstrap → `terraform apply` → upload data → run pipeline workflow → deploy workflow → live URL → cloud load test + alert email → screenshots → Pricing Calculator
-7. Report final + 2 timed demo rehearsals
+1. Commit + push; confirm CI green ✅
+2. **QA (teammates):** run the app locally, try every tab and filter, try logging in with wrong passwords, report bugs
+3. Report draft: sections 1–5 (problem, architecture diagram, service/deployment model, pipeline + validation, security)
+4. **Cloud day:** create GCP account → bootstrap → `terraform apply` → upload data → run pipeline workflow → deploy workflow → live URL → cloud load test + alert email → screenshots → Pricing Calculator
+5. Report final + 2 timed demo rehearsals
 
 ## Before submission checklist
 
@@ -56,3 +72,5 @@
 | 2026-11-22 | Yellow + Green data downloaded; Uber/Lyft download in progress |
 | 2026-11-22 01:38 | All 219 monthly files downloaded (21 GB); first full Spark run failed in 3 s: `fhvhv_tripdata_2026-07.parquet` was truncated by a dropped connection |
 | 2026-11-22 01:45 | Fixed `ingest/download_tlc.sh` (retries until the Parquet `PAR1` footer is present); checked all 219 files (only that one bad); re-downloaded it; full Spark run restarted |
+| 2026-11-22 01:50 | Full run done: 1.03B rows in 474 s; all validation checks pass; findings recorded |
+| 2026-11-22 02:00 | Dashboard fixes: Uber colour readable in dark mode; market share starts at first month with all services; front-end files always revalidated (no stale JS after deploys) |

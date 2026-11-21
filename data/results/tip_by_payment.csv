@@ -1,12 +1,95 @@
 service,year,payment,trips,avg_tip_pct
-green,2024,Cash,14944,0.0
-green,2024,Credit card,34094,22.7828
-green,2024,Dispute,48,0.0
-green,2024,No charge,149,0.1712
-green,2024,Other,3228,11.2368
-green,2024,Unknown,1,0.0
-yellow,2024,Cash,414203,0.001
-yellow,2024,Credit card,2272390,25.6681
-yellow,2024,Dispute,21341,0.0312
-yellow,2024,Flex fare,114355,9.1185
-yellow,2024,No charge,9518,0.0397
+green,2019,Cash,2283209,6.0E-4
+green,2019,Credit card,3091675,16.1198
+green,2019,Dispute,6352,0.0251
+green,2019,No charge,10951,0.0158
+green,2019,Other,643818,0.0151
+green,2019,Unknown,150,0.0
+green,2020,Cash,508312,3.0E-4
+green,2020,Credit card,607908,20.3444
+green,2020,Dispute,957,0.0
+green,2020,No charge,2756,0.0205
+green,2020,Other,518185,6.2739
+green,2020,Unknown,36,0.0
+green,2021,Cash,243499,0.0
+green,2021,Credit card,359240,20.1581
+green,2021,Dispute,521,0.0
+green,2021,No charge,1291,0.0
+green,2021,Other,401732,3.2974
+green,2021,Unknown,4,0.0
+green,2022,Cash,250839,1.0E-4
+green,2022,Credit card,431591,23.2041
+green,2022,Dispute,499,0.0368
+green,2022,No charge,1304,0.0164
+green,2022,Other,86974,17.6849
+green,2022,Unknown,5,0.0
+green,2023,Cash,228317,3.0E-4
+green,2023,Credit card,447786,22.097
+green,2023,Dispute,586,0.0
+green,2023,No charge,1972,0.008
+green,2023,Other,52385,13.1868
+green,2023,Unknown,9,0.0
+green,2024,Cash,164190,3.0E-4
+green,2024,Credit card,421392,22.3614
+green,2024,Dispute,459,0.0935
+green,2024,No charge,1369,0.0382
+green,2024,Other,23297,15.0687
+green,2024,Unknown,17,0.0
+green,2025,Cash,121496,8.0E-4
+green,2025,Credit card,380912,22.502
+green,2025,Dispute,371,0.0
+green,2025,No charge,1041,0.0
+green,2025,Other,45882,6.5813
+green,2025,Unknown,11,0.0
+green,2026,Cash,68263,0.0
+green,2026,Credit card,234911,22.9034
+green,2026,Dispute,240,0.0
+green,2026,No charge,526,0.0586
+green,2026,Other,55437,2.9858
+yellow,2019,Cash,22119407,0.0025
+yellow,2019,Credit card,59311444,25.3193
+yellow,2019,Dispute,93844,0.0268
+yellow,2019,Flex fare,427568,0.0715
+yellow,2019,No charge,280431,0.0183
+yellow,2019,Unknown,1,20.0
+yellow,2020,Cash,5931283,0.0018
+yellow,2020,Credit card,17041176,26.4676
+yellow,2020,Dispute,32023,0.0274
+yellow,2020,Flex fare,741390,9.6707
+yellow,2020,No charge,87735,0.0249
+yellow,2020,Unknown,1,0.0
+yellow,2021,Cash,6382082,0.0012
+yellow,2021,Credit card,21923662,26.5998
+yellow,2021,Dispute,37723,0.0079
+yellow,2021,Flex fare,1314128,13.2089
+yellow,2021,No charge,86753,0.0092
+yellow,2021,Unknown,1,0.0
+yellow,2022,Cash,7355355,0.0027
+yellow,2022,Credit card,29243116,26.3664
+yellow,2022,Dispute,78428,0.1322
+yellow,2022,Flex fare,1222415,21.2714
+yellow,2022,No charge,99386,0.0392
+yellow,2022,Unknown,1,0.0
+yellow,2023,Cash,6042288,0.0018
+yellow,2023,Credit card,29112293,25.0787
+yellow,2023,Dispute,227030,0.146
+yellow,2023,Flex fare,992926,16.579
+yellow,2023,No charge,120850,0.0962
+yellow,2023,Unknown,1,
+yellow,2024,Cash,5173185,0.0015
+yellow,2024,Credit card,29830320,25.0208
+yellow,2024,Dispute,363461,0.0636
+yellow,2024,Flex fare,3683675,3.6332
+yellow,2024,No charge,142197,0.0616
+yellow,2025,Cash,4210805,0.0016
+yellow,2025,Credit card,30025089,25.2519
+yellow,2025,Dispute,505948,0.0398
+yellow,2025,Flex fare,8812296,1.7516
+yellow,2025,No charge,148821,0.0768
+yellow,2025,Unknown,1,0.0
+yellow,2026,Cash,2802287,0.0023
+yellow,2026,Credit card,20536238,24.973
+yellow,2026,Dispute,122128,0.0053
+yellow,2026,Flex fare,8085448,1.7143
+yellow,2026,No charge,58709,0.0051
+yellow,2026,Unknown,3,27.2942

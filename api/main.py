@@ -58,6 +58,7 @@ async def security_and_logging(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     if not request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-cache"   # always revalidate, so new deploys show at once
         # Same policy Firebase Hosting sends in production (web/firebase.json), plus the local emulator.
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; script-src 'self' https://www.gstatic.com https://cdn.plot.ly; "
@@ -185,7 +186,7 @@ def meta(user: dict = Depends(current_user)):
 @app.get("/api/monthly")
 def monthly(services=Depends(services_param), user: dict = Depends(current_user)):
     m = _filter(table("monthly_trips"), services)
-    out = m.groupby(["year", "month", "company"], as_index=False).agg(
+    out = m.groupby(["year", "month", "service", "company"], as_index=False).agg(
         trips=("trips", "sum"), avg_fare=("avg_fare", "mean"), revenue=("total_revenue", "sum"))
     out["date"] = out.year.astype(str) + "-" + out.month.map("{:02d}".format)
     return records(out.sort_values(["date", "company"]))

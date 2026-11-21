@@ -1,224 +1,2474 @@
 service,year,pu_borough,pickup_hour,trips,avg_speed_mph
-green,2024,Bronx,0,14,12.2324
-green,2024,Bronx,1,22,16.3131
-green,2024,Bronx,2,4,8.9549
-green,2024,Bronx,3,9,20.4291
-green,2024,Bronx,4,13,14.2583
-green,2024,Bronx,5,9,18.6376
-green,2024,Bronx,6,7,20.6688
-green,2024,Bronx,7,9,13.0796
-green,2024,Bronx,8,30,12.9451
-green,2024,Bronx,9,52,12.6071
-green,2024,Bronx,10,40,12.1585
-green,2024,Bronx,11,44,13.773
-green,2024,Bronx,12,51,12.4793
-green,2024,Bronx,13,63,12.341
-green,2024,Bronx,14,39,11.2112
-green,2024,Bronx,15,36,9.5708
-green,2024,Bronx,16,24,11.2916
-green,2024,Bronx,17,20,9.8131
-green,2024,Bronx,18,23,10.5749
-green,2024,Bronx,19,17,13.2801
-green,2024,Bronx,20,14,13.975
-green,2024,Bronx,21,12,14.9285
-green,2024,Bronx,22,11,11.5197
-green,2024,Bronx,23,15,17.2438
-green,2024,Brooklyn,0,184,14.2842
-green,2024,Brooklyn,1,167,13.7324
-green,2024,Brooklyn,2,140,14.9901
-green,2024,Brooklyn,3,95,16.2254
-green,2024,Brooklyn,4,61,18.2863
-green,2024,Brooklyn,5,32,19.5064
-green,2024,Brooklyn,6,35,17.4255
-green,2024,Brooklyn,7,95,16.7872
-green,2024,Brooklyn,8,187,14.1379
-green,2024,Brooklyn,9,252,12.6675
-green,2024,Brooklyn,10,263,11.697
-green,2024,Brooklyn,11,297,11.5649
-green,2024,Brooklyn,12,331,10.5008
-green,2024,Brooklyn,13,362,10.1901
-green,2024,Brooklyn,14,435,9.5513
-green,2024,Brooklyn,15,443,9.0948
-green,2024,Brooklyn,16,502,8.7309
-green,2024,Brooklyn,17,536,8.7947
-green,2024,Brooklyn,18,585,9.3935
-green,2024,Brooklyn,19,474,9.9351
-green,2024,Brooklyn,20,414,10.8692
-green,2024,Brooklyn,21,357,11.0794
-green,2024,Brooklyn,22,286,13.1162
-green,2024,Brooklyn,23,201,13.4712
-green,2024,Manhattan,0,283,15.0445
-green,2024,Manhattan,1,177,14.7947
-green,2024,Manhattan,2,89,13.5635
-green,2024,Manhattan,3,47,15.7024
-green,2024,Manhattan,4,52,17.6496
-green,2024,Manhattan,5,114,18.8234
-green,2024,Manhattan,6,577,13.5813
-green,2024,Manhattan,7,1660,11.0627
-green,2024,Manhattan,8,1882,10.2754
-green,2024,Manhattan,9,1939,11.0997
-green,2024,Manhattan,10,1921,11.4315
-green,2024,Manhattan,11,1849,11.2837
-green,2024,Manhattan,12,1800,11.2621
-green,2024,Manhattan,13,1903,11.0316
-green,2024,Manhattan,14,2115,10.3856
-green,2024,Manhattan,15,2493,10.1442
-green,2024,Manhattan,16,2544,10.2769
-green,2024,Manhattan,17,2661,10.4731
-green,2024,Manhattan,18,2426,11.1836
-green,2024,Manhattan,19,1892,12.3767
-green,2024,Manhattan,20,1343,12.8766
-green,2024,Manhattan,21,945,13.19
-green,2024,Manhattan,22,662,13.7328
-green,2024,Manhattan,23,489,14.1961
-green,2024,Queens,0,435,12.1893
-green,2024,Queens,1,314,11.3451
-green,2024,Queens,2,236,11.2373
-green,2024,Queens,3,199,12.264
-green,2024,Queens,4,146,14.0079
-green,2024,Queens,5,91,17.6476
-green,2024,Queens,6,128,13.9088
-green,2024,Queens,7,318,12.9342
-green,2024,Queens,8,476,12.3141
-green,2024,Queens,9,525,12.6634
-green,2024,Queens,10,505,13.2936
-green,2024,Queens,11,596,13.9037
-green,2024,Queens,12,612,13.3973
-green,2024,Queens,13,690,12.5112
-green,2024,Queens,14,767,11.3486
-green,2024,Queens,15,884,11.1066
-green,2024,Queens,16,998,10.9293
-green,2024,Queens,17,1148,10.6151
-green,2024,Queens,18,1125,10.964
-green,2024,Queens,19,930,12.0488
-green,2024,Queens,20,671,11.8702
-green,2024,Queens,21,508,12.874
-green,2024,Queens,22,516,12.3826
-green,2024,Queens,23,467,12.2953
+fhvhv,2024,Bronx,0,882710,16.3976
+fhvhv,2024,Bronx,1,588090,16.7707
+fhvhv,2024,Bronx,2,411657,17.513
+fhvhv,2024,Bronx,3,351282,19.1801
+fhvhv,2024,Bronx,4,418785,20.6511
+fhvhv,2024,Bronx,5,598292,19.6327
+fhvhv,2024,Bronx,6,1026622,16.426
+fhvhv,2024,Bronx,7,1635090,13.1058
+fhvhv,2024,Bronx,8,1844823,12.5767
+fhvhv,2024,Bronx,9,1468304,13.6338
+fhvhv,2024,Bronx,10,1245943,13.8128
+fhvhv,2024,Bronx,11,1166371,13.5534
+fhvhv,2024,Bronx,12,1195159,13.1574
+fhvhv,2024,Bronx,13,1276734,12.6999
+fhvhv,2024,Bronx,14,1446012,11.7741
+fhvhv,2024,Bronx,15,1475072,11.3054
+fhvhv,2024,Bronx,16,1480375,11.1534
+fhvhv,2024,Bronx,17,1585225,11.2831
+fhvhv,2024,Bronx,18,1494468,12.3689
+fhvhv,2024,Bronx,19,1389560,13.4927
+fhvhv,2024,Bronx,20,1306226,14.3916
+fhvhv,2024,Bronx,21,1245272,15.0681
+fhvhv,2024,Bronx,22,1232706,15.6706
+fhvhv,2024,Bronx,23,1169826,16.1125
+fhvhv,2024,Brooklyn,0,2441272,13.7795
+fhvhv,2024,Brooklyn,1,1713239,14.419
+fhvhv,2024,Brooklyn,2,1242088,15.1262
+fhvhv,2024,Brooklyn,3,995300,16.7047
+fhvhv,2024,Brooklyn,4,992102,18.8278
+fhvhv,2024,Brooklyn,5,1131700,18.5961
+fhvhv,2024,Brooklyn,6,1706338,15.822
+fhvhv,2024,Brooklyn,7,2560541,12.6459
+fhvhv,2024,Brooklyn,8,3102419,11.4823
+fhvhv,2024,Brooklyn,9,2907230,11.71
+fhvhv,2024,Brooklyn,10,2645562,11.5988
+fhvhv,2024,Brooklyn,11,2574968,11.4136
+fhvhv,2024,Brooklyn,12,2638824,11.1306
+fhvhv,2024,Brooklyn,13,2725658,10.9244
+fhvhv,2024,Brooklyn,14,2971606,10.3017
+fhvhv,2024,Brooklyn,15,3062811,10.023
+fhvhv,2024,Brooklyn,16,3180833,9.889
+fhvhv,2024,Brooklyn,17,3556784,9.9235
+fhvhv,2024,Brooklyn,18,3708241,10.5029
+fhvhv,2024,Brooklyn,19,3582280,11.2461
+fhvhv,2024,Brooklyn,20,3318410,11.8665
+fhvhv,2024,Brooklyn,21,3250544,12.4485
+fhvhv,2024,Brooklyn,22,3372055,12.9264
+fhvhv,2024,Brooklyn,23,3114282,13.2688
+fhvhv,2024,EWR,4,1,21.2308
+fhvhv,2024,EWR,5,4,7.3074
+fhvhv,2024,EWR,6,4,6.883
+fhvhv,2024,EWR,11,1,24.8045
+fhvhv,2024,EWR,12,1,0.0795
+fhvhv,2024,EWR,13,1,1.9856
+fhvhv,2024,EWR,15,2,20.1133
+fhvhv,2024,Manhattan,0,3425380,14.117
+fhvhv,2024,Manhattan,1,2490839,14.8971
+fhvhv,2024,Manhattan,2,1776252,15.7705
+fhvhv,2024,Manhattan,3,1327605,17.7667
+fhvhv,2024,Manhattan,4,1247259,21.5887
+fhvhv,2024,Manhattan,5,1315357,21.8199
+fhvhv,2024,Manhattan,6,2026507,18.0354
+fhvhv,2024,Manhattan,7,3029876,14.2538
+fhvhv,2024,Manhattan,8,3921288,12.0348
+fhvhv,2024,Manhattan,9,3879497,11.7787
+fhvhv,2024,Manhattan,10,3624007,11.6299
+fhvhv,2024,Manhattan,11,3727691,11.2903
+fhvhv,2024,Manhattan,12,3854816,11.1141
+fhvhv,2024,Manhattan,13,3927935,10.9654
+fhvhv,2024,Manhattan,14,4053138,10.5371
+fhvhv,2024,Manhattan,15,4200302,9.952
+fhvhv,2024,Manhattan,16,4419014,9.6141
+fhvhv,2024,Manhattan,17,5109308,9.5533
+fhvhv,2024,Manhattan,18,5625872,10.0165
+fhvhv,2024,Manhattan,19,5517197,10.772
+fhvhv,2024,Manhattan,20,5247316,11.5402
+fhvhv,2024,Manhattan,21,5224902,12.1234
+fhvhv,2024,Manhattan,22,5120107,12.5282
+fhvhv,2024,Manhattan,23,4462919,13.1565
+fhvhv,2024,Queens,0,1564391,19.2804
+fhvhv,2024,Queens,1,1013032,18.9254
+fhvhv,2024,Queens,2,728165,18.9277
+fhvhv,2024,Queens,3,682314,20.012
+fhvhv,2024,Queens,4,861712,20.505
+fhvhv,2024,Queens,5,1066204,19.7165
+fhvhv,2024,Queens,6,1578642,17.2343
+fhvhv,2024,Queens,7,2236333,14.345
+fhvhv,2024,Queens,8,2559832,13.8082
+fhvhv,2024,Queens,9,2300441,14.7969
+fhvhv,2024,Queens,10,2158180,14.9434
+fhvhv,2024,Queens,11,2034365,14.7619
+fhvhv,2024,Queens,12,2056433,14.4674
+fhvhv,2024,Queens,13,2184150,13.9848
+fhvhv,2024,Queens,14,2434286,12.9819
+fhvhv,2024,Queens,15,2453998,12.7207
+fhvhv,2024,Queens,16,2484405,12.7045
+fhvhv,2024,Queens,17,2591931,12.7296
+fhvhv,2024,Queens,18,2614313,13.7112
+fhvhv,2024,Queens,19,2476816,15.1007
+fhvhv,2024,Queens,20,2321742,16.4396
+fhvhv,2024,Queens,21,2239098,17.3759
+fhvhv,2024,Queens,22,2220000,17.9801
+fhvhv,2024,Queens,23,2084990,18.8133
+fhvhv,2024,Staten Island,0,83751,19.6368
+fhvhv,2024,Staten Island,1,58997,19.8976
+fhvhv,2024,Staten Island,2,40708,20.2821
+fhvhv,2024,Staten Island,3,35729,22.0204
+fhvhv,2024,Staten Island,4,43862,23.5745
+fhvhv,2024,Staten Island,5,70742,22.1759
+fhvhv,2024,Staten Island,6,123563,19.7253
+fhvhv,2024,Staten Island,7,187337,16.6485
+fhvhv,2024,Staten Island,8,229180,16.3171
+fhvhv,2024,Staten Island,9,187300,17.1616
+fhvhv,2024,Staten Island,10,165661,17.0347
+fhvhv,2024,Staten Island,11,163540,16.8164
+fhvhv,2024,Staten Island,12,167064,16.4644
+fhvhv,2024,Staten Island,13,178881,16.1744
+fhvhv,2024,Staten Island,14,210594,15.1486
+fhvhv,2024,Staten Island,15,210707,15.2532
+fhvhv,2024,Staten Island,16,205746,15.3492
+fhvhv,2024,Staten Island,17,216819,15.5445
+fhvhv,2024,Staten Island,18,192958,16.2359
+fhvhv,2024,Staten Island,19,164894,17.0254
+fhvhv,2024,Staten Island,20,145597,17.7557
+fhvhv,2024,Staten Island,21,130808,18.3032
+fhvhv,2024,Staten Island,22,122906,18.7322
+fhvhv,2024,Staten Island,23,111802,19.2112
+fhvhv,2025,Bronx,0,917985,16.1511
+fhvhv,2025,Bronx,1,605838,16.5296
+fhvhv,2025,Bronx,2,428811,17.2966
+fhvhv,2025,Bronx,3,364865,18.9955
+fhvhv,2025,Bronx,4,435305,20.3075
+fhvhv,2025,Bronx,5,629176,19.559
+fhvhv,2025,Bronx,6,1079909,16.6474
+fhvhv,2025,Bronx,7,1693096,13.3383
+fhvhv,2025,Bronx,8,1971466,12.5784
+fhvhv,2025,Bronx,9,1597468,13.5356
+fhvhv,2025,Bronx,10,1346832,13.6456
+fhvhv,2025,Bronx,11,1265023,13.4204
+fhvhv,2025,Bronx,12,1286973,13.0428
+fhvhv,2025,Bronx,13,1372043,12.596
+fhvhv,2025,Bronx,14,1547939,11.6942
+fhvhv,2025,Bronx,15,1579762,11.3028
+fhvhv,2025,Bronx,16,1585112,11.1302
+fhvhv,2025,Bronx,17,1676179,11.281
+fhvhv,2025,Bronx,18,1569562,12.3723
+fhvhv,2025,Bronx,19,1459888,13.4608
+fhvhv,2025,Bronx,20,1366026,14.3236
+fhvhv,2025,Bronx,21,1288954,15.0164
+fhvhv,2025,Bronx,22,1274929,15.5903
+fhvhv,2025,Bronx,23,1202486,15.9118
+fhvhv,2025,Brooklyn,0,2444837,13.4216
+fhvhv,2025,Brooklyn,1,1718219,14.06
+fhvhv,2025,Brooklyn,2,1238272,14.8045
+fhvhv,2025,Brooklyn,3,1004247,16.3927
+fhvhv,2025,Brooklyn,4,1012875,18.4473
+fhvhv,2025,Brooklyn,5,1163673,18.2745
+fhvhv,2025,Brooklyn,6,1750993,15.7226
+fhvhv,2025,Brooklyn,7,2590340,12.6331
+fhvhv,2025,Brooklyn,8,3210405,11.4119
+fhvhv,2025,Brooklyn,9,3084397,11.5866
+fhvhv,2025,Brooklyn,10,2811520,11.474
+fhvhv,2025,Brooklyn,11,2732685,11.3067
+fhvhv,2025,Brooklyn,12,2780392,11.0716
+fhvhv,2025,Brooklyn,13,2867235,10.8456
+fhvhv,2025,Brooklyn,14,3121834,10.2116
+fhvhv,2025,Brooklyn,15,3197653,9.9644
+fhvhv,2025,Brooklyn,16,3326210,9.8343
+fhvhv,2025,Brooklyn,17,3701291,9.8566
+fhvhv,2025,Brooklyn,18,3849020,10.4393
+fhvhv,2025,Brooklyn,19,3716301,11.1259
+fhvhv,2025,Brooklyn,20,3419098,11.7184
+fhvhv,2025,Brooklyn,21,3324104,12.2795
+fhvhv,2025,Brooklyn,22,3414503,12.6693
+fhvhv,2025,Brooklyn,23,3102186,12.9863
+fhvhv,2025,EWR,1,1,13.3913
+fhvhv,2025,EWR,4,1,18.0
+fhvhv,2025,EWR,9,1,25.5963
+fhvhv,2025,EWR,11,1,2.6136
+fhvhv,2025,EWR,13,1,0.1362
+fhvhv,2025,EWR,14,1,17.002
+fhvhv,2025,EWR,15,1,0.0826
+fhvhv,2025,EWR,21,1,16.8119
+fhvhv,2025,Manhattan,0,3122643,14.0732
+fhvhv,2025,Manhattan,1,2275883,14.7861
+fhvhv,2025,Manhattan,2,1632067,15.6645
+fhvhv,2025,Manhattan,3,1227990,17.8471
+fhvhv,2025,Manhattan,4,1190391,21.6519
+fhvhv,2025,Manhattan,5,1298316,21.6026
+fhvhv,2025,Manhattan,6,1983879,17.9097
+fhvhv,2025,Manhattan,7,2976964,14.2138
+fhvhv,2025,Manhattan,8,3877872,12.0395
+fhvhv,2025,Manhattan,9,3856935,11.6855
+fhvhv,2025,Manhattan,10,3590664,11.5806
+fhvhv,2025,Manhattan,11,3686769,11.3381
+fhvhv,2025,Manhattan,12,3791524,11.2366
+fhvhv,2025,Manhattan,13,3865891,11.0943
+fhvhv,2025,Manhattan,14,3951482,10.6876
+fhvhv,2025,Manhattan,15,4094561,10.1182
+fhvhv,2025,Manhattan,16,4342205,9.7945
+fhvhv,2025,Manhattan,17,4962163,9.7149
+fhvhv,2025,Manhattan,18,5378971,10.1774
+fhvhv,2025,Manhattan,19,5246582,10.945
+fhvhv,2025,Manhattan,20,5014913,11.6922
+fhvhv,2025,Manhattan,21,4947104,12.2454
+fhvhv,2025,Manhattan,22,4742692,12.5873
+fhvhv,2025,Manhattan,23,4051719,13.2267
+fhvhv,2025,Queens,0,1641273,18.6847
+fhvhv,2025,Queens,1,1074367,18.4365
+fhvhv,2025,Queens,2,769742,18.5962
+fhvhv,2025,Queens,3,714564,19.5721
+fhvhv,2025,Queens,4,906870,20.0705
+fhvhv,2025,Queens,5,1133918,19.3344
+fhvhv,2025,Queens,6,1664991,16.972
+fhvhv,2025,Queens,7,2357142,14.1662
+fhvhv,2025,Queens,8,2734586,13.4991
+fhvhv,2025,Queens,9,2475292,14.4079
+fhvhv,2025,Queens,10,2316738,14.5662
+fhvhv,2025,Queens,11,2173239,14.4215
+fhvhv,2025,Queens,12,2197065,14.1775
+fhvhv,2025,Queens,13,2306570,13.6989
+fhvhv,2025,Queens,14,2583052,12.7215
+fhvhv,2025,Queens,15,2603155,12.4989
+fhvhv,2025,Queens,16,2629433,12.481
+fhvhv,2025,Queens,17,2730717,12.5291
+fhvhv,2025,Queens,18,2725358,13.4351
+fhvhv,2025,Queens,19,2585242,14.704
+fhvhv,2025,Queens,20,2415030,15.92
+fhvhv,2025,Queens,21,2322376,16.8016
+fhvhv,2025,Queens,22,2307454,17.3406
+fhvhv,2025,Queens,23,2118399,18.1132
+fhvhv,2025,Staten Island,0,87397,19.5139
+fhvhv,2025,Staten Island,1,59407,19.7758
+fhvhv,2025,Staten Island,2,43087,20.1947
+fhvhv,2025,Staten Island,3,38459,22.0767
+fhvhv,2025,Staten Island,4,47419,23.2941
+fhvhv,2025,Staten Island,5,73893,22.0653
+fhvhv,2025,Staten Island,6,128587,19.4365
+fhvhv,2025,Staten Island,7,198686,16.6107
+fhvhv,2025,Staten Island,8,252657,16.1893
+fhvhv,2025,Staten Island,9,209642,16.9167
+fhvhv,2025,Staten Island,10,182589,16.8669
+fhvhv,2025,Staten Island,11,181069,16.6742
+fhvhv,2025,Staten Island,12,184433,16.3475
+fhvhv,2025,Staten Island,13,197036,15.9668
+fhvhv,2025,Staten Island,14,229946,15.0276
+fhvhv,2025,Staten Island,15,229047,15.0382
+fhvhv,2025,Staten Island,16,222876,15.1752
+fhvhv,2025,Staten Island,17,231142,15.3561
+fhvhv,2025,Staten Island,18,206404,16.1127
+fhvhv,2025,Staten Island,19,175268,16.9346
+fhvhv,2025,Staten Island,20,155310,17.5665
+fhvhv,2025,Staten Island,21,141123,18.1676
+fhvhv,2025,Staten Island,22,131353,18.5776
+fhvhv,2025,Staten Island,23,116621,19.0723
+fhvhv,2026,Bronx,0,753584,15.8043
+fhvhv,2026,Bronx,1,494946,16.1974
+fhvhv,2026,Bronx,2,347509,16.9462
+fhvhv,2026,Bronx,3,298799,18.5902
+fhvhv,2026,Bronx,4,351407,19.5569
+fhvhv,2026,Bronx,5,516435,19.0559
+fhvhv,2026,Bronx,6,870279,16.3193
+fhvhv,2026,Bronx,7,1329773,13.1162
+fhvhv,2026,Bronx,8,1583719,12.3024
+fhvhv,2026,Bronx,9,1318490,13.2265
+fhvhv,2026,Bronx,10,1111567,13.3948
+fhvhv,2026,Bronx,11,1046179,13.1521
+fhvhv,2026,Bronx,12,1062069,12.779
+fhvhv,2026,Bronx,13,1126442,12.346
+fhvhv,2026,Bronx,14,1265564,11.4602
+fhvhv,2026,Bronx,15,1291117,11.119
+fhvhv,2026,Bronx,16,1297585,10.9898
+fhvhv,2026,Bronx,17,1337550,11.1619
+fhvhv,2026,Bronx,18,1265694,12.2151
+fhvhv,2026,Bronx,19,1181411,13.2241
+fhvhv,2026,Bronx,20,1114383,13.9392
+fhvhv,2026,Bronx,21,1053514,14.6185
+fhvhv,2026,Bronx,22,1039703,15.2631
+fhvhv,2026,Bronx,23,974296,15.5748
+fhvhv,2026,Brooklyn,0,1920406,13.1626
+fhvhv,2026,Brooklyn,1,1327965,13.8129
+fhvhv,2026,Brooklyn,2,966429,14.549
+fhvhv,2026,Brooklyn,3,795222,16.0664
+fhvhv,2026,Brooklyn,4,798372,17.8441
+fhvhv,2026,Brooklyn,5,931780,17.7163
+fhvhv,2026,Brooklyn,6,1397289,15.3087
+fhvhv,2026,Brooklyn,7,2058442,12.3512
+fhvhv,2026,Brooklyn,8,2561854,11.161
+fhvhv,2026,Brooklyn,9,2482069,11.2538
+fhvhv,2026,Brooklyn,10,2261174,11.146
+fhvhv,2026,Brooklyn,11,2178161,10.9937
+fhvhv,2026,Brooklyn,12,2221391,10.7644
+fhvhv,2026,Brooklyn,13,2289726,10.5215
+fhvhv,2026,Brooklyn,14,2493320,9.9565
+fhvhv,2026,Brooklyn,15,2564942,9.7546
+fhvhv,2026,Brooklyn,16,2645955,9.6641
+fhvhv,2026,Brooklyn,17,2916616,9.7004
+fhvhv,2026,Brooklyn,18,3026972,10.222
+fhvhv,2026,Brooklyn,19,2911745,10.833
+fhvhv,2026,Brooklyn,20,2689110,11.353
+fhvhv,2026,Brooklyn,21,2604702,11.9209
+fhvhv,2026,Brooklyn,22,2662376,12.3622
+fhvhv,2026,Brooklyn,23,2427867,12.6984
+fhvhv,2026,EWR,4,1,27.4579
+fhvhv,2026,EWR,5,1,30.1496
+fhvhv,2026,EWR,8,2,23.7229
+fhvhv,2026,EWR,12,1,12.8108
+fhvhv,2026,EWR,14,3,13.4437
+fhvhv,2026,EWR,17,1,24.3024
+fhvhv,2026,Manhattan,0,2333679,13.6508
+fhvhv,2026,Manhattan,1,1711596,14.3892
+fhvhv,2026,Manhattan,2,1239215,15.2771
+fhvhv,2026,Manhattan,3,939886,17.5254
+fhvhv,2026,Manhattan,4,899906,21.0131
+fhvhv,2026,Manhattan,5,989630,21.1403
+fhvhv,2026,Manhattan,6,1476407,17.7542
+fhvhv,2026,Manhattan,7,2195126,14.0333
+fhvhv,2026,Manhattan,8,2858072,11.7991
+fhvhv,2026,Manhattan,9,2848424,11.3903
+fhvhv,2026,Manhattan,10,2655865,11.2828
+fhvhv,2026,Manhattan,11,2717986,11.0332
+fhvhv,2026,Manhattan,12,2790377,10.9382
+fhvhv,2026,Manhattan,13,2847723,10.7814
+fhvhv,2026,Manhattan,14,2918796,10.4353
+fhvhv,2026,Manhattan,15,3017948,9.9193
+fhvhv,2026,Manhattan,16,3188800,9.5673
+fhvhv,2026,Manhattan,17,3614190,9.4994
+fhvhv,2026,Manhattan,18,3918926,9.9714
+fhvhv,2026,Manhattan,19,3788700,10.7226
+fhvhv,2026,Manhattan,20,3646478,11.3608
+fhvhv,2026,Manhattan,21,3612319,11.8138
+fhvhv,2026,Manhattan,22,3479384,12.1618
+fhvhv,2026,Manhattan,23,2999902,12.7976
+fhvhv,2026,Queens,0,1335926,18.264
+fhvhv,2026,Queens,1,884990,18.1593
+fhvhv,2026,Queens,2,630059,18.1655
+fhvhv,2026,Queens,3,572829,19.1572
+fhvhv,2026,Queens,4,721037,19.4473
+fhvhv,2026,Queens,5,925662,18.7173
+fhvhv,2026,Queens,6,1342762,16.5092
+fhvhv,2026,Queens,7,1850754,13.8269
+fhvhv,2026,Queens,8,2171253,13.1581
+fhvhv,2026,Queens,9,1982033,13.9295
+fhvhv,2026,Queens,10,1830185,14.0657
+fhvhv,2026,Queens,11,1738073,13.9676
+fhvhv,2026,Queens,12,1752199,13.7236
+fhvhv,2026,Queens,13,1858028,13.2396
+fhvhv,2026,Queens,14,2078428,12.3809
+fhvhv,2026,Queens,15,2099034,12.2477
+fhvhv,2026,Queens,16,2105482,12.2613
+fhvhv,2026,Queens,17,2185814,12.3337
+fhvhv,2026,Queens,18,2180387,13.1666
+fhvhv,2026,Queens,19,2068086,14.3318
+fhvhv,2026,Queens,20,1939151,15.3887
+fhvhv,2026,Queens,21,1874215,16.2905
+fhvhv,2026,Queens,22,1842660,16.8988
+fhvhv,2026,Queens,23,1698892,17.6752
+fhvhv,2026,Staten Island,0,69953,19.0564
+fhvhv,2026,Staten Island,1,48188,19.3488
+fhvhv,2026,Staten Island,2,33863,19.639
+fhvhv,2026,Staten Island,3,30864,21.6985
+fhvhv,2026,Staten Island,4,38793,22.4598
+fhvhv,2026,Staten Island,5,59361,21.5506
+fhvhv,2026,Staten Island,6,101639,18.8951
+fhvhv,2026,Staten Island,7,155935,16.2426
+fhvhv,2026,Staten Island,8,197707,15.8478
+fhvhv,2026,Staten Island,9,175470,16.4325
+fhvhv,2026,Staten Island,10,150774,16.4096
+fhvhv,2026,Staten Island,11,149238,16.0982
+fhvhv,2026,Staten Island,12,152034,15.824
+fhvhv,2026,Staten Island,13,162046,15.5318
+fhvhv,2026,Staten Island,14,188397,14.7289
+fhvhv,2026,Staten Island,15,187978,14.6559
+fhvhv,2026,Staten Island,16,184145,14.8234
+fhvhv,2026,Staten Island,17,184373,14.9765
+fhvhv,2026,Staten Island,18,165380,15.7436
+fhvhv,2026,Staten Island,19,142228,16.442
+fhvhv,2026,Staten Island,20,128015,17.0122
+fhvhv,2026,Staten Island,21,117232,17.5219
+fhvhv,2026,Staten Island,22,109217,18.1446
+fhvhv,2026,Staten Island,23,97231,18.6537
+green,2019,Bronx,0,5201,16.7013
+green,2019,Bronx,1,3258,16.1792
+green,2019,Bronx,2,2008,16.8717
+green,2019,Bronx,3,1938,20.7563
+green,2019,Bronx,4,3614,22.5503
+green,2019,Bronx,5,7650,22.4757
+green,2019,Bronx,6,15766,18.2673
+green,2019,Bronx,7,25228,14.0052
+green,2019,Bronx,8,32744,13.2933
+green,2019,Bronx,9,36521,14.244
+green,2019,Bronx,10,34360,14.7797
+green,2019,Bronx,11,32169,14.501
+green,2019,Bronx,12,30997,14.125
+green,2019,Bronx,13,30009,13.7422
+green,2019,Bronx,14,29739,12.6982
+green,2019,Bronx,15,29450,12.0565
+green,2019,Bronx,16,27470,11.9343
+green,2019,Bronx,17,26047,11.6818
+green,2019,Bronx,18,21971,12.8256
+green,2019,Bronx,19,16518,14.3175
+green,2019,Bronx,20,13725,15.823
+green,2019,Bronx,21,12060,16.3289
+green,2019,Bronx,22,9682,16.345
+green,2019,Bronx,23,8103,17.4287
+green,2019,Brooklyn,0,48376,13.9664
+green,2019,Brooklyn,1,34524,14.567
+green,2019,Brooklyn,2,24770,15.3318
+green,2019,Brooklyn,3,18772,16.1547
+green,2019,Brooklyn,4,15247,17.0962
+green,2019,Brooklyn,5,14641,19.7392
+green,2019,Brooklyn,6,28376,17.4774
+green,2019,Brooklyn,7,51536,13.3263
+green,2019,Brooklyn,8,79900,11.8933
+green,2019,Brooklyn,9,93503,12.0024
+green,2019,Brooklyn,10,96354,11.9367
+green,2019,Brooklyn,11,97287,11.7239
+green,2019,Brooklyn,12,96615,11.5432
+green,2019,Brooklyn,13,94429,11.2829
+green,2019,Brooklyn,14,101427,10.6153
+green,2019,Brooklyn,15,105735,10.2086
+green,2019,Brooklyn,16,108591,10.0489
+green,2019,Brooklyn,17,111217,10.0263
+green,2019,Brooklyn,18,117578,10.4822
+green,2019,Brooklyn,19,107075,11.36
+green,2019,Brooklyn,20,92534,11.9236
+green,2019,Brooklyn,21,86825,12.4758
+green,2019,Brooklyn,22,78242,13.0885
+green,2019,Brooklyn,23,66227,13.5025
+green,2019,EWR,0,1,27.2627
+green,2019,EWR,7,1,0.4932
+green,2019,EWR,9,1,27.1307
+green,2019,EWR,10,2,20.5628
+green,2019,EWR,11,1,29.6711
+green,2019,EWR,13,1,40.2797
+green,2019,EWR,18,2,18.1225
+green,2019,EWR,22,3,21.3227
+green,2019,Manhattan,0,34618,14.4406
+green,2019,Manhattan,1,21962,14.7426
+green,2019,Manhattan,2,13410,15.1428
+green,2019,Manhattan,3,9402,15.9498
+green,2019,Manhattan,4,9155,18.2638
+green,2019,Manhattan,5,14210,18.8306
+green,2019,Manhattan,6,34514,16.1408
+green,2019,Manhattan,7,82498,12.2283
+green,2019,Manhattan,8,121217,11.1471
+green,2019,Manhattan,9,128447,11.4977
+green,2019,Manhattan,10,121212,11.7419
+green,2019,Manhattan,11,115086,11.5651
+green,2019,Manhattan,12,115628,11.5637
+green,2019,Manhattan,13,111459,11.5313
+green,2019,Manhattan,14,122340,10.8668
+green,2019,Manhattan,15,136365,10.3049
+green,2019,Manhattan,16,142395,10.1372
+green,2019,Manhattan,17,148674,10.2548
+green,2019,Manhattan,18,145786,10.9283
+green,2019,Manhattan,19,124381,12.0532
+green,2019,Manhattan,20,97931,12.8315
+green,2019,Manhattan,21,82042,13.2552
+green,2019,Manhattan,22,66660,13.7345
+green,2019,Manhattan,23,54099,14.148
+green,2019,Queens,0,57422,14.0428
+green,2019,Queens,1,42169,13.972
+green,2019,Queens,2,29465,14.0696
+green,2019,Queens,3,26162,14.5207
+green,2019,Queens,4,26623,15.8707
+green,2019,Queens,5,18056,18.1932
+green,2019,Queens,6,26645,16.9563
+green,2019,Queens,7,43824,14.3629
+green,2019,Queens,8,65843,13.4645
+green,2019,Queens,9,75958,14.0141
+green,2019,Queens,10,77045,13.977
+green,2019,Queens,11,78515,13.7916
+green,2019,Queens,12,81045,13.2583
+green,2019,Queens,13,82185,12.778
+green,2019,Queens,14,90401,11.8941
+green,2019,Queens,15,99566,11.4106
+green,2019,Queens,16,115518,11.2751
+green,2019,Queens,17,123721,10.7266
+green,2019,Queens,18,130946,11.0925
+green,2019,Queens,19,118491,11.8112
+green,2019,Queens,20,99146,12.5551
+green,2019,Queens,21,91325,13.3679
+green,2019,Queens,22,81723,13.9804
+green,2019,Queens,23,72106,14.1588
+green,2019,Staten Island,0,24,25.9416
+green,2019,Staten Island,1,18,26.4194
+green,2019,Staten Island,2,10,31.629
+green,2019,Staten Island,3,6,24.7458
+green,2019,Staten Island,4,1,24.3158
+green,2019,Staten Island,5,8,30.7649
+green,2019,Staten Island,6,72,19.1007
+green,2019,Staten Island,7,177,17.8482
+green,2019,Staten Island,8,88,20.3258
+green,2019,Staten Island,9,87,21.7697
+green,2019,Staten Island,10,179,23.0551
+green,2019,Staten Island,11,236,21.1486
+green,2019,Staten Island,12,272,20.6529
+green,2019,Staten Island,13,216,20.7336
+green,2019,Staten Island,14,231,18.4603
+green,2019,Staten Island,15,152,18.5613
+green,2019,Staten Island,16,235,18.4041
+green,2019,Staten Island,17,210,21.8953
+green,2019,Staten Island,18,169,22.9062
+green,2019,Staten Island,19,83,22.1999
+green,2019,Staten Island,20,96,23.6304
+green,2019,Staten Island,21,91,23.3134
+green,2019,Staten Island,22,57,28.0408
+green,2019,Staten Island,23,25,22.3331
+green,2020,Bronx,0,2040,19.1177
+green,2020,Bronx,1,1582,21.5984
+green,2020,Bronx,2,1034,23.7986
+green,2020,Bronx,3,1595,28.5107
+green,2020,Bronx,4,2999,27.4693
+green,2020,Bronx,5,4159,23.2977
+green,2020,Bronx,6,7198,20.873
+green,2020,Bronx,7,9192,16.896
+green,2020,Bronx,8,11658,15.7234
+green,2020,Bronx,9,13335,15.968
+green,2020,Bronx,10,13035,16.1524
+green,2020,Bronx,11,11920,15.7948
+green,2020,Bronx,12,11691,15.3436
+green,2020,Bronx,13,10800,14.8195
+green,2020,Bronx,14,10384,13.9462
+green,2020,Bronx,15,9598,13.4904
+green,2020,Bronx,16,8633,13.166
+green,2020,Bronx,17,7825,13.2754
+green,2020,Bronx,18,6412,14.5267
+green,2020,Bronx,19,5219,16.2535
+green,2020,Bronx,20,4467,17.7972
+green,2020,Bronx,21,3823,18.1254
+green,2020,Bronx,22,3458,19.2403
+green,2020,Bronx,23,3712,20.4664
+green,2020,Brooklyn,0,7613,14.8119
+green,2020,Brooklyn,1,5777,16.2713
+green,2020,Brooklyn,2,4086,17.571
+green,2020,Brooklyn,3,4144,20.1997
+green,2020,Brooklyn,4,5298,21.3144
+green,2020,Brooklyn,5,4333,20.0289
+green,2020,Brooklyn,6,7873,18.5062
+green,2020,Brooklyn,7,14571,14.2366
+green,2020,Brooklyn,8,22481,12.8168
+green,2020,Brooklyn,9,27243,12.7922
+green,2020,Brooklyn,10,28874,12.7671
+green,2020,Brooklyn,11,29400,12.6555
+green,2020,Brooklyn,12,29259,12.3731
+green,2020,Brooklyn,13,29268,12.0212
+green,2020,Brooklyn,14,29756,11.3423
+green,2020,Brooklyn,15,29489,10.9194
+green,2020,Brooklyn,16,28697,10.7952
+green,2020,Brooklyn,17,27673,10.7452
+green,2020,Brooklyn,18,26494,11.1189
+green,2020,Brooklyn,19,23497,12.1399
+green,2020,Brooklyn,20,19784,12.9855
+green,2020,Brooklyn,21,16647,13.6442
+green,2020,Brooklyn,22,14201,14.3484
+green,2020,Brooklyn,23,10931,14.8023
+green,2020,EWR,7,1,50.0281
+green,2020,EWR,8,1,23.9106
+green,2020,EWR,15,1,17.2518
+green,2020,EWR,18,2,37.3197
+green,2020,Manhattan,0,9039,15.8242
+green,2020,Manhattan,1,5674,16.2631
+green,2020,Manhattan,2,3455,16.968
+green,2020,Manhattan,3,2712,17.8636
+green,2020,Manhattan,4,3008,20.5632
+green,2020,Manhattan,5,4664,20.1079
+green,2020,Manhattan,6,12727,16.6579
+green,2020,Manhattan,7,27326,13.3276
+green,2020,Manhattan,8,38608,12.115
+green,2020,Manhattan,9,40858,12.4176
+green,2020,Manhattan,10,39598,12.6492
+green,2020,Manhattan,11,37778,12.5754
+green,2020,Manhattan,12,37257,12.581
+green,2020,Manhattan,13,36781,12.311
+green,2020,Manhattan,14,40491,11.6666
+green,2020,Manhattan,15,43900,11.1628
+green,2020,Manhattan,16,45075,11.1095
+green,2020,Manhattan,17,44996,11.3339
+green,2020,Manhattan,18,42243,12.0316
+green,2020,Manhattan,19,35672,13.2215
+green,2020,Manhattan,20,26416,13.9458
+green,2020,Manhattan,21,20248,14.267
+green,2020,Manhattan,22,16939,14.7777
+green,2020,Manhattan,23,14657,15.5087
+green,2020,Queens,0,9602,14.9307
+green,2020,Queens,1,7177,14.9795
+green,2020,Queens,2,5062,15.4612
+green,2020,Queens,3,5051,16.9426
+green,2020,Queens,4,6132,18.4431
+green,2020,Queens,5,4464,20.5378
+green,2020,Queens,6,6595,18.2166
+green,2020,Queens,7,11830,16.2869
+green,2020,Queens,8,16970,15.0038
+green,2020,Queens,9,20652,15.1839
+green,2020,Queens,10,21093,15.0669
+green,2020,Queens,11,20458,15.0382
+green,2020,Queens,12,21354,14.5941
+green,2020,Queens,13,21841,13.9049
+green,2020,Queens,14,22785,13.1855
+green,2020,Queens,15,25130,12.86
+green,2020,Queens,16,27329,12.98
+green,2020,Queens,17,26650,11.6943
+green,2020,Queens,18,26937,12.0542
+green,2020,Queens,19,23967,12.9045
+green,2020,Queens,20,18780,13.8054
+green,2020,Queens,21,16199,14.3762
+green,2020,Queens,22,14831,15.0486
+green,2020,Queens,23,12456,15.1037
+green,2020,Staten Island,0,7,24.2238
+green,2020,Staten Island,1,23,33.2515
+green,2020,Staten Island,2,13,30.9989
+green,2020,Staten Island,3,18,39.7999
+green,2020,Staten Island,4,57,38.2647
+green,2020,Staten Island,5,94,38.5204
+green,2020,Staten Island,6,14,31.1617
+green,2020,Staten Island,7,10,34.4365
+green,2020,Staten Island,8,28,25.1134
+green,2020,Staten Island,9,46,27.192
+green,2020,Staten Island,10,84,26.4606
+green,2020,Staten Island,11,124,25.9383
+green,2020,Staten Island,12,115,27.3751
+green,2020,Staten Island,13,126,26.8607
+green,2020,Staten Island,14,115,25.1279
+green,2020,Staten Island,15,103,24.9613
+green,2020,Staten Island,16,89,23.4969
+green,2020,Staten Island,17,151,26.5401
+green,2020,Staten Island,18,112,28.5934
+green,2020,Staten Island,19,58,28.0636
+green,2020,Staten Island,20,53,26.9049
+green,2020,Staten Island,21,43,25.2916
+green,2020,Staten Island,22,26,23.5926
+green,2020,Staten Island,23,15,23.787
+green,2021,Bronx,0,1052,16.5374
+green,2021,Bronx,1,659,16.6115
+green,2021,Bronx,2,434,16.9478
+green,2021,Bronx,3,392,21.0123
+green,2021,Bronx,4,1483,22.2675
+green,2021,Bronx,5,3126,23.4858
+green,2021,Bronx,6,4571,20.2504
+green,2021,Bronx,7,6493,16.8447
+green,2021,Bronx,8,8647,15.7372
+green,2021,Bronx,9,10726,16.1329
+green,2021,Bronx,10,10954,15.8556
+green,2021,Bronx,11,10062,15.5067
+green,2021,Bronx,12,9210,14.8959
+green,2021,Bronx,13,8493,14.1586
+green,2021,Bronx,14,7864,12.9175
+green,2021,Bronx,15,6878,12.4912
+green,2021,Bronx,16,5679,12.2833
+green,2021,Bronx,17,5195,12.6584
+green,2021,Bronx,18,4414,13.6042
+green,2021,Bronx,19,3518,14.986
+green,2021,Bronx,20,2862,16.2352
+green,2021,Bronx,21,2221,16.8627
+green,2021,Bronx,22,2069,16.8515
+green,2021,Bronx,23,1759,16.4978
+green,2021,Brooklyn,0,2314,15.8657
+green,2021,Brooklyn,1,1600,16.4445
+green,2021,Brooklyn,2,1056,17.3532
+green,2021,Brooklyn,3,868,19.4631
+green,2021,Brooklyn,4,1928,20.314
+green,2021,Brooklyn,5,3112,20.2993
+green,2021,Brooklyn,6,5029,19.3226
+green,2021,Brooklyn,7,8479,15.3262
+green,2021,Brooklyn,8,13656,13.9454
+green,2021,Brooklyn,9,17424,13.414
+green,2021,Brooklyn,10,18823,12.9071
+green,2021,Brooklyn,11,18738,12.7046
+green,2021,Brooklyn,12,18641,12.409
+green,2021,Brooklyn,13,18362,11.6437
+green,2021,Brooklyn,14,18471,10.7508
+green,2021,Brooklyn,15,17435,10.4069
+green,2021,Brooklyn,16,16379,10.2992
+green,2021,Brooklyn,17,15071,10.3865
+green,2021,Brooklyn,18,13374,11.0361
+green,2021,Brooklyn,19,10876,12.1162
+green,2021,Brooklyn,20,8122,13.3012
+green,2021,Brooklyn,21,5924,14.1635
+green,2021,Brooklyn,22,4493,14.9468
+green,2021,Brooklyn,23,3331,15.5064
+green,2021,EWR,7,3,12.665
+green,2021,EWR,19,1,5.4574
+green,2021,Manhattan,0,4392,15.8734
+green,2021,Manhattan,1,2425,15.9762
+green,2021,Manhattan,2,1490,16.136
+green,2021,Manhattan,3,1070,18.5335
+green,2021,Manhattan,4,1172,21.5327
+green,2021,Manhattan,5,2679,21.5554
+green,2021,Manhattan,6,9067,16.4151
+green,2021,Manhattan,7,20590,13.4227
+green,2021,Manhattan,8,28479,12.1289
+green,2021,Manhattan,9,29773,12.4895
+green,2021,Manhattan,10,30125,12.6323
+green,2021,Manhattan,11,29630,12.4116
+green,2021,Manhattan,12,29106,12.43
+green,2021,Manhattan,13,27192,11.9606
+green,2021,Manhattan,14,29898,10.9678
+green,2021,Manhattan,15,30666,10.4507
+green,2021,Manhattan,16,29127,10.4306
+green,2021,Manhattan,17,28888,10.8252
+green,2021,Manhattan,18,27233,11.7419
+green,2021,Manhattan,19,22138,13.0089
+green,2021,Manhattan,20,15995,13.9962
+green,2021,Manhattan,21,12165,14.2784
+green,2021,Manhattan,22,9732,14.7812
+green,2021,Manhattan,23,8109,15.232
+green,2021,Queens,0,3727,15.5487
+green,2021,Queens,1,2574,14.6863
+green,2021,Queens,2,1730,14.4651
+green,2021,Queens,3,1535,15.7013
+green,2021,Queens,4,1771,19.3637
+green,2021,Queens,5,2121,21.644
+green,2021,Queens,6,4171,18.2774
+green,2021,Queens,7,7493,16.2668
+green,2021,Queens,8,10654,15.1528
+green,2021,Queens,9,13298,15.2766
+green,2021,Queens,10,13748,15.2984
+green,2021,Queens,11,13247,15.0599
+green,2021,Queens,12,13708,14.3879
+green,2021,Queens,13,14170,13.29
+green,2021,Queens,14,13924,12.6573
+green,2021,Queens,15,15510,12.1736
+green,2021,Queens,16,15859,12.3451
+green,2021,Queens,17,13984,11.7347
+green,2021,Queens,18,12597,12.5406
+green,2021,Queens,19,10295,13.4797
+green,2021,Queens,20,7187,14.59
+green,2021,Queens,21,6166,15.7946
+green,2021,Queens,22,5967,16.222
+green,2021,Queens,23,5120,15.8903
+green,2021,Staten Island,0,12,31.1383
+green,2021,Staten Island,1,3,40.8668
+green,2021,Staten Island,2,3,42.626
+green,2021,Staten Island,3,2,29.3767
+green,2021,Staten Island,4,4,25.6807
+green,2021,Staten Island,5,59,40.7698
+green,2021,Staten Island,6,245,26.7049
+green,2021,Staten Island,7,55,30.4532
+green,2021,Staten Island,8,27,23.8914
+green,2021,Staten Island,9,110,25.7102
+green,2021,Staten Island,10,106,23.0755
+green,2021,Staten Island,11,171,23.7528
+green,2021,Staten Island,12,195,24.4595
+green,2021,Staten Island,13,187,22.9682
+green,2021,Staten Island,14,142,20.0037
+green,2021,Staten Island,15,122,19.5803
+green,2021,Staten Island,16,251,21.9592
+green,2021,Staten Island,17,332,22.1092
+green,2021,Staten Island,18,104,23.8429
+green,2021,Staten Island,19,52,22.8391
+green,2021,Staten Island,20,48,22.9956
+green,2021,Staten Island,21,35,19.3991
+green,2021,Staten Island,22,33,22.2838
+green,2021,Staten Island,23,21,26.456
+green,2022,Bronx,0,515,15.1694
+green,2022,Bronx,1,306,15.9737
+green,2022,Bronx,2,202,16.0435
+green,2022,Bronx,3,148,17.9182
+green,2022,Bronx,4,163,18.8463
+green,2022,Bronx,5,173,18.4844
+green,2022,Bronx,6,220,18.0332
+green,2022,Bronx,7,395,13.3516
+green,2022,Bronx,8,654,12.4163
+green,2022,Bronx,9,683,13.0695
+green,2022,Bronx,10,830,13.4779
+green,2022,Bronx,11,923,12.8238
+green,2022,Bronx,12,938,12.4828
+green,2022,Bronx,13,998,12.0241
+green,2022,Bronx,14,1099,11.4274
+green,2022,Bronx,15,1062,10.2869
+green,2022,Bronx,16,1127,10.7043
+green,2022,Bronx,17,1118,10.6519
+green,2022,Bronx,18,1161,11.2049
+green,2022,Bronx,19,1057,12.0833
+green,2022,Bronx,20,889,13.6126
+green,2022,Bronx,21,891,14.5273
+green,2022,Bronx,22,934,14.8108
+green,2022,Bronx,23,712,15.3325
+green,2022,Brooklyn,0,3506,14.4384
+green,2022,Brooklyn,1,2525,14.9787
+green,2022,Brooklyn,2,1717,15.3935
+green,2022,Brooklyn,3,1013,16.7881
+green,2022,Brooklyn,4,815,20.3884
+green,2022,Brooklyn,5,616,22.5511
+green,2022,Brooklyn,6,1316,19.8825
+green,2022,Brooklyn,7,2691,15.122
+green,2022,Brooklyn,8,3492,14.0538
+green,2022,Brooklyn,9,4021,12.9913
+green,2022,Brooklyn,10,4822,11.8751
+green,2022,Brooklyn,11,5789,11.4471
+green,2022,Brooklyn,12,6152,11.2683
+green,2022,Brooklyn,13,6488,11.012
+green,2022,Brooklyn,14,7348,10.1784
+green,2022,Brooklyn,15,7987,9.5482
+green,2022,Brooklyn,16,8062,9.3943
+green,2022,Brooklyn,17,8643,9.3736
+green,2022,Brooklyn,18,9142,9.8371
+green,2022,Brooklyn,19,8030,10.6496
+green,2022,Brooklyn,20,6957,11.4867
+green,2022,Brooklyn,21,5979,12.3591
+green,2022,Brooklyn,22,5385,13.4705
+green,2022,Brooklyn,23,4723,14.0018
+green,2022,EWR,0,3,36.5654
+green,2022,EWR,1,2,29.3562
+green,2022,EWR,2,1,30.3515
+green,2022,EWR,6,1,25.4764
+green,2022,EWR,14,1,17.8447
+green,2022,EWR,22,3,35.9558
+green,2022,Manhattan,0,4353,15.1211
+green,2022,Manhattan,1,2234,15.349
+green,2022,Manhattan,2,1265,15.7301
+green,2022,Manhattan,3,843,17.1923
+green,2022,Manhattan,4,892,21.6905
+green,2022,Manhattan,5,1863,20.6836
+green,2022,Manhattan,6,9082,15.3139
+green,2022,Manhattan,7,22015,12.2592
+green,2022,Manhattan,8,28682,11.2735
+green,2022,Manhattan,9,30163,11.8073
+green,2022,Manhattan,10,29601,11.7432
+green,2022,Manhattan,11,29644,11.3697
+green,2022,Manhattan,12,29278,11.3896
+green,2022,Manhattan,13,27695,11.2465
+green,2022,Manhattan,14,31753,10.5454
+green,2022,Manhattan,15,34253,10.1776
+green,2022,Manhattan,16,33735,10.2981
+green,2022,Manhattan,17,34544,10.6905
+green,2022,Manhattan,18,32967,11.4295
+green,2022,Manhattan,19,26550,12.5217
+green,2022,Manhattan,20,18755,13.2739
+green,2022,Manhattan,21,14009,13.7134
+green,2022,Manhattan,22,10666,14.0804
+green,2022,Manhattan,23,7979,14.462
+green,2022,Queens,0,5061,14.566
+green,2022,Queens,1,3577,14.3392
+green,2022,Queens,2,2390,14.0102
+green,2022,Queens,3,1957,14.5552
+green,2022,Queens,4,1760,15.8253
+green,2022,Queens,5,1413,18.139
+green,2022,Queens,6,2123,16.8405
+green,2022,Queens,7,4058,13.9167
+green,2022,Queens,8,6276,13.0691
+green,2022,Queens,9,7329,13.8966
+green,2022,Queens,10,7665,13.7087
+green,2022,Queens,11,8385,13.8225
+green,2022,Queens,12,8701,13.0806
+green,2022,Queens,13,8990,12.57
+green,2022,Queens,14,9959,11.9069
+green,2022,Queens,15,11319,11.424
+green,2022,Queens,16,12949,11.3793
+green,2022,Queens,17,14230,11.2392
+green,2022,Queens,18,14078,11.7522
+green,2022,Queens,19,11406,12.1932
+green,2022,Queens,20,8873,13.1183
+green,2022,Queens,21,7798,14.2716
+green,2022,Queens,22,7180,14.8321
+green,2022,Queens,23,6429,14.935
+green,2022,Staten Island,1,1,38.6933
+green,2022,Staten Island,2,1,30.6492
+green,2022,Staten Island,3,1,42.4029
+green,2022,Staten Island,4,1,38.426
+green,2022,Staten Island,7,2,19.1947
+green,2022,Staten Island,8,1,32.5594
+green,2022,Staten Island,10,3,25.5934
+green,2022,Staten Island,11,4,21.1504
+green,2022,Staten Island,12,4,16.3588
+green,2022,Staten Island,13,2,18.6137
+green,2022,Staten Island,14,5,17.3061
+green,2022,Staten Island,15,8,18.3555
+green,2022,Staten Island,16,7,24.4121
+green,2022,Staten Island,17,2,27.3556
+green,2022,Staten Island,18,2,26.7294
+green,2022,Staten Island,19,6,22.3437
+green,2022,Staten Island,20,1,7.8158
+green,2022,Staten Island,21,3,28.7088
+green,2022,Staten Island,22,2,16.2111
+green,2022,Staten Island,23,1,24.0
+green,2023,Bronx,0,375,14.7138
+green,2023,Bronx,1,224,15.4862
+green,2023,Bronx,2,176,14.7729
+green,2023,Bronx,3,139,16.4901
+green,2023,Bronx,4,136,17.5167
+green,2023,Bronx,5,131,19.1313
+green,2023,Bronx,6,110,18.8725
+green,2023,Bronx,7,203,13.0746
+green,2023,Bronx,8,504,12.2991
+green,2023,Bronx,9,672,13.0905
+green,2023,Bronx,10,717,13.4093
+green,2023,Bronx,11,718,12.7276
+green,2023,Bronx,12,696,12.699
+green,2023,Bronx,13,754,12.171
+green,2023,Bronx,14,785,11.0562
+green,2023,Bronx,15,742,10.6917
+green,2023,Bronx,16,668,10.8356
+green,2023,Bronx,17,541,11.0756
+green,2023,Bronx,18,557,11.1752
+green,2023,Bronx,19,484,12.2609
+green,2023,Bronx,20,431,13.2296
+green,2023,Bronx,21,632,15.6292
+green,2023,Bronx,22,614,15.3077
+green,2023,Bronx,23,460,15.4785
+green,2023,Brooklyn,0,3040,13.8733
+green,2023,Brooklyn,1,2505,14.6606
+green,2023,Brooklyn,2,2124,15.7015
+green,2023,Brooklyn,3,1456,17.0372
+green,2023,Brooklyn,4,900,18.7742
+green,2023,Brooklyn,5,631,20.9997
+green,2023,Brooklyn,6,971,20.0048
+green,2023,Brooklyn,7,2172,16.976
+green,2023,Brooklyn,8,2911,14.4164
+green,2023,Brooklyn,9,3442,13.2715
+green,2023,Brooklyn,10,4072,12.3753
+green,2023,Brooklyn,11,4446,11.249
+green,2023,Brooklyn,12,4887,10.8039
+green,2023,Brooklyn,13,5149,10.3295
+green,2023,Brooklyn,14,5819,9.5101
+green,2023,Brooklyn,15,6169,8.9892
+green,2023,Brooklyn,16,6442,8.7689
+green,2023,Brooklyn,17,6943,8.7553
+green,2023,Brooklyn,18,7567,9.3142
+green,2023,Brooklyn,19,7043,10.0001
+green,2023,Brooklyn,20,6273,10.7224
+green,2023,Brooklyn,21,5719,11.6279
+green,2023,Brooklyn,22,5022,12.9449
+green,2023,Brooklyn,23,3879,13.4654
+green,2023,EWR,0,1,2.4767
+green,2023,EWR,1,1,26.645
+green,2023,EWR,2,1,18.2377
+green,2023,EWR,3,1,32.0452
+green,2023,EWR,4,1,35.5765
+green,2023,EWR,5,2,19.2163
+green,2023,EWR,7,1,12.387
+green,2023,Manhattan,0,4129,14.6261
+green,2023,Manhattan,1,2351,14.9815
+green,2023,Manhattan,2,1318,15.5858
+green,2023,Manhattan,3,810,16.4631
+green,2023,Manhattan,4,734,20.1855
+green,2023,Manhattan,5,1537,19.0478
+green,2023,Manhattan,6,7804,14.6878
+green,2023,Manhattan,7,20757,11.9024
+green,2023,Manhattan,8,24691,10.872
+green,2023,Manhattan,9,26478,11.3952
+green,2023,Manhattan,10,26288,11.4293
+green,2023,Manhattan,11,25945,11.1021
+green,2023,Manhattan,12,26054,11.178
+green,2023,Manhattan,13,25106,11.0201
+green,2023,Manhattan,14,29502,10.3502
+green,2023,Manhattan,15,32410,10.0319
+green,2023,Manhattan,16,32974,10.1545
+green,2023,Manhattan,17,33719,10.4831
+green,2023,Manhattan,18,32886,11.1225
+green,2023,Manhattan,19,25491,12.1706
+green,2023,Manhattan,20,18437,12.8846
+green,2023,Manhattan,21,14427,13.3172
+green,2023,Manhattan,22,10394,13.5758
+green,2023,Manhattan,23,7306,13.9371
+green,2023,Queens,0,5867,14.5438
+green,2023,Queens,1,4174,14.1766
+green,2023,Queens,2,2938,13.9341
+green,2023,Queens,3,2722,14.2181
+green,2023,Queens,4,2227,15.7995
+green,2023,Queens,5,1680,17.7201
+green,2023,Queens,6,1833,16.5379
+green,2023,Queens,7,3977,14.062
+green,2023,Queens,8,5943,13.1709
+green,2023,Queens,9,6756,13.5095
+green,2023,Queens,10,7144,13.5489
+green,2023,Queens,11,8002,13.6833
+green,2023,Queens,12,8670,12.9135
+green,2023,Queens,13,9373,12.4299
+green,2023,Queens,14,10623,11.6984
+green,2023,Queens,15,12296,11.3623
+green,2023,Queens,16,14288,11.1527
+green,2023,Queens,17,16015,11.1607
+green,2023,Queens,18,15930,11.4588
+green,2023,Queens,19,12834,11.9156
+green,2023,Queens,20,10362,12.8003
+green,2023,Queens,21,9389,14.3203
+green,2023,Queens,22,8343,14.6559
+green,2023,Queens,23,6999,14.5094
+green,2023,Staten Island,5,1,11.814
+green,2023,Staten Island,8,4,20.2634
+green,2023,Staten Island,9,2,14.7868
+green,2023,Staten Island,11,4,14.0826
+green,2023,Staten Island,12,3,14.1865
+green,2023,Staten Island,14,6,12.0017
+green,2023,Staten Island,15,4,13.7614
+green,2023,Staten Island,16,12,13.4138
+green,2023,Staten Island,17,12,15.2596
+green,2023,Staten Island,18,9,14.7383
+green,2023,Staten Island,19,4,14.8289
+green,2023,Staten Island,21,1,26.2505
+green,2023,Staten Island,22,1,25.3795
+green,2024,Bronx,0,288,14.9941
+green,2024,Bronx,1,177,16.054
+green,2024,Bronx,2,104,15.9716
+green,2024,Bronx,3,52,15.3018
+green,2024,Bronx,4,76,17.8357
+green,2024,Bronx,5,61,20.3446
+green,2024,Bronx,6,52,17.7215
+green,2024,Bronx,7,73,12.8332
+green,2024,Bronx,8,197,11.953
+green,2024,Bronx,9,340,11.9291
+green,2024,Bronx,10,319,12.2703
+green,2024,Bronx,11,325,12.3435
+green,2024,Bronx,12,362,11.2818
+green,2024,Bronx,13,390,12.0189
+green,2024,Bronx,14,383,11.1414
+green,2024,Bronx,15,379,10.3594
+green,2024,Bronx,16,353,10.6096
+green,2024,Bronx,17,287,10.3282
+green,2024,Bronx,18,244,11.5761
+green,2024,Bronx,19,211,12.9735
+green,2024,Bronx,20,229,15.4074
+green,2024,Bronx,21,503,17.0377
+green,2024,Bronx,22,520,16.3602
+green,2024,Bronx,23,424,16.4711
+green,2024,Brooklyn,0,2532,13.3702
+green,2024,Brooklyn,1,2011,14.1008
+green,2024,Brooklyn,2,1832,15.5279
+green,2024,Brooklyn,3,1386,16.7349
+green,2024,Brooklyn,4,822,17.1341
+green,2024,Brooklyn,5,308,19.0282
+green,2024,Brooklyn,6,496,20.8981
+green,2024,Brooklyn,7,1240,19.0864
+green,2024,Brooklyn,8,1867,15.0285
+green,2024,Brooklyn,9,2194,13.5316
+green,2024,Brooklyn,10,2807,11.8787
+green,2024,Brooklyn,11,3211,11.0267
+green,2024,Brooklyn,12,3587,10.4625
+green,2024,Brooklyn,13,4054,10.0749
+green,2024,Brooklyn,14,4680,9.4946
+green,2024,Brooklyn,15,4960,9.0601
+green,2024,Brooklyn,16,5454,8.608
+green,2024,Brooklyn,17,6377,8.528
+green,2024,Brooklyn,18,6898,9.158
+green,2024,Brooklyn,19,6199,9.9501
+green,2024,Brooklyn,20,5722,10.4124
+green,2024,Brooklyn,21,5079,11.2016
+green,2024,Brooklyn,22,4577,12.4664
+green,2024,Brooklyn,23,3634,13.0988
+green,2024,EWR,16,1,8.3077
+green,2024,Manhattan,0,3228,14.3001
+green,2024,Manhattan,1,1948,14.9838
+green,2024,Manhattan,2,942,15.166
+green,2024,Manhattan,3,573,16.8152
+green,2024,Manhattan,4,542,20.5999
+green,2024,Manhattan,5,1406,18.9598
+green,2024,Manhattan,6,7278,13.8488
+green,2024,Manhattan,7,17715,11.3126
+green,2024,Manhattan,8,21757,10.3887
+green,2024,Manhattan,9,23351,11.0207
+green,2024,Manhattan,10,22638,11.2329
+green,2024,Manhattan,11,21976,10.8799
+green,2024,Manhattan,12,22579,10.9285
+green,2024,Manhattan,13,22008,10.7969
+green,2024,Manhattan,14,25794,10.1371
+green,2024,Manhattan,15,28037,9.9101
+green,2024,Manhattan,16,29132,10.0301
+green,2024,Manhattan,17,30501,10.2638
+green,2024,Manhattan,18,28464,10.922
+green,2024,Manhattan,19,21636,11.7533
+green,2024,Manhattan,20,15192,12.2724
+green,2024,Manhattan,21,12271,12.7168
+green,2024,Manhattan,22,8751,13.298
+green,2024,Manhattan,23,6339,13.601
+green,2024,Queens,0,4664,14.4079
+green,2024,Queens,1,3241,13.6768
+green,2024,Queens,2,2313,13.5479
+green,2024,Queens,3,1826,14.6487
+green,2024,Queens,4,1688,15.6792
+green,2024,Queens,5,1376,17.3855
+green,2024,Queens,6,1390,16.0515
+green,2024,Queens,7,2806,13.3047
+green,2024,Queens,8,4457,12.7009
+green,2024,Queens,9,5490,13.1191
+green,2024,Queens,10,5454,13.1284
+green,2024,Queens,11,5961,13.6867
+green,2024,Queens,12,6378,12.8496
+green,2024,Queens,13,7067,12.4758
+green,2024,Queens,14,8149,11.7104
+green,2024,Queens,15,9337,11.393
+green,2024,Queens,16,11381,11.3912
+green,2024,Queens,17,13434,11.4353
+green,2024,Queens,18,12836,11.5331
+green,2024,Queens,19,10285,11.8464
+green,2024,Queens,20,8212,12.5303
+green,2024,Queens,21,7617,14.1907
+green,2024,Queens,22,7044,14.6191
+green,2024,Queens,23,5962,14.3975
+green,2024,Staten Island,1,1,22.5672
+green,2024,Staten Island,2,1,0.2188
 green,2024,Staten Island,3,1,44.1704
+green,2024,Staten Island,4,1,22.7868
+green,2024,Staten Island,5,2,44.3768
+green,2024,Staten Island,9,1,37.7337
+green,2024,Staten Island,12,1,15.1696
+green,2024,Staten Island,13,1,20.4683
+green,2024,Staten Island,14,2,16.4756
 green,2024,Staten Island,15,1,17.9368
-green,2024,Staten Island,16,1,12.045
-green,2024,Staten Island,17,1,16.9123
-yellow,2024,Bronx,0,60,16.9187
-yellow,2024,Bronx,1,56,18.3657
-yellow,2024,Bronx,2,25,15.1266
-yellow,2024,Bronx,3,46,23.1278
-yellow,2024,Bronx,4,140,19.2743
-yellow,2024,Bronx,5,308,16.7676
-yellow,2024,Bronx,6,457,14.4859
-yellow,2024,Bronx,7,505,11.8737
-yellow,2024,Bronx,8,476,11.86
-yellow,2024,Bronx,9,487,11.9398
-yellow,2024,Bronx,10,420,11.9374
-yellow,2024,Bronx,11,443,11.5239
-yellow,2024,Bronx,12,420,13.2064
-yellow,2024,Bronx,13,369,11.8185
-yellow,2024,Bronx,14,314,11.7583
-yellow,2024,Bronx,15,265,10.8355
-yellow,2024,Bronx,16,277,10.9276
-yellow,2024,Bronx,17,204,10.9329
-yellow,2024,Bronx,18,136,12.653
-yellow,2024,Bronx,19,69,15.051
-yellow,2024,Bronx,20,49,18.0925
-yellow,2024,Bronx,21,52,17.902
-yellow,2024,Bronx,22,57,17.819
-yellow,2024,Bronx,23,56,20.5027
-yellow,2024,Brooklyn,0,747,14.7666
-yellow,2024,Brooklyn,1,605,15.6587
-yellow,2024,Brooklyn,2,472,15.7744
-yellow,2024,Brooklyn,3,423,17.8976
-yellow,2024,Brooklyn,4,519,17.7247
-yellow,2024,Brooklyn,5,786,15.2177
-yellow,2024,Brooklyn,6,1343,13.3147
-yellow,2024,Brooklyn,7,1590,11.2679
-yellow,2024,Brooklyn,8,1757,10.6965
-yellow,2024,Brooklyn,9,1487,11.126
-yellow,2024,Brooklyn,10,1271,11.382
-yellow,2024,Brooklyn,11,1193,11.0501
-yellow,2024,Brooklyn,12,1212,11.1012
-yellow,2024,Brooklyn,13,1063,10.9334
-yellow,2024,Brooklyn,14,947,10.1899
-yellow,2024,Brooklyn,15,971,9.87
-yellow,2024,Brooklyn,16,879,10.0471
-yellow,2024,Brooklyn,17,825,10.489
-yellow,2024,Brooklyn,18,784,11.4402
-yellow,2024,Brooklyn,19,561,13.0294
-yellow,2024,Brooklyn,20,504,14.4387
-yellow,2024,Brooklyn,21,482,14.7089
-yellow,2024,Brooklyn,22,762,14.9536
-yellow,2024,Brooklyn,23,790,15.1088
-yellow,2024,EWR,6,1,34.6832
-yellow,2024,EWR,8,1,37.4475
-yellow,2024,EWR,12,1,28.6441
-yellow,2024,EWR,13,1,25.3898
-yellow,2024,EWR,14,3,13.7616
-yellow,2024,EWR,17,1,0.1343
-yellow,2024,EWR,18,1,26.888
-yellow,2024,EWR,19,1,24.5384
-yellow,2024,EWR,23,1,30.589
-yellow,2024,Manhattan,0,64594,12.2958
-yellow,2024,Manhattan,1,45996,12.564
-yellow,2024,Manhattan,2,32596,13.0171
-yellow,2024,Manhattan,3,21051,14.2682
-yellow,2024,Manhattan,4,13296,17.1798
-yellow,2024,Manhattan,5,13047,17.8407
-yellow,2024,Manhattan,6,31841,14.9098
-yellow,2024,Manhattan,7,70991,12.1857
-yellow,2024,Manhattan,8,102376,10.2687
-yellow,2024,Manhattan,9,112614,9.936
-yellow,2024,Manhattan,10,121302,9.7055
-yellow,2024,Manhattan,11,133917,9.3278
-yellow,2024,Manhattan,12,145388,9.2887
-yellow,2024,Manhattan,13,149356,9.2891
-yellow,2024,Manhattan,14,158585,9.0754
-yellow,2024,Manhattan,15,164492,8.9001
-yellow,2024,Manhattan,16,163337,9.0024
-yellow,2024,Manhattan,17,180926,8.8475
-yellow,2024,Manhattan,18,188068,9.2429
-yellow,2024,Manhattan,19,159226,9.9451
-yellow,2024,Manhattan,20,137539,10.7351
-yellow,2024,Manhattan,21,138504,11.2139
-yellow,2024,Manhattan,22,119943,11.3619
-yellow,2024,Manhattan,23,87751,11.9682
-yellow,2024,Queens,0,8494,30.6411
-yellow,2024,Queens,1,2975,30.254
-yellow,2024,Queens,2,1269,30.023
-yellow,2024,Queens,3,948,30.5258
-yellow,2024,Queens,4,985,28.3678
-yellow,2024,Queens,5,2927,28.4954
-yellow,2024,Queens,6,5075,23.0925
-yellow,2024,Queens,7,6602,20.6485
-yellow,2024,Queens,8,7485,20.2751
-yellow,2024,Queens,9,9473,22.3451
-yellow,2024,Queens,10,10728,22.4283
-yellow,2024,Queens,11,9379,22.8743
-yellow,2024,Queens,12,10939,22.9936
-yellow,2024,Queens,13,12390,22.6798
-yellow,2024,Queens,14,15777,20.9217
-yellow,2024,Queens,15,15684,19.8941
-yellow,2024,Queens,16,17929,20.3132
-yellow,2024,Queens,17,15910,20.8246
-yellow,2024,Queens,18,15077,23.4673
-yellow,2024,Queens,19,16809,26.7016
-yellow,2024,Queens,20,15547,29.1008
-yellow,2024,Queens,21,14988,30.3951
-yellow,2024,Queens,22,15646,30.0677
-yellow,2024,Queens,23,14330,29.4952
-yellow,2024,Staten Island,0,3,29.5775
-yellow,2024,Staten Island,1,2,16.8024
-yellow,2024,Staten Island,2,1,33.5554
-yellow,2024,Staten Island,3,1,27.8139
-yellow,2024,Staten Island,4,3,26.8161
-yellow,2024,Staten Island,5,4,35.0824
-yellow,2024,Staten Island,6,1,34.6339
-yellow,2024,Staten Island,7,1,21.6577
-yellow,2024,Staten Island,8,1,11.1917
-yellow,2024,Staten Island,9,1,35.5457
-yellow,2024,Staten Island,12,2,23.3856
-yellow,2024,Staten Island,13,1,28.4048
-yellow,2024,Staten Island,14,1,9.6378
-yellow,2024,Staten Island,18,2,20.9109
-yellow,2024,Staten Island,20,1,23.5385
-yellow,2024,Staten Island,21,2,18.6944
-yellow,2024,Staten Island,22,2,28.2549
-yellow,2024,Staten Island,23,1,22.5703
+green,2024,Staten Island,16,4,15.6228
+green,2024,Staten Island,17,4,11.4245
+green,2024,Staten Island,18,1,23.46
+green,2025,Bronx,0,188,15.7779
+green,2025,Bronx,1,103,15.6506
+green,2025,Bronx,2,67,16.3309
+green,2025,Bronx,3,36,17.9966
+green,2025,Bronx,4,182,20.2157
+green,2025,Bronx,5,130,20.6953
+green,2025,Bronx,6,119,16.8046
+green,2025,Bronx,7,269,13.99
+green,2025,Bronx,8,517,12.5441
+green,2025,Bronx,9,649,13.0634
+green,2025,Bronx,10,688,13.4747
+green,2025,Bronx,11,586,12.7401
+green,2025,Bronx,12,561,12.3364
+green,2025,Bronx,13,606,11.7504
+green,2025,Bronx,14,574,11.5107
+green,2025,Bronx,15,545,11.4315
+green,2025,Bronx,16,496,10.8273
+green,2025,Bronx,17,400,11.295
+green,2025,Bronx,18,288,12.0589
+green,2025,Bronx,19,211,13.6622
+green,2025,Bronx,20,249,17.6931
+green,2025,Bronx,21,560,18.0251
+green,2025,Bronx,22,501,16.4988
+green,2025,Bronx,23,282,16.7272
+green,2025,Brooklyn,0,2038,13.0336
+green,2025,Brooklyn,1,1564,13.8683
+green,2025,Brooklyn,2,1378,14.9201
+green,2025,Brooklyn,3,1122,15.7683
+green,2025,Brooklyn,4,677,16.9232
+green,2025,Brooklyn,5,381,19.2225
+green,2025,Brooklyn,6,822,20.4739
+green,2025,Brooklyn,7,1544,16.7513
+green,2025,Brooklyn,8,2670,13.8663
+green,2025,Brooklyn,9,2878,12.7334
+green,2025,Brooklyn,10,3167,11.5382
+green,2025,Brooklyn,11,3424,11.0491
+green,2025,Brooklyn,12,3876,10.2313
+green,2025,Brooklyn,13,4168,10.0137
+green,2025,Brooklyn,14,4435,9.6249
+green,2025,Brooklyn,15,4856,9.1346
+green,2025,Brooklyn,16,4967,8.643
+green,2025,Brooklyn,17,5930,8.6753
+green,2025,Brooklyn,18,6361,9.2636
+green,2025,Brooklyn,19,5514,10.0296
+green,2025,Brooklyn,20,4902,10.5255
+green,2025,Brooklyn,21,4503,11.4302
+green,2025,Brooklyn,22,4526,12.3472
+green,2025,Brooklyn,23,3391,12.7292
+green,2025,Manhattan,0,2537,13.6793
+green,2025,Manhattan,1,1351,14.1149
+green,2025,Manhattan,2,596,15.3489
+green,2025,Manhattan,3,375,15.796
+green,2025,Manhattan,4,529,20.2784
+green,2025,Manhattan,5,1727,18.6122
+green,2025,Manhattan,6,7601,13.5374
+green,2025,Manhattan,7,17078,11.2036
+green,2025,Manhattan,8,20879,10.245
+green,2025,Manhattan,9,21298,10.6615
+green,2025,Manhattan,10,21012,10.7828
+green,2025,Manhattan,11,20241,10.7222
+green,2025,Manhattan,12,21282,10.797
+green,2025,Manhattan,13,20824,10.5947
+green,2025,Manhattan,14,23335,10.0374
+green,2025,Manhattan,15,25261,9.8561
+green,2025,Manhattan,16,27229,9.9085
+green,2025,Manhattan,17,27489,10.1949
+green,2025,Manhattan,18,25110,10.6977
+green,2025,Manhattan,19,18953,11.5973
+green,2025,Manhattan,20,13393,12.2556
+green,2025,Manhattan,21,10212,12.6914
+green,2025,Manhattan,22,7045,12.8959
+green,2025,Manhattan,23,5037,13.3935
+green,2025,Queens,0,3481,15.393
+green,2025,Queens,1,2424,15.1099
+green,2025,Queens,2,1680,16.6542
+green,2025,Queens,3,1363,16.7238
+green,2025,Queens,4,1342,17.0736
+green,2025,Queens,5,1326,18.152
+green,2025,Queens,6,1524,16.0981
+green,2025,Queens,7,2785,14.5848
+green,2025,Queens,8,4020,12.8172
+green,2025,Queens,9,4653,13.9523
+green,2025,Queens,10,4349,13.4957
+green,2025,Queens,11,4808,14.1631
+green,2025,Queens,12,5419,13.2096
+green,2025,Queens,13,5874,12.5505
+green,2025,Queens,14,6533,11.839
+green,2025,Queens,15,7380,11.6233
+green,2025,Queens,16,9107,11.7472
+green,2025,Queens,17,10764,11.5455
+green,2025,Queens,18,10412,11.7247
+green,2025,Queens,19,8211,11.991
+green,2025,Queens,20,6577,12.7484
+green,2025,Queens,21,6159,14.5547
+green,2025,Queens,22,6159,15.0386
+green,2025,Queens,23,5034,15.3359
+green,2025,Staten Island,6,1,32.5566
+green,2025,Staten Island,8,1,13.9104
+green,2025,Staten Island,9,3,26.189
+green,2025,Staten Island,10,4,18.7706
+green,2025,Staten Island,11,3,13.6891
+green,2025,Staten Island,12,4,25.4017
+green,2025,Staten Island,13,2,8.8543
+green,2025,Staten Island,14,3,15.2109
+green,2025,Staten Island,15,2,13.7465
+green,2025,Staten Island,16,5,13.9865
+green,2025,Staten Island,17,5,14.8126
+green,2025,Staten Island,22,1,16.5377
+green,2026,Bronx,0,169,17.2216
+green,2026,Bronx,1,65,18.3282
+green,2026,Bronx,2,39,15.7631
+green,2026,Bronx,3,43,17.3406
+green,2026,Bronx,4,189,19.2267
+green,2026,Bronx,5,284,18.3899
+green,2026,Bronx,6,324,17.1829
+green,2026,Bronx,7,397,13.7226
+green,2026,Bronx,8,528,12.545
+green,2026,Bronx,9,573,14.2767
+green,2026,Bronx,10,640,13.9619
+green,2026,Bronx,11,515,14.0396
+green,2026,Bronx,12,571,13.41
+green,2026,Bronx,13,561,13.1188
+green,2026,Bronx,14,559,12.4763
+green,2026,Bronx,15,558,12.1475
+green,2026,Bronx,16,483,12.1603
+green,2026,Bronx,17,418,12.3538
+green,2026,Bronx,18,324,13.1561
+green,2026,Bronx,19,228,12.8287
+green,2026,Bronx,20,291,17.6448
+green,2026,Bronx,21,397,18.8046
+green,2026,Bronx,22,442,17.1976
+green,2026,Bronx,23,294,17.3816
+green,2026,Brooklyn,0,1414,13.0022
+green,2026,Brooklyn,1,949,13.3371
+green,2026,Brooklyn,2,935,14.9709
+green,2026,Brooklyn,3,790,15.4691
+green,2026,Brooklyn,4,535,16.5763
+green,2026,Brooklyn,5,393,17.1134
+green,2026,Brooklyn,6,821,15.4804
+green,2026,Brooklyn,7,1533,13.7443
+green,2026,Brooklyn,8,2562,12.2701
+green,2026,Brooklyn,9,2754,11.2932
+green,2026,Brooklyn,10,2751,11.1106
+green,2026,Brooklyn,11,2784,10.4288
+green,2026,Brooklyn,12,3068,9.9792
+green,2026,Brooklyn,13,2989,9.779
+green,2026,Brooklyn,14,3135,9.147
+green,2026,Brooklyn,15,3190,8.7615
+green,2026,Brooklyn,16,3279,8.2903
+green,2026,Brooklyn,17,3760,8.1509
+green,2026,Brooklyn,18,3937,8.6881
+green,2026,Brooklyn,19,3447,9.316
+green,2026,Brooklyn,20,3238,9.9141
+green,2026,Brooklyn,21,3005,10.7708
+green,2026,Brooklyn,22,2906,12.0016
+green,2026,Brooklyn,23,2203,12.1575
+green,2026,Manhattan,0,1430,13.8294
+green,2026,Manhattan,1,767,14.0426
+green,2026,Manhattan,2,345,15.2454
+green,2026,Manhattan,3,273,15.4201
+green,2026,Manhattan,4,374,18.6404
+green,2026,Manhattan,5,1149,17.512
+green,2026,Manhattan,6,5201,13.4358
+green,2026,Manhattan,7,11797,11.1581
+green,2026,Manhattan,8,13725,10.0273
+green,2026,Manhattan,9,14078,10.4634
+green,2026,Manhattan,10,13214,10.7994
+green,2026,Manhattan,11,12697,10.601
+green,2026,Manhattan,12,13557,10.6824
+green,2026,Manhattan,13,13155,10.374
+green,2026,Manhattan,14,14901,9.8829
+green,2026,Manhattan,15,16383,9.5802
+green,2026,Manhattan,16,17180,9.7405
+green,2026,Manhattan,17,16757,9.9749
+green,2026,Manhattan,18,15277,10.5688
+green,2026,Manhattan,19,11123,11.3886
+green,2026,Manhattan,20,7648,12.0105
+green,2026,Manhattan,21,5972,12.4248
+green,2026,Manhattan,22,4392,12.8816
+green,2026,Manhattan,23,2882,13.3811
+green,2026,Queens,0,2359,14.9847
+green,2026,Queens,1,1475,14.6161
+green,2026,Queens,2,1027,17.5965
+green,2026,Queens,3,768,17.3017
+green,2026,Queens,4,797,17.816
+green,2026,Queens,5,794,17.0621
+green,2026,Queens,6,1031,15.4402
+green,2026,Queens,7,1945,13.5061
+green,2026,Queens,8,2764,13.0342
+green,2026,Queens,9,3081,13.295
+green,2026,Queens,10,3138,13.2637
+green,2026,Queens,11,3451,13.611
+green,2026,Queens,12,3790,12.9116
+green,2026,Queens,13,3969,12.3371
+green,2026,Queens,14,4615,11.7584
+green,2026,Queens,15,5003,11.1004
+green,2026,Queens,16,6080,11.5041
+green,2026,Queens,17,7001,11.3824
+green,2026,Queens,18,6634,11.5029
+green,2026,Queens,19,4861,11.9324
+green,2026,Queens,20,4030,12.6218
+green,2026,Queens,21,4078,14.3856
+green,2026,Queens,22,3939,15.3642
+green,2026,Queens,23,3136,15.4369
+green,2026,Staten Island,0,1,20.0858
+green,2026,Staten Island,1,5,16.0645
+green,2026,Staten Island,3,1,41.954
+green,2026,Staten Island,6,2,27.0132
+green,2026,Staten Island,7,2,15.2188
+green,2026,Staten Island,8,2,12.5346
+green,2026,Staten Island,9,3,12.9367
+green,2026,Staten Island,10,3,16.5498
+green,2026,Staten Island,11,4,11.2016
+green,2026,Staten Island,12,2,14.1809
+green,2026,Staten Island,13,1,22.1832
+green,2026,Staten Island,14,4,15.6078
+green,2026,Staten Island,15,6,12.2513
+green,2026,Staten Island,16,2,13.2113
+green,2026,Staten Island,17,3,13.2837
+green,2026,Staten Island,18,8,17.0945
+green,2026,Staten Island,19,2,14.4506
+green,2026,Staten Island,21,1,38.5886
+green,2026,Staten Island,22,4,21.3029
+green,2026,Staten Island,23,8,14.4592
+yellow,2019,Bronx,0,3001,17.9895
+yellow,2019,Bronx,1,2187,17.5633
+yellow,2019,Bronx,2,1624,17.8856
+yellow,2019,Bronx,3,1890,20.1531
+yellow,2019,Bronx,4,3197,22.5427
+yellow,2019,Bronx,5,6104,24.2746
+yellow,2019,Bronx,6,11317,19.7659
+yellow,2019,Bronx,7,13888,15.4126
+yellow,2019,Bronx,8,11777,14.9588
+yellow,2019,Bronx,9,10288,16.1147
+yellow,2019,Bronx,10,8496,16.4015
+yellow,2019,Bronx,11,7317,15.9842
+yellow,2019,Bronx,12,7705,15.3183
+yellow,2019,Bronx,13,7838,15.2271
+yellow,2019,Bronx,14,7968,14.0213
+yellow,2019,Bronx,15,7354,13.2011
+yellow,2019,Bronx,16,6607,12.9361
+yellow,2019,Bronx,17,7340,12.6716
+yellow,2019,Bronx,18,6605,13.7593
+yellow,2019,Bronx,19,5228,15.5908
+yellow,2019,Bronx,20,4741,17.4642
+yellow,2019,Bronx,21,4725,17.8541
+yellow,2019,Bronx,22,4097,17.8032
+yellow,2019,Bronx,23,3780,18.5175
+yellow,2019,Brooklyn,0,49679,14.6846
+yellow,2019,Brooklyn,1,35694,15.3442
+yellow,2019,Brooklyn,2,24826,15.8337
+yellow,2019,Brooklyn,3,18868,16.6644
+yellow,2019,Brooklyn,4,18602,18.0195
+yellow,2019,Brooklyn,5,19143,19.9998
+yellow,2019,Brooklyn,6,39587,17.9241
+yellow,2019,Brooklyn,7,57139,14.7969
+yellow,2019,Brooklyn,8,62835,12.8729
+yellow,2019,Brooklyn,9,47355,13.0946
+yellow,2019,Brooklyn,10,37989,13.2605
+yellow,2019,Brooklyn,11,35983,13.0609
+yellow,2019,Brooklyn,12,38516,12.9028
+yellow,2019,Brooklyn,13,41030,12.593
+yellow,2019,Brooklyn,14,40568,11.877
+yellow,2019,Brooklyn,15,37906,11.4334
+yellow,2019,Brooklyn,16,34844,11.4019
+yellow,2019,Brooklyn,17,40571,11.1945
+yellow,2019,Brooklyn,18,48540,11.5108
+yellow,2019,Brooklyn,19,46053,12.3743
+yellow,2019,Brooklyn,20,43701,13.2601
+yellow,2019,Brooklyn,21,49069,13.7637
+yellow,2019,Brooklyn,22,57130,14.112
+yellow,2019,Brooklyn,23,60021,14.3052
+yellow,2019,EWR,0,1,58.0645
+yellow,2019,EWR,1,2,16.4168
+yellow,2019,EWR,2,5,33.3458
+yellow,2019,EWR,3,1,25.1163
+yellow,2019,EWR,4,8,11.0804
+yellow,2019,EWR,5,22,15.38
+yellow,2019,EWR,6,30,15.4933
+yellow,2019,EWR,7,24,13.7352
+yellow,2019,EWR,8,15,20.9061
+yellow,2019,EWR,9,19,20.7576
+yellow,2019,EWR,10,18,20.3067
+yellow,2019,EWR,11,14,21.5994
+yellow,2019,EWR,12,24,26.8066
+yellow,2019,EWR,13,22,23.4711
+yellow,2019,EWR,14,51,17.1492
+yellow,2019,EWR,15,61,15.916
+yellow,2019,EWR,16,47,14.3673
+yellow,2019,EWR,17,37,15.5612
+yellow,2019,EWR,18,39,22.4731
+yellow,2019,EWR,19,34,20.1998
+yellow,2019,EWR,20,16,17.8735
+yellow,2019,EWR,21,12,26.8706
+yellow,2019,EWR,22,4,27.9529
+yellow,2019,EWR,23,4,21.5246
+yellow,2019,Manhattan,0,2157612,13.296
+yellow,2019,Manhattan,1,1531644,14.1149
+yellow,2019,Manhattan,2,1085736,14.8137
+yellow,2019,Manhattan,3,754303,15.8221
+yellow,2019,Manhattan,4,560276,18.2974
+yellow,2019,Manhattan,5,629645,18.5334
+yellow,2019,Manhattan,6,1516944,15.2605
+yellow,2019,Manhattan,7,2736258,11.9922
+yellow,2019,Manhattan,8,3473231,9.9755
+yellow,2019,Manhattan,9,3559849,9.5616
+yellow,2019,Manhattan,10,3581513,9.5167
+yellow,2019,Manhattan,11,3789488,9.2323
+yellow,2019,Manhattan,12,4014879,9.1188
+yellow,2019,Manhattan,13,4026849,9.2348
+yellow,2019,Manhattan,14,4207489,9.0438
+yellow,2019,Manhattan,15,4222637,8.8561
+yellow,2019,Manhattan,16,3944844,9.0174
+yellow,2019,Manhattan,17,4507815,8.9533
+yellow,2019,Manhattan,18,5032380,9.2167
+yellow,2019,Manhattan,19,4752649,9.9736
+yellow,2019,Manhattan,20,4280729,10.8944
+yellow,2019,Manhattan,21,4228571,11.4183
+yellow,2019,Manhattan,22,3931284,11.8199
+yellow,2019,Manhattan,23,3048595,12.4216
+yellow,2019,Queens,0,206433,29.667
+yellow,2019,Queens,1,103649,29.5525
+yellow,2019,Queens,2,45608,26.87
+yellow,2019,Queens,3,29073,24.555
+yellow,2019,Queens,4,41760,25.2431
+yellow,2019,Queens,5,89309,27.8223
+yellow,2019,Queens,6,142404,22.7889
+yellow,2019,Queens,7,189507,19.5232
+yellow,2019,Queens,8,209827,18.5027
+yellow,2019,Queens,9,218012,19.6693
+yellow,2019,Queens,10,248026,20.43
+yellow,2019,Queens,11,235098,20.2354
+yellow,2019,Queens,12,258833,20.6864
+yellow,2019,Queens,13,284831,20.3285
+yellow,2019,Queens,14,328744,18.4589
+yellow,2019,Queens,15,337109,17.1938
+yellow,2019,Queens,16,342435,17.3363
+yellow,2019,Queens,17,341554,17.8275
+yellow,2019,Queens,18,321632,19.7074
+yellow,2019,Queens,19,308185,22.7478
+yellow,2019,Queens,20,335491,25.011
+yellow,2019,Queens,21,330841,25.5986
+yellow,2019,Queens,22,295704,26.6541
+yellow,2019,Queens,23,269133,28.236
+yellow,2019,Staten Island,0,62,29.0618
+yellow,2019,Staten Island,1,58,26.9086
+yellow,2019,Staten Island,2,45,23.9726
+yellow,2019,Staten Island,3,35,28.0154
+yellow,2019,Staten Island,4,30,25.7698
+yellow,2019,Staten Island,5,30,25.6885
+yellow,2019,Staten Island,6,142,20.7816
+yellow,2019,Staten Island,7,95,21.2034
+yellow,2019,Staten Island,8,157,20.1114
+yellow,2019,Staten Island,9,219,25.3195
+yellow,2019,Staten Island,10,220,25.1034
+yellow,2019,Staten Island,11,300,26.6243
+yellow,2019,Staten Island,12,358,27.408
+yellow,2019,Staten Island,13,199,23.4696
+yellow,2019,Staten Island,14,123,18.4025
+yellow,2019,Staten Island,15,111,19.3378
+yellow,2019,Staten Island,16,168,19.172
+yellow,2019,Staten Island,17,152,18.4232
+yellow,2019,Staten Island,18,92,21.1759
+yellow,2019,Staten Island,19,109,21.4944
+yellow,2019,Staten Island,20,87,25.9031
+yellow,2019,Staten Island,21,79,28.8354
+yellow,2019,Staten Island,22,87,26.597
+yellow,2019,Staten Island,23,86,26.7556
+yellow,2020,Bronx,0,2511,22.2072
+yellow,2020,Bronx,1,2669,26.6294
+yellow,2020,Bronx,2,2411,28.6167
+yellow,2020,Bronx,3,3495,30.744
+yellow,2020,Bronx,4,5386,31.0959
+yellow,2020,Bronx,5,4749,26.945
+yellow,2020,Bronx,6,6453,22.7484
+yellow,2020,Bronx,7,7617,18.5561
+yellow,2020,Bronx,8,7336,17.1057
+yellow,2020,Bronx,9,6966,17.6667
+yellow,2020,Bronx,10,6871,17.1944
+yellow,2020,Bronx,11,6702,17.0028
+yellow,2020,Bronx,12,6957,16.5513
+yellow,2020,Bronx,13,7449,15.9276
+yellow,2020,Bronx,14,7425,15.2277
+yellow,2020,Bronx,15,6993,14.6941
+yellow,2020,Bronx,16,6972,14.8004
+yellow,2020,Bronx,17,5943,14.8554
+yellow,2020,Bronx,18,4823,16.0021
+yellow,2020,Bronx,19,4140,17.689
+yellow,2020,Bronx,20,3830,19.5087
+yellow,2020,Bronx,21,3309,19.9256
+yellow,2020,Bronx,22,2988,21.0727
+yellow,2020,Bronx,23,3506,21.8107
+yellow,2020,Brooklyn,0,10957,16.3701
+yellow,2020,Brooklyn,1,10749,19.8587
+yellow,2020,Brooklyn,2,7953,20.3504
+yellow,2020,Brooklyn,3,8982,23.2779
+yellow,2020,Brooklyn,4,11674,24.6988
+yellow,2020,Brooklyn,5,7908,21.0089
+yellow,2020,Brooklyn,6,13337,18.9792
+yellow,2020,Brooklyn,7,19155,15.6174
+yellow,2020,Brooklyn,8,23251,14.0011
+yellow,2020,Brooklyn,9,20228,14.079
+yellow,2020,Brooklyn,10,18410,14.3454
+yellow,2020,Brooklyn,11,17719,14.3013
+yellow,2020,Brooklyn,12,18894,14.0772
+yellow,2020,Brooklyn,13,19681,13.6487
+yellow,2020,Brooklyn,14,18867,12.8109
+yellow,2020,Brooklyn,15,17370,12.661
+yellow,2020,Brooklyn,16,16352,12.6007
+yellow,2020,Brooklyn,17,16520,12.5586
+yellow,2020,Brooklyn,18,16040,13.1105
+yellow,2020,Brooklyn,19,13505,14.1702
+yellow,2020,Brooklyn,20,11792,15.5366
+yellow,2020,Brooklyn,21,11789,15.8152
+yellow,2020,Brooklyn,22,13582,16.1337
+yellow,2020,Brooklyn,23,12933,16.3767
+yellow,2020,EWR,1,1,39.2779
+yellow,2020,EWR,3,1,27.2269
+yellow,2020,EWR,4,2,8.5286
+yellow,2020,EWR,5,6,17.8563
+yellow,2020,EWR,6,8,15.7796
+yellow,2020,EWR,7,3,16.8681
+yellow,2020,EWR,8,2,37.2604
+yellow,2020,EWR,9,2,0.3266
+yellow,2020,EWR,10,4,18.2657
+yellow,2020,EWR,11,6,26.0147
+yellow,2020,EWR,12,6,17.4849
+yellow,2020,EWR,13,9,27.734
+yellow,2020,EWR,14,7,12.6604
+yellow,2020,EWR,15,16,32.2719
+yellow,2020,EWR,16,9,18.9983
+yellow,2020,EWR,17,11,20.1286
+yellow,2020,EWR,18,11,11.7117
+yellow,2020,EWR,19,5,9.0917
+yellow,2020,EWR,20,1,29.3207
+yellow,2020,EWR,21,1,30.5125
+yellow,2020,EWR,22,2,12.3543
+yellow,2020,EWR,23,1,36.7079
+yellow,2020,Manhattan,0,463577,14.3667
+yellow,2020,Manhattan,1,325587,14.7828
+yellow,2020,Manhattan,2,222458,15.3638
+yellow,2020,Manhattan,3,157327,16.1558
+yellow,2020,Manhattan,4,120472,18.4237
+yellow,2020,Manhattan,5,153822,18.2485
+yellow,2020,Manhattan,6,426724,15.5387
+yellow,2020,Manhattan,7,795122,12.748
+yellow,2020,Manhattan,8,1065729,10.829
+yellow,2020,Manhattan,9,1094785,10.5616
+yellow,2020,Manhattan,10,1122798,10.6785
+yellow,2020,Manhattan,11,1201789,10.4906
+yellow,2020,Manhattan,12,1304645,10.4763
+yellow,2020,Manhattan,13,1333273,10.5122
+yellow,2020,Manhattan,14,1418440,10.1917
+yellow,2020,Manhattan,15,1439979,10.0377
+yellow,2020,Manhattan,16,1363875,10.2015
+yellow,2020,Manhattan,17,1485519,10.2217
+yellow,2020,Manhattan,18,1537930,10.6077
+yellow,2020,Manhattan,19,1333787,11.4099
+yellow,2020,Manhattan,20,1094000,12.1487
+yellow,2020,Manhattan,21,1015233,12.6022
+yellow,2020,Manhattan,22,903682,12.9892
+yellow,2020,Manhattan,23,670477,13.7627
+yellow,2020,Queens,0,39084,30.8926
+yellow,2020,Queens,1,16968,28.8399
+yellow,2020,Queens,2,8675,26.2349
+yellow,2020,Queens,3,9606,27.9348
+yellow,2020,Queens,4,13410,28.079
+yellow,2020,Queens,5,24055,29.1967
+yellow,2020,Queens,6,35441,24.0522
+yellow,2020,Queens,7,44964,20.9104
+yellow,2020,Queens,8,47795,20.0943
+yellow,2020,Queens,9,46812,21.2848
+yellow,2020,Queens,10,56327,22.3223
+yellow,2020,Queens,11,53063,22.4608
+yellow,2020,Queens,12,61890,23.0897
+yellow,2020,Queens,13,70099,22.5659
+yellow,2020,Queens,14,80158,20.9137
+yellow,2020,Queens,15,84965,20.6851
+yellow,2020,Queens,16,87579,20.8958
+yellow,2020,Queens,17,80509,21.331
+yellow,2020,Queens,18,81253,23.0725
+yellow,2020,Queens,19,74625,26.0792
+yellow,2020,Queens,20,77554,28.139
+yellow,2020,Queens,21,72153,28.6813
+yellow,2020,Queens,22,68780,29.2787
+yellow,2020,Queens,23,58330,29.6877
+yellow,2020,Staten Island,0,79,41.5899
+yellow,2020,Staten Island,1,99,41.405
+yellow,2020,Staten Island,2,80,44.2692
+yellow,2020,Staten Island,3,100,40.9003
+yellow,2020,Staten Island,4,153,36.6805
+yellow,2020,Staten Island,5,200,37.3627
+yellow,2020,Staten Island,6,141,28.9843
+yellow,2020,Staten Island,7,58,28.351
+yellow,2020,Staten Island,8,93,32.0311
+yellow,2020,Staten Island,9,154,29.7998
+yellow,2020,Staten Island,10,221,29.5223
+yellow,2020,Staten Island,11,222,31.0749
+yellow,2020,Staten Island,12,140,31.578
+yellow,2020,Staten Island,13,120,27.4537
+yellow,2020,Staten Island,14,129,26.7223
+yellow,2020,Staten Island,15,104,27.3898
+yellow,2020,Staten Island,16,135,26.5661
+yellow,2020,Staten Island,17,216,27.2668
+yellow,2020,Staten Island,18,187,29.3383
+yellow,2020,Staten Island,19,147,32.5943
+yellow,2020,Staten Island,20,102,37.842
+yellow,2020,Staten Island,21,134,34.3684
+yellow,2020,Staten Island,22,121,37.1856
+yellow,2020,Staten Island,23,85,39.6006
+yellow,2021,Bronx,0,1476,20.8484
+yellow,2021,Bronx,1,871,21.7134
+yellow,2021,Bronx,2,626,21.5584
+yellow,2021,Bronx,3,539,23.2709
+yellow,2021,Bronx,4,1283,26.0428
+yellow,2021,Bronx,5,3056,25.2593
+yellow,2021,Bronx,6,5450,22.4852
+yellow,2021,Bronx,7,7326,18.2778
+yellow,2021,Bronx,8,7837,16.857
+yellow,2021,Bronx,9,7877,17.7886
+yellow,2021,Bronx,10,7736,17.8476
+yellow,2021,Bronx,11,7679,17.2447
+yellow,2021,Bronx,12,7736,16.3981
+yellow,2021,Bronx,13,7791,15.5562
+yellow,2021,Bronx,14,7839,14.4705
+yellow,2021,Bronx,15,6975,13.873
+yellow,2021,Bronx,16,6466,13.6474
+yellow,2021,Bronx,17,5757,14.0562
+yellow,2021,Bronx,18,4578,15.8704
+yellow,2021,Bronx,19,3718,17.6857
+yellow,2021,Bronx,20,3281,19.5328
+yellow,2021,Bronx,21,2644,20.668
+yellow,2021,Bronx,22,2448,20.4082
+yellow,2021,Bronx,23,2297,21.312
+yellow,2021,Brooklyn,0,11002,16.6932
+yellow,2021,Brooklyn,1,7123,17.3304
+yellow,2021,Brooklyn,2,5074,17.8312
+yellow,2021,Brooklyn,3,3707,19.6537
+yellow,2021,Brooklyn,4,4653,22.2555
+yellow,2021,Brooklyn,5,6059,21.6591
+yellow,2021,Brooklyn,6,10860,20.4244
+yellow,2021,Brooklyn,7,15804,16.6563
+yellow,2021,Brooklyn,8,19086,15.3709
+yellow,2021,Brooklyn,9,19487,15.059
+yellow,2021,Brooklyn,10,19268,14.89
+yellow,2021,Brooklyn,11,19284,14.7451
+yellow,2021,Brooklyn,12,19597,14.5179
+yellow,2021,Brooklyn,13,20222,13.8558
+yellow,2021,Brooklyn,14,19740,12.7897
+yellow,2021,Brooklyn,15,18164,12.4324
+yellow,2021,Brooklyn,16,17062,12.3921
+yellow,2021,Brooklyn,17,17109,12.6094
+yellow,2021,Brooklyn,18,16495,12.9573
+yellow,2021,Brooklyn,19,13700,14.4061
+yellow,2021,Brooklyn,20,11169,16.0097
+yellow,2021,Brooklyn,21,10435,16.2748
+yellow,2021,Brooklyn,22,12558,16.0875
+yellow,2021,Brooklyn,23,13066,16.288
+yellow,2021,EWR,0,2,26.0674
+yellow,2021,EWR,1,4,35.6904
+yellow,2021,EWR,4,5,16.9348
+yellow,2021,EWR,5,5,12.5869
+yellow,2021,EWR,6,8,11.9965
+yellow,2021,EWR,7,10,16.2101
+yellow,2021,EWR,8,7,20.2332
+yellow,2021,EWR,9,4,17.3232
+yellow,2021,EWR,10,8,24.7226
+yellow,2021,EWR,11,7,25.4944
+yellow,2021,EWR,12,3,32.9431
+yellow,2021,EWR,13,11,14.5838
+yellow,2021,EWR,14,18,14.7517
+yellow,2021,EWR,15,12,14.6206
+yellow,2021,EWR,16,14,12.4333
+yellow,2021,EWR,17,15,16.6982
+yellow,2021,EWR,18,11,14.4249
+yellow,2021,EWR,19,5,18.9945
+yellow,2021,EWR,20,4,21.0839
+yellow,2021,EWR,21,3,25.0141
+yellow,2021,EWR,22,1,24.2781
+yellow,2021,EWR,23,1,32.1831
+yellow,2021,Manhattan,0,582032,14.8936
+yellow,2021,Manhattan,1,384722,15.4421
+yellow,2021,Manhattan,2,256636,15.9115
+yellow,2021,Manhattan,3,162039,16.7153
+yellow,2021,Manhattan,4,109043,19.3513
+yellow,2021,Manhattan,5,135653,20.1377
+yellow,2021,Manhattan,6,389792,16.7083
+yellow,2021,Manhattan,7,765290,13.7118
+yellow,2021,Manhattan,8,1098119,11.5898
+yellow,2021,Manhattan,9,1244635,11.2334
+yellow,2021,Manhattan,10,1396162,10.9744
+yellow,2021,Manhattan,11,1547337,10.5771
+yellow,2021,Manhattan,12,1692265,10.4179
+yellow,2021,Manhattan,13,1733598,10.3961
+yellow,2021,Manhattan,14,1859434,9.9898
+yellow,2021,Manhattan,15,1893271,9.7635
+yellow,2021,Manhattan,16,1822232,9.7952
+yellow,2021,Manhattan,17,1948306,10.0336
+yellow,2021,Manhattan,18,2000390,10.7005
+yellow,2021,Manhattan,19,1741879,11.5762
+yellow,2021,Manhattan,20,1389021,12.1825
+yellow,2021,Manhattan,21,1247193,12.819
+yellow,2021,Manhattan,22,1110669,13.3274
+yellow,2021,Manhattan,23,859416,14.1286
+yellow,2021,Queens,0,63148,31.9346
+yellow,2021,Queens,1,26197,32.4589
+yellow,2021,Queens,2,10875,31.0813
+yellow,2021,Queens,3,6662,29.5719
+yellow,2021,Queens,4,8178,28.1297
+yellow,2021,Queens,5,23497,29.979
+yellow,2021,Queens,6,53325,24.9269
+yellow,2021,Queens,7,65269,21.6869
+yellow,2021,Queens,8,68455,21.2949
+yellow,2021,Queens,9,78311,22.2401
+yellow,2021,Queens,10,87436,22.1011
+yellow,2021,Queens,11,82005,21.8564
+yellow,2021,Queens,12,95365,21.5942
+yellow,2021,Queens,13,102278,21.0807
+yellow,2021,Queens,14,124951,19.8107
+yellow,2021,Queens,15,131295,19.8534
+yellow,2021,Queens,16,130894,19.8705
+yellow,2021,Queens,17,124414,20.9014
+yellow,2021,Queens,18,115415,22.6377
+yellow,2021,Queens,19,110758,25.7751
+yellow,2021,Queens,20,105822,27.9643
+yellow,2021,Queens,21,106937,29.4753
+yellow,2021,Queens,22,110523,29.7382
+yellow,2021,Queens,23,95864,30.3231
+yellow,2021,Staten Island,0,151,36.6221
+yellow,2021,Staten Island,1,77,36.4057
+yellow,2021,Staten Island,2,23,33.1615
+yellow,2021,Staten Island,3,14,23.3975
+yellow,2021,Staten Island,4,101,40.8989
+yellow,2021,Staten Island,5,94,37.6095
+yellow,2021,Staten Island,6,85,32.8891
+yellow,2021,Staten Island,7,97,30.0171
+yellow,2021,Staten Island,8,155,27.9784
+yellow,2021,Staten Island,9,223,29.5046
+yellow,2021,Staten Island,10,179,31.6321
+yellow,2021,Staten Island,11,270,31.2206
+yellow,2021,Staten Island,12,157,29.4577
+yellow,2021,Staten Island,13,146,29.0427
+yellow,2021,Staten Island,14,137,29.1926
+yellow,2021,Staten Island,15,148,27.288
+yellow,2021,Staten Island,16,168,27.2603
+yellow,2021,Staten Island,17,208,26.614
+yellow,2021,Staten Island,18,206,27.3537
+yellow,2021,Staten Island,19,132,33.1748
+yellow,2021,Staten Island,20,114,33.218
+yellow,2021,Staten Island,21,81,34.776
+yellow,2021,Staten Island,22,98,35.7222
+yellow,2021,Staten Island,23,109,34.6617
+yellow,2022,Bronx,0,653,17.1826
+yellow,2022,Bronx,1,411,17.2993
+yellow,2022,Bronx,2,317,17.2169
+yellow,2022,Bronx,3,256,18.8851
+yellow,2022,Bronx,4,506,19.849
+yellow,2022,Bronx,5,1266,21.0544
+yellow,2022,Bronx,6,2153,17.7463
+yellow,2022,Bronx,7,2498,12.9551
+yellow,2022,Bronx,8,2909,12.2378
+yellow,2022,Bronx,9,2932,13.315
+yellow,2022,Bronx,10,2820,13.7278
+yellow,2022,Bronx,11,2775,13.5801
+yellow,2022,Bronx,12,2584,12.5647
+yellow,2022,Bronx,13,2462,12.5087
+yellow,2022,Bronx,14,2261,11.4465
+yellow,2022,Bronx,15,1957,10.809
+yellow,2022,Bronx,16,1816,10.9525
+yellow,2022,Bronx,17,1586,11.1173
+yellow,2022,Bronx,18,1381,12.5545
+yellow,2022,Bronx,19,1043,13.9358
+yellow,2022,Bronx,20,912,15.6757
+yellow,2022,Bronx,21,786,16.2304
+yellow,2022,Bronx,22,759,17.2655
+yellow,2022,Bronx,23,655,17.9607
+yellow,2022,Brooklyn,0,14153,15.0217
+yellow,2022,Brooklyn,1,9686,15.5717
+yellow,2022,Brooklyn,2,7173,16.3706
+yellow,2022,Brooklyn,3,5299,17.4291
+yellow,2022,Brooklyn,4,5026,19.5173
+yellow,2022,Brooklyn,5,3867,20.2798
+yellow,2022,Brooklyn,6,7668,17.9205
+yellow,2022,Brooklyn,7,11866,14.8663
+yellow,2022,Brooklyn,8,13612,13.321
+yellow,2022,Brooklyn,9,11472,12.9335
+yellow,2022,Brooklyn,10,10293,12.9821
+yellow,2022,Brooklyn,11,10829,12.8329
+yellow,2022,Brooklyn,12,11367,12.5702
+yellow,2022,Brooklyn,13,11386,12.4973
+yellow,2022,Brooklyn,14,11234,11.8115
+yellow,2022,Brooklyn,15,10956,11.3788
+yellow,2022,Brooklyn,16,11310,11.2425
+yellow,2022,Brooklyn,17,12553,11.1695
+yellow,2022,Brooklyn,18,13403,11.6583
+yellow,2022,Brooklyn,19,11973,12.7
+yellow,2022,Brooklyn,20,9865,13.2453
+yellow,2022,Brooklyn,21,10386,13.9147
+yellow,2022,Brooklyn,22,15026,14.3097
+yellow,2022,Brooklyn,23,17022,14.6117
+yellow,2022,EWR,0,1,44.6683
+yellow,2022,EWR,1,6,24.7141
+yellow,2022,EWR,2,1,76.0563
+yellow,2022,EWR,3,1,17.1429
+yellow,2022,EWR,4,3,12.0365
+yellow,2022,EWR,5,14,17.5105
+yellow,2022,EWR,6,20,14.8982
+yellow,2022,EWR,7,22,15.8697
+yellow,2022,EWR,8,9,23.2754
+yellow,2022,EWR,9,16,16.4359
+yellow,2022,EWR,10,12,19.3641
+yellow,2022,EWR,11,20,23.901
+yellow,2022,EWR,12,28,21.2849
+yellow,2022,EWR,13,25,17.988
+yellow,2022,EWR,14,54,15.4062
+yellow,2022,EWR,15,35,13.3376
+yellow,2022,EWR,16,47,12.2716
+yellow,2022,EWR,17,39,10.4349
+yellow,2022,EWR,18,34,14.6536
+yellow,2022,EWR,19,24,11.1128
+yellow,2022,EWR,20,15,21.0152
+yellow,2022,EWR,21,6,27.7395
+yellow,2022,EWR,22,5,10.052
+yellow,2022,EWR,23,4,34.6766
+yellow,2022,Manhattan,0,914582,13.7768
+yellow,2022,Manhattan,1,631828,14.4598
+yellow,2022,Manhattan,2,433954,15.0796
+yellow,2022,Manhattan,3,285063,16.1431
+yellow,2022,Manhattan,4,186658,19.2522
+yellow,2022,Manhattan,5,195518,19.8428
+yellow,2022,Manhattan,6,501825,16.2749
+yellow,2022,Manhattan,7,987499,13.1349
+yellow,2022,Manhattan,8,1336474,11.083
+yellow,2022,Manhattan,9,1508066,10.5891
+yellow,2022,Manhattan,10,1664589,10.2266
+yellow,2022,Manhattan,11,1820981,9.8059
+yellow,2022,Manhattan,12,1955007,9.6286
+yellow,2022,Manhattan,13,1980027,9.6529
+yellow,2022,Manhattan,14,2100866,9.3937
+yellow,2022,Manhattan,15,2147269,9.2771
+yellow,2022,Manhattan,16,2126521,9.2964
+yellow,2022,Manhattan,17,2346667,9.3974
+yellow,2022,Manhattan,18,2492409,9.8789
+yellow,2022,Manhattan,19,2239585,10.6875
+yellow,2022,Manhattan,20,1911761,11.3243
+yellow,2022,Manhattan,21,1823444,11.9275
+yellow,2022,Manhattan,22,1655596,12.3516
+yellow,2022,Manhattan,23,1304945,12.9989
+yellow,2022,Queens,0,117525,31.1837
+yellow,2022,Queens,1,46698,32.2168
+yellow,2022,Queens,2,17675,31.5484
+yellow,2022,Queens,3,9844,30.5498
+yellow,2022,Queens,4,10495,29.4225
+yellow,2022,Queens,5,32329,29.9168
+yellow,2022,Queens,6,71623,24.3393
+yellow,2022,Queens,7,92716,21.0876
+yellow,2022,Queens,8,107702,20.6505
+yellow,2022,Queens,9,118156,21.4843
+yellow,2022,Queens,10,134728,21.2727
+yellow,2022,Queens,11,134820,20.8467
+yellow,2022,Queens,12,154300,20.9215
+yellow,2022,Queens,13,171948,20.3569
+yellow,2022,Queens,14,199634,19.1519
+yellow,2022,Queens,15,211026,19.0506
+yellow,2022,Queens,16,210715,18.7284
+yellow,2022,Queens,17,199453,19.5056
+yellow,2022,Queens,18,186204,21.5268
+yellow,2022,Queens,19,186875,25.2494
+yellow,2022,Queens,20,183319,27.1068
+yellow,2022,Queens,21,188930,28.4093
+yellow,2022,Queens,22,188041,28.9738
+yellow,2022,Queens,23,175243,29.7216
+yellow,2022,Staten Island,0,14,27.6854
+yellow,2022,Staten Island,1,9,25.7917
+yellow,2022,Staten Island,2,5,23.6695
+yellow,2022,Staten Island,3,7,26.3403
+yellow,2022,Staten Island,4,8,31.5474
+yellow,2022,Staten Island,5,71,29.9624
+yellow,2022,Staten Island,6,195,25.9438
+yellow,2022,Staten Island,7,66,22.5335
+yellow,2022,Staten Island,8,108,19.1222
+yellow,2022,Staten Island,9,364,20.6068
+yellow,2022,Staten Island,10,94,17.9219
+yellow,2022,Staten Island,11,84,18.4339
+yellow,2022,Staten Island,12,86,19.6825
+yellow,2022,Staten Island,13,89,20.4547
+yellow,2022,Staten Island,14,87,16.4348
+yellow,2022,Staten Island,15,81,17.5573
+yellow,2022,Staten Island,16,233,17.7477
+yellow,2022,Staten Island,17,115,17.6872
+yellow,2022,Staten Island,18,60,19.3045
+yellow,2022,Staten Island,19,48,22.812
+yellow,2022,Staten Island,20,106,28.6778
+yellow,2022,Staten Island,21,26,27.4705
+yellow,2022,Staten Island,22,27,22.07
+yellow,2022,Staten Island,23,21,22.0753
+yellow,2023,Bronx,0,506,17.4404
+yellow,2023,Bronx,1,363,16.8524
+yellow,2023,Bronx,2,242,17.6057
+yellow,2023,Bronx,3,247,19.4538
+yellow,2023,Bronx,4,1065,18.7222
+yellow,2023,Bronx,5,2158,18.4365
+yellow,2023,Bronx,6,3638,14.5631
+yellow,2023,Bronx,7,3589,11.0514
+yellow,2023,Bronx,8,4366,11.355
+yellow,2023,Bronx,9,4637,11.2253
+yellow,2023,Bronx,10,4415,11.7334
+yellow,2023,Bronx,11,4412,11.3918
+yellow,2023,Bronx,12,3950,11.5512
+yellow,2023,Bronx,13,3196,11.2787
+yellow,2023,Bronx,14,2780,10.5355
+yellow,2023,Bronx,15,2188,10.186
+yellow,2023,Bronx,16,2058,10.1334
+yellow,2023,Bronx,17,1724,10.5558
+yellow,2023,Bronx,18,1377,11.5691
+yellow,2023,Bronx,19,959,13.7039
+yellow,2023,Bronx,20,751,15.4696
+yellow,2023,Bronx,21,830,16.5286
+yellow,2023,Bronx,22,738,16.779
+yellow,2023,Bronx,23,637,17.752
+yellow,2023,Brooklyn,0,11842,14.5827
+yellow,2023,Brooklyn,1,8458,15.1711
+yellow,2023,Brooklyn,2,6410,16.5102
+yellow,2023,Brooklyn,3,5294,18.0865
+yellow,2023,Brooklyn,4,5771,19.0874
+yellow,2023,Brooklyn,5,4870,18.4244
+yellow,2023,Brooklyn,6,8513,16.2727
+yellow,2023,Brooklyn,7,12597,13.5291
+yellow,2023,Brooklyn,8,14565,12.2775
+yellow,2023,Brooklyn,9,13198,12.0963
+yellow,2023,Brooklyn,10,11667,11.9259
+yellow,2023,Brooklyn,11,11513,11.6054
+yellow,2023,Brooklyn,12,11524,11.5103
+yellow,2023,Brooklyn,13,11030,11.5638
+yellow,2023,Brooklyn,14,10577,10.8733
+yellow,2023,Brooklyn,15,10207,10.4473
+yellow,2023,Brooklyn,16,9528,10.5839
+yellow,2023,Brooklyn,17,10863,10.5573
+yellow,2023,Brooklyn,18,10769,11.1013
+yellow,2023,Brooklyn,19,9659,12.1579
+yellow,2023,Brooklyn,20,8378,13.1703
+yellow,2023,Brooklyn,21,9216,13.694
+yellow,2023,Brooklyn,22,12210,13.9274
+yellow,2023,Brooklyn,23,13396,14.1932
+yellow,2023,EWR,0,4,40.6777
+yellow,2023,EWR,1,1,38.1429
+yellow,2023,EWR,2,3,24.5012
+yellow,2023,EWR,3,3,36.2079
+yellow,2023,EWR,4,4,39.8496
+yellow,2023,EWR,5,11,30.96
+yellow,2023,EWR,6,9,28.2043
+yellow,2023,EWR,7,10,17.11
+yellow,2023,EWR,8,8,23.5301
+yellow,2023,EWR,9,10,19.764
+yellow,2023,EWR,10,8,21.473
+yellow,2023,EWR,11,9,17.2392
+yellow,2023,EWR,12,23,20.515
+yellow,2023,EWR,13,19,21.4156
+yellow,2023,EWR,14,24,22.2311
+yellow,2023,EWR,15,31,19.7301
+yellow,2023,EWR,16,26,19.8072
+yellow,2023,EWR,17,17,16.8818
+yellow,2023,EWR,18,23,18.2124
+yellow,2023,EWR,19,11,19.793
+yellow,2023,EWR,20,12,31.8908
+yellow,2023,EWR,21,7,25.4493
+yellow,2023,EWR,22,8,27.4186
+yellow,2023,EWR,23,9,31.3128
+yellow,2023,Manhattan,0,889625,12.495
+yellow,2023,Manhattan,1,626636,13.2143
+yellow,2023,Manhattan,2,425074,13.8891
+yellow,2023,Manhattan,3,278623,15.1409
+yellow,2023,Manhattan,4,177430,18.3958
+yellow,2023,Manhattan,5,170725,19.2986
+yellow,2023,Manhattan,6,416699,15.6856
+yellow,2023,Manhattan,7,887006,12.5412
+yellow,2023,Manhattan,8,1260547,10.5864
+yellow,2023,Manhattan,9,1421197,10.0503
+yellow,2023,Manhattan,10,1539673,9.676
+yellow,2023,Manhattan,11,1685572,9.2104
+yellow,2023,Manhattan,12,1823487,9.0278
+yellow,2023,Manhattan,13,1861070,9.0285
+yellow,2023,Manhattan,14,1967984,8.7896
+yellow,2023,Manhattan,15,2020174,8.5369
+yellow,2023,Manhattan,16,2016115,8.6239
+yellow,2023,Manhattan,17,2235173,8.6611
+yellow,2023,Manhattan,18,2367181,9.0817
+yellow,2023,Manhattan,19,2086077,9.7867
+yellow,2023,Manhattan,20,1835035,10.5635
+yellow,2023,Manhattan,21,1833471,11.0525
+yellow,2023,Manhattan,22,1672782,11.3516
+yellow,2023,Manhattan,23,1268569,11.8191
+yellow,2023,Queens,0,118428,30.0922
+yellow,2023,Queens,1,47310,31.3266
+yellow,2023,Queens,2,17244,31.1664
+yellow,2023,Queens,3,9661,30.6931
+yellow,2023,Queens,4,10543,29.8843
+yellow,2023,Queens,5,28594,29.0553
+yellow,2023,Queens,6,68920,24.0972
+yellow,2023,Queens,7,88608,20.7436
+yellow,2023,Queens,8,102373,19.8635
+yellow,2023,Queens,9,126633,20.6365
+yellow,2023,Queens,10,146185,20.2608
+yellow,2023,Queens,11,145077,19.9016
+yellow,2023,Queens,12,163176,20.1808
+yellow,2023,Queens,13,187739,19.7382
+yellow,2023,Queens,14,227111,18.3819
+yellow,2023,Queens,15,230931,17.7625
+yellow,2023,Queens,16,237144,18.169
+yellow,2023,Queens,17,217779,18.9878
+yellow,2023,Queens,18,204931,21.0559
+yellow,2023,Queens,19,212911,24.0697
+yellow,2023,Queens,20,213664,26.287
+yellow,2023,Queens,21,210739,27.6261
+yellow,2023,Queens,22,209750,27.4986
+yellow,2023,Queens,23,209462,28.2397
+yellow,2023,Staten Island,0,12,30.7174
+yellow,2023,Staten Island,1,4,26.8904
+yellow,2023,Staten Island,2,7,28.2932
+yellow,2023,Staten Island,3,7,40.9748
+yellow,2023,Staten Island,4,14,35.7402
+yellow,2023,Staten Island,5,156,29.0833
+yellow,2023,Staten Island,6,121,28.0836
+yellow,2023,Staten Island,7,43,30.682
+yellow,2023,Staten Island,8,52,22.9138
+yellow,2023,Staten Island,9,79,23.2946
+yellow,2023,Staten Island,10,125,20.8432
+yellow,2023,Staten Island,11,71,20.3255
+yellow,2023,Staten Island,12,58,21.7776
+yellow,2023,Staten Island,13,79,21.9582
+yellow,2023,Staten Island,14,61,21.4133
+yellow,2023,Staten Island,15,55,19.1024
+yellow,2023,Staten Island,16,130,18.5996
+yellow,2023,Staten Island,17,53,18.9788
+yellow,2023,Staten Island,18,41,21.3883
+yellow,2023,Staten Island,19,57,23.8429
+yellow,2023,Staten Island,20,39,21.2648
+yellow,2023,Staten Island,21,36,22.3918
+yellow,2023,Staten Island,22,55,24.5862
+yellow,2023,Staten Island,23,24,21.4348
+yellow,2024,Bronx,0,2023,19.3144
+yellow,2024,Bronx,1,1081,19.3207
+yellow,2024,Bronx,2,671,19.436
+yellow,2024,Bronx,3,852,20.2073
+yellow,2024,Bronx,4,2511,19.9809
+yellow,2024,Bronx,5,4516,18.0543
+yellow,2024,Bronx,6,8649,15.469
+yellow,2024,Bronx,7,10840,12.9287
+yellow,2024,Bronx,8,9633,12.0559
+yellow,2024,Bronx,9,7989,12.484
+yellow,2024,Bronx,10,6755,12.6993
+yellow,2024,Bronx,11,6627,12.4267
+yellow,2024,Bronx,12,6486,12.5183
+yellow,2024,Bronx,13,6284,12.0592
+yellow,2024,Bronx,14,6030,11.4532
+yellow,2024,Bronx,15,5112,11.0037
+yellow,2024,Bronx,16,4511,11.0209
+yellow,2024,Bronx,17,3970,11.3325
+yellow,2024,Bronx,18,3132,12.7456
+yellow,2024,Bronx,19,2606,14.515
+yellow,2024,Bronx,20,2785,16.097
+yellow,2024,Bronx,21,2727,17.2461
+yellow,2024,Bronx,22,3212,18.1764
+yellow,2024,Bronx,23,3017,18.8317
+yellow,2024,Brooklyn,0,23353,14.7153
+yellow,2024,Brooklyn,1,14288,15.5248
+yellow,2024,Brooklyn,2,11236,16.4114
+yellow,2024,Brooklyn,3,11098,17.7085
+yellow,2024,Brooklyn,4,13098,17.9199
+yellow,2024,Brooklyn,5,13828,16.226
+yellow,2024,Brooklyn,6,24548,13.5915
+yellow,2024,Brooklyn,7,35266,11.5671
+yellow,2024,Brooklyn,8,37574,10.5948
+yellow,2024,Brooklyn,9,31847,10.5968
+yellow,2024,Brooklyn,10,26871,10.4309
+yellow,2024,Brooklyn,11,26069,10.2127
+yellow,2024,Brooklyn,12,27089,10.1553
+yellow,2024,Brooklyn,13,26042,10.1039
+yellow,2024,Brooklyn,14,25088,9.7715
+yellow,2024,Brooklyn,15,22905,9.4469
+yellow,2024,Brooklyn,16,19589,9.4311
+yellow,2024,Brooklyn,17,21724,9.6817
+yellow,2024,Brooklyn,18,21294,10.2793
+yellow,2024,Brooklyn,19,19622,11.3029
+yellow,2024,Brooklyn,20,17802,12.6496
+yellow,2024,Brooklyn,21,18852,13.3597
+yellow,2024,Brooklyn,22,28676,13.8616
+yellow,2024,Brooklyn,23,30810,14.3091
+yellow,2024,EWR,0,4,16.5061
+yellow,2024,EWR,1,2,16.6619
+yellow,2024,EWR,2,2,21.3323
+yellow,2024,EWR,3,2,23.3314
+yellow,2024,EWR,4,4,25.6286
+yellow,2024,EWR,5,10,22.6446
+yellow,2024,EWR,6,9,27.9873
+yellow,2024,EWR,7,7,23.0122
+yellow,2024,EWR,8,11,19.0418
+yellow,2024,EWR,9,10,24.2796
+yellow,2024,EWR,10,10,27.8409
+yellow,2024,EWR,11,9,20.3865
+yellow,2024,EWR,12,14,20.8009
+yellow,2024,EWR,13,20,21.5642
+yellow,2024,EWR,14,24,16.844
+yellow,2024,EWR,15,31,15.6816
+yellow,2024,EWR,16,26,18.7212
+yellow,2024,EWR,17,19,14.3634
+yellow,2024,EWR,18,21,20.8541
+yellow,2024,EWR,19,9,27.522
+yellow,2024,EWR,20,11,21.275
+yellow,2024,EWR,21,5,23.2508
+yellow,2024,EWR,22,3,29.1154
+yellow,2024,EWR,23,3,29.1364
+yellow,2024,Manhattan,0,968647,11.8854
+yellow,2024,Manhattan,1,658526,12.4169
+yellow,2024,Manhattan,2,439278,13.0615
+yellow,2024,Manhattan,3,282257,14.3631
+yellow,2024,Manhattan,4,190662,17.3807
+yellow,2024,Manhattan,5,190952,18.1652
+yellow,2024,Manhattan,6,453425,15.1484
+yellow,2024,Manhattan,7,945560,12.1046
+yellow,2024,Manhattan,8,1351955,10.1644
+yellow,2024,Manhattan,9,1481907,9.6861
+yellow,2024,Manhattan,10,1581704,9.3094
+yellow,2024,Manhattan,11,1739877,8.8442
+yellow,2024,Manhattan,12,1892239,8.6806
+yellow,2024,Manhattan,13,1950105,8.6673
+yellow,2024,Manhattan,14,2065219,8.4411
+yellow,2024,Manhattan,15,2134863,8.2308
+yellow,2024,Manhattan,16,2152432,8.284
+yellow,2024,Manhattan,17,2418658,8.2982
+yellow,2024,Manhattan,18,2553586,8.6589
+yellow,2024,Manhattan,19,2218964,9.3119
+yellow,2024,Manhattan,20,2016048,10.038
+yellow,2024,Manhattan,21,2066960,10.4717
+yellow,2024,Manhattan,22,1885941,10.7611
+yellow,2024,Manhattan,23,1395862,11.2522
+yellow,2024,Queens,0,130437,29.0734
+yellow,2024,Queens,1,52313,29.9971
+yellow,2024,Queens,2,19638,29.37
+yellow,2024,Queens,3,12224,27.7681
+yellow,2024,Queens,4,16121,26.1388
+yellow,2024,Queens,5,34452,27.6302
+yellow,2024,Queens,6,65706,23.0394
+yellow,2024,Queens,7,90937,19.656
+yellow,2024,Queens,8,100634,18.9379
+yellow,2024,Queens,9,120672,19.6571
+yellow,2024,Queens,10,144018,19.4426
+yellow,2024,Queens,11,139075,19.3195
+yellow,2024,Queens,12,162127,19.5102
+yellow,2024,Queens,13,187214,18.9128
+yellow,2024,Queens,14,229749,17.2896
+yellow,2024,Queens,15,238219,16.6294
+yellow,2024,Queens,16,248861,17.0814
+yellow,2024,Queens,17,215776,17.9334
+yellow,2024,Queens,18,212906,20.1848
+yellow,2024,Queens,19,220840,23.0049
+yellow,2024,Queens,20,218842,25.3971
+yellow,2024,Queens,21,213445,26.8844
+yellow,2024,Queens,22,208668,27.0213
+yellow,2024,Queens,23,212116,27.2663
+yellow,2024,Staten Island,0,63,27.1315
+yellow,2024,Staten Island,1,39,24.0067
+yellow,2024,Staten Island,2,18,26.4711
+yellow,2024,Staten Island,3,13,27.9086
+yellow,2024,Staten Island,4,34,32.9296
+yellow,2024,Staten Island,5,47,28.565
+yellow,2024,Staten Island,6,68,23.0257
+yellow,2024,Staten Island,7,86,17.371
+yellow,2024,Staten Island,8,92,20.7628
+yellow,2024,Staten Island,9,42,23.904
+yellow,2024,Staten Island,10,22,22.6539
+yellow,2024,Staten Island,11,35,22.4321
+yellow,2024,Staten Island,12,53,27.3305
+yellow,2024,Staten Island,13,82,27.3896
+yellow,2024,Staten Island,14,106,28.5513
+yellow,2024,Staten Island,15,121,26.3087
+yellow,2024,Staten Island,16,75,22.8535
+yellow,2024,Staten Island,17,68,23.2047
+yellow,2024,Staten Island,18,32,22.7026
+yellow,2024,Staten Island,19,32,24.7228
+yellow,2024,Staten Island,20,36,24.4221
+yellow,2024,Staten Island,21,47,24.6153
+yellow,2024,Staten Island,22,65,24.1157
+yellow,2024,Staten Island,23,91,26.2326
+yellow,2025,Bronx,0,8661,19.087
+yellow,2025,Bronx,1,4968,19.5419
+yellow,2025,Bronx,2,3262,20.112
+yellow,2025,Bronx,3,3419,20.963
+yellow,2025,Bronx,4,7851,21.1671
+yellow,2025,Bronx,5,13022,19.8451
+yellow,2025,Bronx,6,24857,17.165
+yellow,2025,Bronx,7,32356,14.0641
+yellow,2025,Bronx,8,29788,12.8639
+yellow,2025,Bronx,9,21997,13.2976
+yellow,2025,Bronx,10,17781,13.3593
+yellow,2025,Bronx,11,15538,13.1258
+yellow,2025,Bronx,12,15269,12.8956
+yellow,2025,Bronx,13,15463,12.5478
+yellow,2025,Bronx,14,16353,12.0023
+yellow,2025,Bronx,15,15770,11.3121
+yellow,2025,Bronx,16,12007,11.1487
+yellow,2025,Bronx,17,11695,11.4372
+yellow,2025,Bronx,18,10200,12.7654
+yellow,2025,Bronx,19,9660,14.0235
+yellow,2025,Bronx,20,11013,16.3743
+yellow,2025,Bronx,21,10948,17.2744
+yellow,2025,Bronx,22,12706,18.2474
+yellow,2025,Bronx,23,13134,19.1971
+yellow,2025,Brooklyn,0,68618,15.2524
+yellow,2025,Brooklyn,1,49002,16.1001
+yellow,2025,Brooklyn,2,37374,16.8455
+yellow,2025,Brooklyn,3,33811,17.5966
+yellow,2025,Brooklyn,4,34820,17.7796
+yellow,2025,Brooklyn,5,35853,17.0391
+yellow,2025,Brooklyn,6,55226,14.7318
+yellow,2025,Brooklyn,7,77501,12.2051
+yellow,2025,Brooklyn,8,87993,11.072
+yellow,2025,Brooklyn,9,77955,11.0098
+yellow,2025,Brooklyn,10,64788,10.907
+yellow,2025,Brooklyn,11,60531,10.7031
+yellow,2025,Brooklyn,12,63991,10.6201
+yellow,2025,Brooklyn,13,66444,10.401
+yellow,2025,Brooklyn,14,67731,9.9679
+yellow,2025,Brooklyn,15,64200,9.4306
+yellow,2025,Brooklyn,16,49872,9.4847
+yellow,2025,Brooklyn,17,53904,9.6511
+yellow,2025,Brooklyn,18,56524,10.3098
+yellow,2025,Brooklyn,19,57391,10.8036
+yellow,2025,Brooklyn,20,63577,12.9828
+yellow,2025,Brooklyn,21,67011,13.7286
+yellow,2025,Brooklyn,22,85569,14.3009
+yellow,2025,Brooklyn,23,85730,14.8131
+yellow,2025,EWR,0,11,34.3968
+yellow,2025,EWR,1,9,33.1435
+yellow,2025,EWR,2,2,29.5275
+yellow,2025,EWR,3,1,33.6252
+yellow,2025,EWR,4,2,25.8235
+yellow,2025,EWR,5,12,21.3446
+yellow,2025,EWR,6,5,22.5435
+yellow,2025,EWR,7,11,18.0811
+yellow,2025,EWR,8,6,14.9335
+yellow,2025,EWR,9,9,27.6
+yellow,2025,EWR,10,9,30.1754
+yellow,2025,EWR,11,13,22.7664
+yellow,2025,EWR,12,16,23.3874
+yellow,2025,EWR,13,17,21.4748
+yellow,2025,EWR,14,29,20.3115
+yellow,2025,EWR,15,38,19.2451
+yellow,2025,EWR,16,28,22.1656
+yellow,2025,EWR,17,27,16.8249
+yellow,2025,EWR,18,20,18.1887
+yellow,2025,EWR,19,14,28.6079
+yellow,2025,EWR,20,6,25.4784
+yellow,2025,EWR,21,11,29.5849
+yellow,2025,EWR,22,6,33.0423
+yellow,2025,EWR,23,12,30.6157
+yellow,2025,Manhattan,0,1116568,12.1267
+yellow,2025,Manhattan,1,761390,12.6585
+yellow,2025,Manhattan,2,509188,13.3424
+yellow,2025,Manhattan,3,333363,14.5952
+yellow,2025,Manhattan,4,236253,17.0982
+yellow,2025,Manhattan,5,234142,17.733
+yellow,2025,Manhattan,6,508592,15.1117
+yellow,2025,Manhattan,7,1026512,12.1956
+yellow,2025,Manhattan,8,1463024,10.2913
+yellow,2025,Manhattan,9,1596739,9.7373
+yellow,2025,Manhattan,10,1685650,9.3189
+yellow,2025,Manhattan,11,1839413,8.8715
+yellow,2025,Manhattan,12,1995856,8.7286
+yellow,2025,Manhattan,13,2076871,8.689
+yellow,2025,Manhattan,14,2183768,8.5017
+yellow,2025,Manhattan,15,2279797,8.2359
+yellow,2025,Manhattan,16,2244596,8.2756
+yellow,2025,Manhattan,17,2524618,8.3038
+yellow,2025,Manhattan,18,2655143,8.646
+yellow,2025,Manhattan,19,2362765,9.2507
+yellow,2025,Manhattan,20,2255991,10.2
+yellow,2025,Manhattan,21,2313264,10.5751
+yellow,2025,Manhattan,22,2111723,10.854
+yellow,2025,Manhattan,23,1581553,11.4763
+yellow,2025,Queens,0,170112,26.9547
+yellow,2025,Queens,1,80855,27.4603
+yellow,2025,Queens,2,37636,25.9358
+yellow,2025,Queens,3,28034,23.6557
+yellow,2025,Queens,4,36278,23.1514
+yellow,2025,Queens,5,55337,25.1276
+yellow,2025,Queens,6,91042,20.9554
+yellow,2025,Queens,7,122930,17.8073
+yellow,2025,Queens,8,126563,17.397
+yellow,2025,Queens,9,139080,18.4188
+yellow,2025,Queens,10,157767,18.6196
+yellow,2025,Queens,11,151832,18.6445
+yellow,2025,Queens,12,173053,18.8315
+yellow,2025,Queens,13,194249,18.2461
+yellow,2025,Queens,14,253506,16.539
+yellow,2025,Queens,15,259518,15.9468
+yellow,2025,Queens,16,260653,16.379
+yellow,2025,Queens,17,237740,17.0808
+yellow,2025,Queens,18,224468,19.0655
+yellow,2025,Queens,19,231362,21.7813
+yellow,2025,Queens,20,239354,23.9989
+yellow,2025,Queens,21,241927,25.2371
+yellow,2025,Queens,22,245632,24.9852
+yellow,2025,Queens,23,240208,25.7312
+yellow,2025,Staten Island,0,104,26.8294
+yellow,2025,Staten Island,1,62,24.4506
+yellow,2025,Staten Island,2,32,26.6236
+yellow,2025,Staten Island,3,36,27.1721
+yellow,2025,Staten Island,4,87,29.7556
+yellow,2025,Staten Island,5,147,27.0765
+yellow,2025,Staten Island,6,299,22.5764
+yellow,2025,Staten Island,7,587,17.2283
+yellow,2025,Staten Island,8,378,17.4064
+yellow,2025,Staten Island,9,98,21.7346
+yellow,2025,Staten Island,10,93,21.8354
+yellow,2025,Staten Island,11,91,22.3009
+yellow,2025,Staten Island,12,109,23.135
+yellow,2025,Staten Island,13,151,28.0016
+yellow,2025,Staten Island,14,171,25.2868
+yellow,2025,Staten Island,15,206,24.9455
+yellow,2025,Staten Island,16,170,23.9249
+yellow,2025,Staten Island,17,77,23.7876
+yellow,2025,Staten Island,18,92,21.0828
+yellow,2025,Staten Island,19,77,23.2243
+yellow,2025,Staten Island,20,127,23.0731
+yellow,2025,Staten Island,21,112,24.2162
+yellow,2025,Staten Island,22,131,24.6607
+yellow,2025,Staten Island,23,160,27.3491
+yellow,2026,Bronx,0,4849,18.8386
+yellow,2026,Bronx,1,2295,19.0798
+yellow,2026,Bronx,2,1533,19.7883
+yellow,2026,Bronx,3,2224,21.228
+yellow,2026,Bronx,4,5838,20.5532
+yellow,2026,Bronx,5,9801,18.956
+yellow,2026,Bronx,6,19603,16.2403
+yellow,2026,Bronx,7,25298,13.1995
+yellow,2026,Bronx,8,22417,12.4032
+yellow,2026,Bronx,9,15277,13.2425
+yellow,2026,Bronx,10,11589,13.4339
+yellow,2026,Bronx,11,10433,13.1897
+yellow,2026,Bronx,12,10429,13.0796
+yellow,2026,Bronx,13,10954,12.5832
+yellow,2026,Bronx,14,11945,12.0243
+yellow,2026,Bronx,15,11375,11.2204
+yellow,2026,Bronx,16,8598,10.9974
+yellow,2026,Bronx,17,8246,11.4916
+yellow,2026,Bronx,18,6735,12.9278
+yellow,2026,Bronx,19,6191,13.7917
+yellow,2026,Bronx,20,7018,16.2135
+yellow,2026,Bronx,21,6693,17.5198
+yellow,2026,Bronx,22,7765,17.9587
+yellow,2026,Bronx,23,7996,18.4039
+yellow,2026,Brooklyn,0,54928,14.9326
+yellow,2026,Brooklyn,1,38777,15.7851
+yellow,2026,Brooklyn,2,31323,16.3439
+yellow,2026,Brooklyn,3,29503,16.9226
+yellow,2026,Brooklyn,4,30367,17.2377
+yellow,2026,Brooklyn,5,31561,16.5337
+yellow,2026,Brooklyn,6,46992,14.3826
+yellow,2026,Brooklyn,7,63102,11.8367
+yellow,2026,Brooklyn,8,70316,10.7255
+yellow,2026,Brooklyn,9,60070,10.8223
+yellow,2026,Brooklyn,10,46364,10.8417
+yellow,2026,Brooklyn,11,42462,10.8037
+yellow,2026,Brooklyn,12,45633,10.6414
+yellow,2026,Brooklyn,13,46877,10.3198
+yellow,2026,Brooklyn,14,49115,9.9005
+yellow,2026,Brooklyn,15,46210,9.4053
+yellow,2026,Brooklyn,16,34849,9.4783
+yellow,2026,Brooklyn,17,38186,9.5839
+yellow,2026,Brooklyn,18,41284,10.1784
+yellow,2026,Brooklyn,19,43013,10.4688
+yellow,2026,Brooklyn,20,47638,12.7247
+yellow,2026,Brooklyn,21,50966,13.5726
+yellow,2026,Brooklyn,22,66969,13.9219
+yellow,2026,Brooklyn,23,67275,14.2622
+yellow,2026,EWR,0,2,31.7031
+yellow,2026,EWR,1,1,31.8078
+yellow,2026,EWR,4,2,24.4109
+yellow,2026,EWR,5,6,20.2893
+yellow,2026,EWR,6,6,23.1836
+yellow,2026,EWR,7,4,33.6315
+yellow,2026,EWR,8,10,23.2167
+yellow,2026,EWR,9,4,16.0906
+yellow,2026,EWR,10,3,27.4207
+yellow,2026,EWR,11,6,25.2577
+yellow,2026,EWR,12,6,17.0078
+yellow,2026,EWR,13,12,26.5101
+yellow,2026,EWR,14,13,24.4859
+yellow,2026,EWR,15,16,21.9373
+yellow,2026,EWR,16,17,17.3463
+yellow,2026,EWR,17,7,18.1523
+yellow,2026,EWR,18,13,17.389
+yellow,2026,EWR,19,8,25.2491
+yellow,2026,EWR,20,5,22.8123
+yellow,2026,EWR,21,5,28.7045
+yellow,2026,EWR,22,1,28.7232
+yellow,2026,EWR,23,3,30.2727
+yellow,2026,Manhattan,0,847611,12.067
+yellow,2026,Manhattan,1,579644,12.7472
+yellow,2026,Manhattan,2,391002,13.4922
+yellow,2026,Manhattan,3,270578,14.6531
+yellow,2026,Manhattan,4,198082,16.8681
+yellow,2026,Manhattan,5,208396,17.3758
+yellow,2026,Manhattan,6,417675,15.055
+yellow,2026,Manhattan,7,787682,12.1116
+yellow,2026,Manhattan,8,1102754,10.1661
+yellow,2026,Manhattan,9,1175118,9.5351
+yellow,2026,Manhattan,10,1201893,9.1325
+yellow,2026,Manhattan,11,1311738,8.6891
+yellow,2026,Manhattan,12,1417518,8.5604
+yellow,2026,Manhattan,13,1468405,8.5257
+yellow,2026,Manhattan,14,1566050,8.3352
+yellow,2026,Manhattan,15,1628926,8.0257
+yellow,2026,Manhattan,16,1564990,8.0302
+yellow,2026,Manhattan,17,1766373,8.0859
+yellow,2026,Manhattan,18,1847996,8.46
+yellow,2026,Manhattan,19,1664081,9.0163
+yellow,2026,Manhattan,20,1656807,10.0711
+yellow,2026,Manhattan,21,1712379,10.3963
+yellow,2026,Manhattan,22,1555924,10.7192
+yellow,2026,Manhattan,23,1191404,11.3386
+yellow,2026,Queens,0,116117,26.9277
+yellow,2026,Queens,1,54991,27.741
+yellow,2026,Queens,2,26348,26.6086
+yellow,2026,Queens,3,19765,24.2055
+yellow,2026,Queens,4,28830,22.191
+yellow,2026,Queens,5,42114,24.2552
+yellow,2026,Queens,6,66788,20.2754
+yellow,2026,Queens,7,89529,17.3703
+yellow,2026,Queens,8,91855,16.7675
+yellow,2026,Queens,9,95344,17.8922
+yellow,2026,Queens,10,102933,18.2927
+yellow,2026,Queens,11,104493,18.5113
+yellow,2026,Queens,12,109505,18.4891
+yellow,2026,Queens,13,126965,17.7023
+yellow,2026,Queens,14,171362,16.4204
+yellow,2026,Queens,15,177739,16.1552
+yellow,2026,Queens,16,171958,16.9146
+yellow,2026,Queens,17,157831,17.6247
+yellow,2026,Queens,18,148545,19.4608
+yellow,2026,Queens,19,159750,21.847
+yellow,2026,Queens,20,160947,23.9516
+yellow,2026,Queens,21,161038,24.964
+yellow,2026,Queens,22,161937,25.011
+yellow,2026,Queens,23,163107,25.727
+yellow,2026,Staten Island,0,100,25.2402
+yellow,2026,Staten Island,1,67,23.0784
+yellow,2026,Staten Island,2,48,25.0753
+yellow,2026,Staten Island,3,70,27.6836
+yellow,2026,Staten Island,4,84,28.4565
+yellow,2026,Staten Island,5,134,25.5832
+yellow,2026,Staten Island,6,205,22.2447
+yellow,2026,Staten Island,7,389,17.4894
+yellow,2026,Staten Island,8,326,16.6395
+yellow,2026,Staten Island,9,103,20.8588
+yellow,2026,Staten Island,10,103,20.1531
+yellow,2026,Staten Island,11,77,21.332
+yellow,2026,Staten Island,12,73,21.1844
+yellow,2026,Staten Island,13,82,19.1772
+yellow,2026,Staten Island,14,126,18.1362
+yellow,2026,Staten Island,15,160,19.7646
+yellow,2026,Staten Island,16,127,21.5934
+yellow,2026,Staten Island,17,90,21.4588
+yellow,2026,Staten Island,18,69,21.2774
+yellow,2026,Staten Island,19,84,20.6251
+yellow,2026,Staten Island,20,84,19.887
+yellow,2026,Staten Island,21,103,21.7757
+yellow,2026,Staten Island,22,121,23.2603
+yellow,2026,Staten Island,23,139,25.9188

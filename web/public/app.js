@@ -11,10 +11,11 @@ const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const $ = (id) => document.getElementById(id);
 const SERVICE_LABEL = { yellow: "Yellow taxi", green: "Green taxi", fhvhv: "Uber / Lyft" };
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const COLORS = { "Yellow taxi": "#E0A800", "Green taxi": "#2E9E5B", Uber: "#3B3B3B", Lyft: "#D6339B",
-  Via: "#4C6EF5", Juno: "#868E96", "Other HVFHV": "#ADB5BD",
+// Every colour must read on both the light and the dark background.
+const COLORS = { "Yellow taxi": "#E0A800", "Green taxi": "#2E9E5B", Uber: "#4C6EF5", Lyft: "#D6339B",
+  Via: "#15AABF", Juno: "#868E96", "Other HVFHV": "#ADB5BD",
   JFK: "#4C6EF5", LGA: "#E8590C", EWR: "#2E9E5B",
-  yellow: "#E0A800", green: "#2E9E5B", fhvhv: "#3B3B3B" };
+  yellow: "#E0A800", green: "#2E9E5B", fhvhv: "#4C6EF5" };
 
 // ------------------------------------------------------------------ auth
 async function firebaseConfig() {
@@ -129,11 +130,19 @@ const RENDER = {
     plot("c-monthly", Object.entries(by).map(([c, r]) => ({ x: r.map((d) => d.date), y: r.map((d) => d.trips),
       name: c, type: "scatter", mode: "lines", line: { color: COLORS[c] } })),
       layout("Trips per month: the COVID collapse and the rise of Uber/Lyft", { shapes: [congestionLine] }));
+    // Market share is only meaningful for months where EVERY selected service has data
+    // (e.g. Uber/Lyft data starts in 2024; earlier months would wrongly show taxis at 100 %).
     const totals = groupBy(rows, "date");
-    plot("c-share", Object.entries(by).map(([c, r]) => ({ x: r.map((d) => d.date),
+    const nServices = new Set(rows.map((d) => d.service)).size;
+    const complete = new Set(Object.entries(totals)
+      .filter(([, r]) => new Set(r.map((d) => d.service)).size === nServices).map(([date]) => date));
+    const shareRows = rows.filter((d) => complete.has(d.date));
+    const first = [...complete].sort()[0];
+    plot("c-share", Object.entries(groupBy(shareRows, "company")).map(([c, r]) => ({ x: r.map((d) => d.date),
       y: r.map((d) => d.trips / totals[d.date].reduce((s, x) => s + x.trips, 0) * 100),
       name: c, type: "scatter", mode: "lines", stackgroup: "one", line: { color: COLORS[c] } })),
-      layout("Market share (% of trips)", { yaxis: { ticksuffix: "%", range: [0, 100], gridcolor: css("--border") } }));
+      layout(`Market share (% of trips), from ${first}: first month with data for all selected services`,
+        { yaxis: { ticksuffix: "%", range: [0, 100], gridcolor: css("--border") } }));
   },
 
   async demand() {
