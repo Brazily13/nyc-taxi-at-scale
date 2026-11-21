@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-22 01:10 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** all data downloaded (21 GB). The **full local Spark run is in progress** (`scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, started 2026-11-22 ~01:20; logs in `report/logs/local_clean.log` and `local_aggregate.log`). If it was interrupted, re-run that command. Next: check the dashboard with the full data, then commit `data/results/` + `report/validation_local.txt`.
+> **Where we stopped exactly:** all data downloaded (21 GB). The **full local Spark run is in progress** (`scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, restarted 2026-11-22 ~01:45 after re-downloading one truncated file; logs in `report/logs/local_clean.log` and `local_aggregate.log`). If it was interrupted, re-run that command. Next: check the dashboard with the full data, then commit `data/results/` + `report/validation_local.txt`.
 
 ## Done ✅
 
@@ -54,4 +54,5 @@
 | 2026-11-21 | API, web app, Terraform, GitHub Actions, load test written; app verified locally in browser |
 | 2026-11-22 | GitHub repo created and pushed; first CI run green; `gh` installed |
 | 2026-11-22 | Yellow + Green data downloaded; Uber/Lyft download in progress |
-| 2026-11-22 01:20 | All 219 monthly files downloaded (21 GB); full local Spark run started |
+| 2026-11-22 01:38 | All 219 monthly files downloaded (21 GB); first full Spark run failed in 3 s: `fhvhv_tripdata_2026-07.parquet` was truncated by a dropped connection |
+| 2026-11-22 01:45 | Fixed `ingest/download_tlc.sh` (retries until the Parquet `PAR1` footer is present); checked all 219 files (only that one bad); re-downloaded it; full Spark run restarted |

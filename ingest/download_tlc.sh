@@ -42,7 +42,16 @@ for Y in $YEARS; do
     if exists "$TARGET"; then echo "skip    $NAME (already there)"; continue; fi
 
     CODE=$(curl -s -o "$TMP_DIR/$NAME" -w "%{http_code}" "$BASE_URL/trip-data/$NAME" || true)
-    if [[ "$CODE" != "200" ]]; then echo "missing $NAME (HTTP $CODE, probably not published yet)"; rm -f "$TMP_DIR/$NAME"; continue; fi
+    if [[ "$CODE" == "403" || "$CODE" == "404" ]]; then echo "missing $NAME (HTTP $CODE, probably not published yet)"; rm -f "$TMP_DIR/$NAME"; continue; fi
+    # A dropped connection can leave a truncated file even after HTTP 200: retry until the
+    # Parquet footer magic ('PAR1' in the last 4 bytes) is present.
+    TRY=1
+    until [[ "$CODE" == "200" && "$(tail -c 4 "$TMP_DIR/$NAME" 2>/dev/null)" == "PAR1" ]]; do
+      if (( TRY >= 4 )); then echo "FAILED  $NAME (HTTP $CODE, incomplete after $TRY tries)" >&2; rm -f "$TMP_DIR/$NAME"; continue 2; fi
+      echo "retry   $NAME (attempt $((TRY + 1)): incomplete or HTTP $CODE)"
+      sleep $((TRY * 5)); TRY=$((TRY + 1))
+      CODE=$(curl -s -o "$TMP_DIR/$NAME" -w "%{http_code}" "$BASE_URL/trip-data/$NAME" || true)
+    done
 
     SIZE=$(du -h "$TMP_DIR/$NAME" | cut -f1)
     if [[ "$DEST" == gs://* ]]; then gcloud storage cp -q "$TMP_DIR/$NAME" "$TARGET"
