@@ -2,6 +2,8 @@
 
 **Cloud Computing, end-of-year project plan (v3: built around the official requirements and 15-mark rubric)**
 
+> 📍 Live progress and the exact stopping point are in **[STATUS.md](STATUS.md)**.
+
 > **One-line pitch:** PySpark on a managed **Dataproc** cluster processes over a billion NYC taxi and Uber/Lyft trips. Validated results are loaded into **BigQuery** and served through a **login-protected web dashboard**. The dashboard runs on **Cloud Run** (serverless, auto-scaling) behind **Firebase Hosting** (CDN). Everything is deployed by **Terraform + GitHub Actions** and watched by **Cloud Monitoring** dashboards and alerts.
 
 ---
@@ -15,7 +17,7 @@ This is how the grade is calculated. For each criterion: what full marks needs, 
 | 1 | **Working live deployment** | **3** | App runs on a public URL during the demo; all main features work | `https://<project>.web.app`: login → 7 dashboard pages, all served live from BigQuery through the Cloud Run API | Live URL in demo; smoke test in the deploy pipeline; `min-instances=1` on demo day (no cold start) | C |
 | 2 | **Use of cloud services** | **2** | 3+ services, well chosen, correctly integrated | **8 services:** Dataproc, Cloud Storage, BigQuery, Cloud Run, Firebase Hosting (CDN), Identity Platform/Firebase Auth, Cloud Monitoring/Logging, Artifact Registry (+ Cloud KMS) | Architecture diagram; console walkthrough showing data flowing GCS → Dataproc → BigQuery → Cloud Run → browser | A + B |
 | 3 | **Security** | **2** | Authentication, encryption and least privilege in place **and shown** | Login (Firebase Auth), every API call verifies the ID token · HTTPS only · encryption at rest with our own **Cloud KMS key (CMEK)** on bucket + BigQuery · 3 dedicated service accounts with minimal roles · no service-account keys (GitHub → GCP via Workload Identity Federation) | Demo: an API call without a token → 401 · IAM page · KMS key on bucket · a "denied" test (API service account can't read the bucket → 403) | B |
-| 4 | **Scalability and monitoring** | **2** | Load test proves scaling; dashboard and a working alert shown | **k6 load test** ramps to 200 virtual users → Cloud Run scales 0 → N instances · Cloud Monitoring dashboard (requests, p95 latency, instance count, errors, Dataproc jobs) · alerts emailed to the team | Graph of instances and latency vs load; screenshot of the alert email; **live in demo**. Bonus: Dataproc 4 → 6 → 8 vCPU speedup chart | C + D |
+| 4 | **Scalability and monitoring** | **2** | Load test proves scaling; dashboard and a working alert shown | **Locust load test** ramps to 200 virtual users → Cloud Run scales 0 → N instances · Cloud Monitoring dashboard (requests, p95 latency, instance count, errors, Dataproc jobs) · alerts emailed to the team | Graph of instances and latency vs load; screenshot of the alert email; **live in demo**. Bonus: Dataproc 4 → 6 → 8 vCPU speedup chart | C + D |
 | 5 | **Automation** | **1** | CI/CD or IaC deploys the project **without manual steps** | **Both:** Terraform creates all infrastructure; GitHub Actions tests, builds, deploys (Terraform apply → Cloud Run → Hosting) and runs the data pipeline | Demo: push a commit → pipeline goes green → change visible on the live site | D |
 | 6 | **Report quality** | **3** | Clear architecture diagram, justified models, realistic cost estimate, well written | 8–12 pages following §12; diagram drawn in draw.io; cost from the **Google Cloud Pricing Calculator** (exported link + screenshot) | The report | All (editor: A) |
 | 7 | **Demo and Q&A** | **2** | Clear, on time; every member explains their part confidently | Rehearsed 10-minute script (§13); each member owns one area and presents it; backup recording | Rehearse twice with a timer | All |
@@ -23,21 +25,21 @@ This is how the grade is calculated. For each criterion: what full marks needs, 
 
 ### Mandatory requirements checklist (from "Requirements for every project")
 
-| Req | What it asks | How we meet it | Status |
+| Req | What it asks | How we meet it | Status (local · cloud) |
 |---|---|---|---|
-| 1 Live deployment | Public cloud + public URL during demo | Firebase Hosting URL → Cloud Run API on GCP | ☐ |
-| 2 ≥ 3 cloud services | Compute + storage/managed DB + one more (serverless, CDN, queue, AI, monitoring) | Compute: Dataproc, Cloud Run · Storage: GCS · Managed DB: BigQuery · Serverless: Cloud Run · CDN: Firebase Hosting · Monitoring: Cloud Monitoring | ☐ |
-| 3 Security | Login, encryption in transit + at rest, least-privilege IAM | Firebase Auth · HTTPS/TLS · CMEK (Cloud KMS) · per-component service accounts | ☐ |
-| 4 Scalability | Auto-scaling or serverless, proven with a short load test (screenshots/graph) | Cloud Run autoscaling + k6 load test graph | ☐ |
-| 5 Monitoring | Dashboard of key metrics + ≥ 1 working alert | Cloud Monitoring dashboard + 4 alert policies (one fires during the load test) | ☐ |
-| 6 Automation | CI/CD **or** IaC | Terraform **and** GitHub Actions | ☐ |
-| 7 Report | Architecture diagram, service model (IaaS/PaaS/SaaS/FaaS), deployment model with justification, monthly cost from the provider's pricing calculator | §3, §4, §10, §12 | ☐ |
+| 1 Live deployment | Public cloud + public URL during demo | Firebase Hosting URL → Cloud Run API on GCP | ✅ runs locally · ☐ cloud |
+| 2 ≥ 3 cloud services | Compute + storage/managed DB + one more (serverless, CDN, queue, AI, monitoring) | Compute: Dataproc, Cloud Run · Storage: GCS · Managed DB: BigQuery · Serverless: Cloud Run · CDN: Firebase Hosting · Monitoring: Cloud Monitoring | ✅ all coded in Terraform · ☐ applied |
+| 3 Security | Login, encryption in transit + at rest, least-privilege IAM | Firebase Auth · HTTPS/TLS · CMEK (Cloud KMS) · per-component service accounts | ✅ login + 401 + headers tested · ☐ KMS/IAM applied |
+| 4 Scalability | Auto-scaling or serverless, proven with a short load test (screenshots/graph) | Cloud Run autoscaling + Locust load test graph | ✅ local load test · ☐ Cloud Run scaling graph |
+| 5 Monitoring | Dashboard of key metrics + ≥ 1 working alert | Cloud Monitoring dashboard + 5 alert policies + budget alert (one fires during the load test) | ✅ dashboard + alerts in Terraform · ☐ alert fired |
+| 6 Automation | CI/CD **or** IaC | Terraform **and** GitHub Actions | ✅ Terraform valid, CI green · ☐ deploy run |
+| 7 Report | Architecture diagram, service model (IaaS/PaaS/SaaS/FaaS), deployment model with justification, monthly cost from the provider's pricing calculator | §3, §4, §10, §12 | ☐ not started |
 
 ### Deliverables checklist
 
 - **A. Report (8–12 pages):** ☐ cover (title, names, IDs) ☐ problem + target users ☐ architecture diagram (front end, back end, services, network) ☐ service + deployment model with justification ☐ security, scaling and monitoring design **with evidence** ☐ monthly cost + how to reduce it ☐ challenges and lessons learned ☐ each member's contribution
 - **B. Live demo (10 min + 5 min Q&A):** ☐ app from public URL ☐ architecture + cloud console ☐ load test, monitoring dashboard and an alert ☐ pipeline/IaC in action ☐ every member answers at least one question
-- **C. Source code:** ☐ Git repository link ☐ README explaining how to deploy
+- **C. Source code:** ✅ Git repository link (private for now) ✅ README explaining how to deploy
 
 ---
 
@@ -161,8 +163,8 @@ This is how the grade is calculated. For each criterion: what full marks needs, 
 ## 7. Scalability design and load test
 
 - **Cloud Run** API: `min-instances=0` (scale to zero; 1 on demo day), `max-instances=10`, `concurrency=20`, 1 vCPU / 512 MiB. When concurrent requests exceed 20 per instance, Cloud Run adds instances automatically.
-- **Load test** (`loadtest/k6.js`, run with k6 from a laptop or Cloud Shell): signs in a test user, then ramps **0 → 50 → 200 virtual users over about 4 minutes** against the main API endpoints, holds, then ramps down.
-- **Evidence:** a Cloud Monitoring chart of **instance count rising with load** while p95 latency stays under target, plus the k6 summary (requests/s, p95, error rate < 1%).
+- **Load test** (`loadtest/locustfile.py`, run with `scripts/loadtest.sh` from a laptop or Cloud Shell): signs in a test user, then ramps **0 → 50 → 200 virtual users over about 4 minutes** against the main API endpoints, holds, then ramps down.
+- **Evidence:** a Cloud Monitoring chart of **instance count rising with load** while p95 latency stays under target, plus the Locust HTML report (requests/s, p95, error rate < 1%).
 - **Batch scalability (extra):** Dataproc 4 → 6 → 8 vCPU speedup chart, and Spot secondary workers as a cost option.
 - Cloud Run instances do **not** count against the trial's 8-vCPU Compute Engine limit, so the load test and Dataproc limits don't conflict.
 
@@ -264,7 +266,7 @@ Steady-state scenario: data refreshed once a month (full Dataproc run, about 2 h
 | 0:00–1:00 | A | Problem and users; open the **public URL**, sign up / log in |
 | 1:00–3:00 | C | Walk through the dashboard: COVID drop, rideshare takeover, congestion pricing, best zones and hours |
 | 3:00–5:00 | B | Architecture diagram → console: GCS buckets, Dataproc job history, BigQuery tables, Cloud Run, IAM service accounts, KMS key; `curl` without token → 401 |
-| 5:00–7:30 | C + D | **Start k6 load test** → monitoring dashboard: instances 1 → N, latency → **alert email arrives** |
+| 5:00–7:30 | C + D | **Start Locust load test** → monitoring dashboard: instances 1 → N, latency → **alert email arrives** |
 | 7:30–9:00 | D | Push a small commit → GitHub Actions: tests → Terraform → deploy → site updates; show Terraform code |
 | 9:00–10:00 | A | Validation evidence, Dataproc speedup, monthly cost, wrap-up |
 
@@ -281,7 +283,7 @@ ingest/          download_tlc.sh (done)
 validation/      raw_counts.py, check_results.py, bigquery_checks.sql (done)
 api/             FastAPI app, Dockerfile, tests
 web/             static front end (HTML + Plotly.js + Firebase Auth JS), firebase.json
-loadtest/        k6.js
+loadtest/        locustfile.py (Locust)
 infra/terraform/ all infrastructure, monitoring, alerts, IAM
 infra/*.sh       pipeline helper scripts (done; called by pipeline.yml)
 .github/workflows/ ci.yml, deploy.yml, pipeline.yml

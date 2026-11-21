@@ -4,7 +4,7 @@
 
 PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green taxis, Uber/Lyft; hundreds of millions of rows) on an ephemeral Dataproc cluster. The pipeline validates every row and loads the results into BigQuery. A login-protected dashboard serves them through a FastAPI backend on Cloud Run (serverless, auto-scaling) and a static front end on Firebase Hosting (CDN). Terraform defines all the infrastructure; GitHub Actions tests and deploys it; Cloud Monitoring watches it.
 
-See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the requirements and rubric mapping, the report outline and the demo script.
+See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the requirements and rubric mapping, the report outline and the demo script, and **[STATUS.md](STATUS.md) for current progress and exactly where we stopped**.
 
 ```
 TLC open data ─► Cloud Storage (raw, CMEK) ─► Dataproc / PySpark ─► Cloud Storage (curated, results)
