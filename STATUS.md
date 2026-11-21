@@ -27,8 +27,7 @@
 
 ## Not committed yet 📝
 
-- `.github/workflows/*.yml`: action versions bumped (checkout v5, setup-python v6, setup-java v5) to clear deprecation warnings
-- `STATUS.md` (this file)
+- Nothing: everything is pushed (latest commit `f12a8f9`: STATUS.md + plan checklists + GitHub Actions version bump).
 
 ## Next steps (in order)
 
