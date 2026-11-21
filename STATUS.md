@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-22 01:10 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** the Uber/Lyft (HVFHV) download is running: 20 of 33 months done (2024-01 → 2025-08), about 40 minutes left. When it finishes, run `scripts/run_local_pipeline.sh` (full 2019 → 2026 Spark run, about 30–45 min locally), then check the dashboard and commit `data/results/` + `report/validation_local.txt`.
+> **Where we stopped exactly:** all data downloaded (21 GB). The **full local Spark run is in progress** (`scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, started 2026-11-22 ~01:20; logs in `report/logs/local_clean.log` and `local_aggregate.log`). If it was interrupted, re-run that command. Next: check the dashboard with the full data, then commit `data/results/` + `report/validation_local.txt`.
 
 ## Done ✅
 
@@ -18,12 +18,11 @@
 | IaC | Terraform for all GCP resources (KMS, GCS, BigQuery, VPC, IAM, WIF, Cloud Run, Firebase, monitoring, alerts, budget); `terraform validate` passes | `infra/terraform/` |
 | CI/CD | `ci.yml` green on GitHub; `deploy.yml` + `pipeline.yml` ready (skip until GCP vars exist) | GitHub Actions |
 | GitHub | Repo [Brazily13/nyc-taxi-at-scale](https://github.com/Brazily13/nyc-taxi-at-scale) (**private**); `gh` CLI installed and logged in | `gh repo view` |
-| Data | Yellow + Green 2019-01 → 2026-09 downloaded (93 months each) | `data/raw/` (not in git) |
+| Data | Yellow + Green 2019-01 → 2026-09 (93 months each) + Uber/Lyft 2024-01 → 2026-09 (33 months), 21 GB; Oct–Dec 2026 not published yet | `data/raw/` (not in git) |
 
 ## In progress ⏳
 
-- Uber/Lyft download: 20/33 months (`report/logs/dl_fhvhv.log`)
-- Waiting to run: full local Spark pipeline on all years
+- Full local Spark pipeline on all years (started ~01:20)
 
 ## Not committed yet 📝
 
@@ -55,3 +54,4 @@
 | 2026-11-21 | API, web app, Terraform, GitHub Actions, load test written; app verified locally in browser |
 | 2026-11-22 | GitHub repo created and pushed; first CI run green; `gh` installed |
 | 2026-11-22 | Yellow + Green data downloaded; Uber/Lyft download in progress |
+| 2026-11-22 01:20 | All 219 monthly files downloaded (21 GB); full local Spark run started |
