@@ -40,7 +40,7 @@ def main():
     ap.add_argument("--raw", required=True, help="base path holding <service>/<service>_tripdata_YYYY-MM.parquet")
     ap.add_argument("--out", required=True, help="base output path (curated/ is created under it)")
     ap.add_argument("--services", default=",".join(tc.SERVICES))
-    ap.add_argument("--years", default="2019-2025", help="e.g. 2019-2025 or 2023,2024")
+    ap.add_argument("--years", default="2019-2026", help="e.g. 2019-2025 or 2023,2024")
     ap.add_argument("--master", default=None, help="only for local runs, e.g. local[*]")
     a = ap.parse_args()
 

@@ -1,4 +1,1309 @@
 service,year,pu_zone,pu_zone_name,pu_borough,trips,avg_fare
+fhvhv,2019,1,Newark Airport,EWR,11825,43.9086
+fhvhv,2019,2,Jamaica Bay,Queens,390,25.044
+fhvhv,2019,3,Allerton/Pelham Gardens,Bronx,413984,12.0348
+fhvhv,2019,4,Alphabet City,Manhattan,970827,13.8535
+fhvhv,2019,5,Arden Heights,Staten Island,50941,16.0825
+fhvhv,2019,6,Arrochar/Fort Wadsworth,Staten Island,93645,15.9762
+fhvhv,2019,7,Astoria,Queens,2248278,13.7358
+fhvhv,2019,8,Astoria Park,Queens,8946,14.0959
+fhvhv,2019,9,Auburndale,Queens,187572,13.5674
+fhvhv,2019,10,Baisley Park,Queens,605531,13.3001
+fhvhv,2019,11,Bath Beach,Brooklyn,228913,13.397
+fhvhv,2019,12,Battery Park,Manhattan,37701,22.0638
+fhvhv,2019,13,Battery Park City,Manhattan,1189107,20.4098
+fhvhv,2019,14,Bay Ridge,Brooklyn,1163825,15.4533
+fhvhv,2019,15,Bay Terrace/Fort Totten,Queens,135907,16.5793
+fhvhv,2019,16,Bayside,Queens,429198,13.6812
+fhvhv,2019,17,Bedford,Brooklyn,2053020,13.6575
+fhvhv,2019,18,Bedford Park,Bronx,988062,11.0955
+fhvhv,2019,19,Bellerose,Queens,117530,16.8965
+fhvhv,2019,20,Belmont,Bronx,620616,12.1806
+fhvhv,2019,21,Bensonhurst East,Brooklyn,551134,12.5458
+fhvhv,2019,22,Bensonhurst West,Brooklyn,727742,12.3995
+fhvhv,2019,23,Bloomfield/Emerson Hill,Staten Island,266857,14.8423
+fhvhv,2019,24,Bloomingdale,Manhattan,389020,15.181
+fhvhv,2019,25,Boerum Hill,Brooklyn,1296784,16.8714
+fhvhv,2019,26,Borough Park,Brooklyn,1055769,11.5471
+fhvhv,2019,27,Breezy Point/Fort Tilden/Riis Beach,Queens,18031,30.033
+fhvhv,2019,28,Briarwood/Jamaica Hills,Queens,424140,13.7662
+fhvhv,2019,29,Brighton Beach,Brooklyn,408810,12.3376
+fhvhv,2019,30,Broad Channel,Queens,8968,16.3751
+fhvhv,2019,31,Bronx Park,Bronx,88963,16.8661
+fhvhv,2019,32,Bronxdale,Bronx,489271,12.2528
+fhvhv,2019,33,Brooklyn Heights,Brooklyn,1149157,18.4082
+fhvhv,2019,34,Brooklyn Navy Yard,Brooklyn,188620,15.4888
+fhvhv,2019,35,Brownsville,Brooklyn,1270796,11.9741
+fhvhv,2019,36,Bushwick North,Brooklyn,1929503,14.6308
+fhvhv,2019,37,Bushwick South,Brooklyn,2549174,14.5075
+fhvhv,2019,38,Cambria Heights,Queens,161079,16.141
+fhvhv,2019,39,Canarsie,Brooklyn,1595682,12.5017
+fhvhv,2019,40,Carroll Gardens,Brooklyn,646684,17.3165
+fhvhv,2019,41,Central Harlem,Manhattan,1554218,13.9632
+fhvhv,2019,42,Central Harlem North,Manhattan,2011762,13.3489
+fhvhv,2019,43,Central Park,Manhattan,406868,18.4726
+fhvhv,2019,44,Charleston/Tottenville,Staten Island,63269,18.1475
+fhvhv,2019,45,Chinatown,Manhattan,632233,15.8901
+fhvhv,2019,46,City Island,Bronx,41829,21.8967
+fhvhv,2019,47,Claremont/Bathgate,Bronx,704213,10.4657
+fhvhv,2019,48,Clinton East,Manhattan,2526479,17.9032
+fhvhv,2019,49,Clinton Hill,Brooklyn,1542081,14.8882
+fhvhv,2019,50,Clinton West,Manhattan,1631089,15.8007
+fhvhv,2019,51,Co-Op City,Bronx,692839,13.4478
+fhvhv,2019,52,Cobble Hill,Brooklyn,347067,17.6676
+fhvhv,2019,53,College Point,Queens,288672,15.117
+fhvhv,2019,54,Columbia Street,Brooklyn,150426,16.5883
+fhvhv,2019,55,Coney Island,Brooklyn,435494,16.3654
+fhvhv,2019,56,Corona,Queens,611567,12.8234
+fhvhv,2019,57,Corona,Queens,48945,14.1276
+fhvhv,2019,58,Country Club,Bronx,55928,14.2064
+fhvhv,2019,59,Crotona Park,Bronx,30949,11.7191
+fhvhv,2019,60,Crotona Park East,Bronx,477861,10.9145
+fhvhv,2019,61,Crown Heights North,Brooklyn,3326283,13.4619
+fhvhv,2019,62,Crown Heights South,Brooklyn,879690,13.4463
+fhvhv,2019,63,Cypress Hills,Brooklyn,649317,13.4508
+fhvhv,2019,64,Douglaston,Queens,116732,16.9259
+fhvhv,2019,65,Downtown Brooklyn/MetroTech,Brooklyn,1182812,17.2727
+fhvhv,2019,66,DUMBO/Vinegar Hill,Brooklyn,978142,17.5406
+fhvhv,2019,67,Dyker Heights,Brooklyn,369809,13.9895
+fhvhv,2019,68,East Chelsea,Manhattan,2521913,17.917
+fhvhv,2019,69,East Concourse/Concourse Village,Bronx,1184009,11.1946
+fhvhv,2019,70,East Elmhurst,Queens,458841,15.1652
+fhvhv,2019,71,East Flatbush/Farragut,Brooklyn,915435,12.7842
+fhvhv,2019,72,East Flatbush/Remsen Village,Brooklyn,1150412,11.8426
+fhvhv,2019,73,East Flushing,Queens,231019,11.8321
+fhvhv,2019,74,East Harlem North,Manhattan,1662253,12.8089
+fhvhv,2019,75,East Harlem South,Manhattan,1420201,14.2815
+fhvhv,2019,76,East New York,Brooklyn,2071672,12.5197
+fhvhv,2019,77,East New York/Pennsylvania Avenue,Brooklyn,588696,12.7756
+fhvhv,2019,78,East Tremont,Bronx,866627,10.8442
+fhvhv,2019,79,East Village,Manhattan,3755143,15.4339
+fhvhv,2019,80,East Williamsburg,Brooklyn,2024442,15.2966
+fhvhv,2019,81,Eastchester,Bronx,470626,12.1654
+fhvhv,2019,82,Elmhurst,Queens,1501443,12.488
+fhvhv,2019,83,Elmhurst/Maspeth,Queens,430785,12.1654
+fhvhv,2019,84,Eltingville/Annadale/Prince's Bay,Staten Island,85295,15.9527
+fhvhv,2019,85,Erasmus,Brooklyn,651254,13.6588
+fhvhv,2019,86,Far Rockaway,Queens,207011,17.9559
+fhvhv,2019,87,Financial District North,Manhattan,1471140,20.8935
+fhvhv,2019,88,Financial District South,Manhattan,570214,22.1486
+fhvhv,2019,89,Flatbush/Ditmas Park,Brooklyn,1847357,14.5158
+fhvhv,2019,90,Flatiron,Manhattan,1573174,17.068
+fhvhv,2019,91,Flatlands,Brooklyn,1045820,13.3198
+fhvhv,2019,92,Flushing,Queens,1065248,14.4689
+fhvhv,2019,93,Flushing Meadows-Corona Park,Queens,148462,23.831
+fhvhv,2019,94,Fordham South,Bronx,454662,10.9287
+fhvhv,2019,95,Forest Hills,Queens,1298125,14.7541
+fhvhv,2019,96,Forest Park/Highland Park,Queens,28926,14.641
+fhvhv,2019,97,Fort Greene,Brooklyn,1632680,15.0477
+fhvhv,2019,98,Fresh Meadows,Queens,202142,14.0768
+fhvhv,2019,99,Freshkills Park,Staten Island,5147,13.9709
+fhvhv,2019,100,Garment District,Manhattan,1396886,19.5189
+fhvhv,2019,101,Glen Oaks,Queens,111887,21.172
+fhvhv,2019,102,Glendale,Queens,507972,12.9381
+fhvhv,2019,105,Governor's Island/Ellis Island/Liberty Island,Manhattan,63,22.3016
+fhvhv,2019,106,Gowanus,Brooklyn,533272,15.6755
+fhvhv,2019,107,Gramercy,Manhattan,2113708,15.7783
+fhvhv,2019,108,Gravesend,Brooklyn,293769,12.5226
+fhvhv,2019,109,Great Kills,Staten Island,117439,15.9038
+fhvhv,2019,110,Great Kills Park,Staten Island,338,20.083
+fhvhv,2019,111,Green-Wood Cemetery,Brooklyn,13645,14.973
+fhvhv,2019,112,Greenpoint,Brooklyn,1977127,15.2345
+fhvhv,2019,113,Greenwich Village North,Manhattan,1669782,16.4773
+fhvhv,2019,114,Greenwich Village South,Manhattan,1548746,16.4224
+fhvhv,2019,115,Grymes Hill/Clifton,Staten Island,137874,13.8453
+fhvhv,2019,116,Hamilton Heights,Manhattan,1054109,14.4908
+fhvhv,2019,117,Hammels/Arverne,Queens,218287,18.0893
+fhvhv,2019,118,Heartland Village/Todt Hill,Staten Island,204728,16.0072
+fhvhv,2019,119,Highbridge,Bronx,786593,11.1884
+fhvhv,2019,120,Highbridge Park,Manhattan,21346,13.2887
+fhvhv,2019,121,Hillcrest/Pomonok,Queens,468114,14.0028
+fhvhv,2019,122,Hollis,Queens,206178,13.7365
+fhvhv,2019,123,Homecrest,Brooklyn,661211,11.7764
+fhvhv,2019,124,Howard Beach,Queens,259882,14.7664
+fhvhv,2019,125,Hudson Sq,Manhattan,838160,18.8938
+fhvhv,2019,126,Hunts Point,Bronx,596619,11.9172
+fhvhv,2019,127,Inwood,Manhattan,803149,13.8607
+fhvhv,2019,128,Inwood Hill Park,Manhattan,50952,16.285
+fhvhv,2019,129,Jackson Heights,Queens,1706134,12.8717
+fhvhv,2019,130,Jamaica,Queens,1293123,13.0141
+fhvhv,2019,131,Jamaica Estates,Queens,306549,14.0449
+fhvhv,2019,132,JFK Airport,Queens,2939816,44.8038
+fhvhv,2019,133,Kensington,Brooklyn,415110,14.4661
+fhvhv,2019,134,Kew Gardens,Queens,434764,14.3628
+fhvhv,2019,135,Kew Gardens Hills,Queens,393549,14.1243
+fhvhv,2019,136,Kingsbridge Heights,Bronx,612493,11.2348
+fhvhv,2019,137,Kips Bay,Manhattan,1564215,14.0076
+fhvhv,2019,138,LaGuardia Airport,Queens,3493716,35.3197
+fhvhv,2019,139,Laurelton,Queens,270618,13.9493
+fhvhv,2019,140,Lenox Hill East,Manhattan,1570935,15.2474
+fhvhv,2019,141,Lenox Hill West,Manhattan,1744821,15.374
+fhvhv,2019,142,Lincoln Square East,Manhattan,1706045,17.2912
+fhvhv,2019,143,Lincoln Square West,Manhattan,1287024,15.1268
+fhvhv,2019,144,Little Italy/NoLiTa,Manhattan,1872710,17.0477
+fhvhv,2019,145,Long Island City/Hunters Point,Queens,1527885,15.9328
+fhvhv,2019,146,Long Island City/Queens Plaza,Queens,591676,15.6808
+fhvhv,2019,147,Longwood,Bronx,466823,11.4608
+fhvhv,2019,148,Lower East Side,Manhattan,2619954,16.4066
+fhvhv,2019,149,Madison,Brooklyn,512180,11.8288
+fhvhv,2019,150,Manhattan Beach,Brooklyn,285542,13.2103
+fhvhv,2019,151,Manhattan Valley,Manhattan,802600,15.2687
+fhvhv,2019,152,Manhattanville,Manhattan,545855,13.7558
+fhvhv,2019,153,Marble Hill,Manhattan,210290,11.1971
+fhvhv,2019,154,Marine Park/Floyd Bennett Field,Brooklyn,25341,20.4061
+fhvhv,2019,155,Marine Park/Mill Basin,Brooklyn,635140,14.4288
+fhvhv,2019,156,Mariners Harbor,Staten Island,206486,12.9744
+fhvhv,2019,157,Maspeth,Queens,577291,13.6347
+fhvhv,2019,158,Meatpacking/West Village West,Manhattan,1541731,17.5447
+fhvhv,2019,159,Melrose South,Bronx,905466,11.1496
+fhvhv,2019,160,Middle Village,Queens,437482,13.907
+fhvhv,2019,161,Midtown Center,Manhattan,2744463,20.0395
+fhvhv,2019,162,Midtown East,Manhattan,2178691,18.886
+fhvhv,2019,163,Midtown North,Manhattan,1773268,20.6138
+fhvhv,2019,164,Midtown South,Manhattan,2404172,18.3933
+fhvhv,2019,165,Midwood,Brooklyn,661208,13.3011
+fhvhv,2019,166,Morningside Heights,Manhattan,1194801,15.4167
+fhvhv,2019,167,Morrisania/Melrose,Bronx,790487,10.9297
+fhvhv,2019,168,Mott Haven/Port Morris,Bronx,1162334,12.0711
+fhvhv,2019,169,Mount Hope,Bronx,1027208,10.7118
+fhvhv,2019,170,Murray Hill,Manhattan,2456611,16.4131
+fhvhv,2019,171,Murray Hill-Queens,Queens,420897,12.2046
+fhvhv,2019,172,New Dorp/Midland Beach,Staten Island,104075,15.8103
+fhvhv,2019,173,North Corona,Queens,479998,12.0413
+fhvhv,2019,174,Norwood,Bronx,768801,12.4283
+fhvhv,2019,175,Oakland Gardens,Queens,169753,15.5534
+fhvhv,2019,176,Oakwood,Staten Island,59733,16.9318
+fhvhv,2019,177,Ocean Hill,Brooklyn,955124,12.7374
+fhvhv,2019,178,Ocean Parkway South,Brooklyn,245339,12.202
+fhvhv,2019,179,Old Astoria,Queens,743878,13.9434
+fhvhv,2019,180,Ozone Park,Queens,326082,12.9934
+fhvhv,2019,181,Park Slope,Brooklyn,2380228,16.5603
+fhvhv,2019,182,Parkchester,Bronx,504033,12.8464
+fhvhv,2019,183,Pelham Bay,Bronx,232241,13.1573
+fhvhv,2019,184,Pelham Bay Park,Bronx,39789,14.5291
+fhvhv,2019,185,Pelham Parkway,Bronx,592315,13.0176
+fhvhv,2019,186,Penn Station/Madison Sq West,Manhattan,1823949,18.3106
+fhvhv,2019,187,Port Richmond,Staten Island,106223,13.386
+fhvhv,2019,188,Prospect-Lefferts Gardens,Brooklyn,1661452,13.8225
+fhvhv,2019,189,Prospect Heights,Brooklyn,920913,15.6773
+fhvhv,2019,190,Prospect Park,Brooklyn,177119,15.5437
+fhvhv,2019,191,Queens Village,Queens,423820,14.8901
+fhvhv,2019,192,Queensboro Hill,Queens,282550,13.2825
+fhvhv,2019,193,Queensbridge/Ravenswood,Queens,279535,13.7363
+fhvhv,2019,194,Randalls Island,Manhattan,43158,21.5955
+fhvhv,2019,195,Red Hook,Brooklyn,458771,17.9381
+fhvhv,2019,196,Rego Park,Queens,502355,14.2657
+fhvhv,2019,197,Richmond Hill,Queens,818365,13.0588
+fhvhv,2019,198,Ridgewood,Queens,1303709,14.1236
+fhvhv,2019,199,Rikers Island,Bronx,10,32.419
+fhvhv,2019,200,Riverdale/North Riverdale/Fieldston,Bronx,348608,19.1809
+fhvhv,2019,201,Rockaway Park,Queens,108897,19.341
+fhvhv,2019,202,Roosevelt Island,Manhattan,114729,19.155
+fhvhv,2019,203,Rosedale,Queens,243951,15.1749
+fhvhv,2019,204,Rossville/Woodrow,Staten Island,45613,18.405
+fhvhv,2019,205,Saint Albans,Queens,668802,13.3402
+fhvhv,2019,206,Saint George/New Brighton,Staten Island,359241,13.423
+fhvhv,2019,207,Saint Michaels Cemetery/Woodside,Queens,16857,10.9496
+fhvhv,2019,208,Schuylerville/Edgewater Park,Bronx,588197,14.138
+fhvhv,2019,209,Seaport,Manhattan,554116,19.7153
+fhvhv,2019,210,Sheepshead Bay,Brooklyn,677090,11.8727
+fhvhv,2019,211,SoHo,Manhattan,1372153,17.7846
+fhvhv,2019,212,Soundview/Bruckner,Bronx,527830,11.2076
+fhvhv,2019,213,Soundview/Castle Hill,Bronx,935471,12.2135
+fhvhv,2019,214,South Beach/Dongan Hills,Staten Island,134887,16.1026
+fhvhv,2019,215,South Jamaica,Queens,567327,12.1509
+fhvhv,2019,216,South Ozone Park,Queens,1128986,12.2313
+fhvhv,2019,217,South Williamsburg,Brooklyn,328586,11.9725
+fhvhv,2019,218,Springfield Gardens North,Queens,350140,13.7503
+fhvhv,2019,219,Springfield Gardens South,Queens,311180,14.4045
+fhvhv,2019,220,Spuyten Duyvil/Kingsbridge,Bronx,694284,13.64
+fhvhv,2019,221,Stapleton,Staten Island,233304,13.4982
+fhvhv,2019,222,Starrett City,Brooklyn,235877,13.4186
+fhvhv,2019,223,Steinway,Queens,1146726,14.0638
+fhvhv,2019,224,Stuy Town/Peter Cooper Village,Manhattan,663949,14.4892
+fhvhv,2019,225,Stuyvesant Heights,Brooklyn,1952546,14.1636
+fhvhv,2019,226,Sunnyside,Queens,1327597,14.0785
+fhvhv,2019,227,Sunset Park East,Brooklyn,491780,13.7577
+fhvhv,2019,228,Sunset Park West,Brooklyn,966202,15.936
+fhvhv,2019,229,Sutton Place/Turtle Bay North,Manhattan,1613105,15.7238
+fhvhv,2019,230,Times Sq/Theatre District,Manhattan,2517858,21.6993
+fhvhv,2019,231,TriBeCa/Civic Center,Manhattan,2718733,18.6756
+fhvhv,2019,232,Two Bridges/Seward Park,Manhattan,1124617,14.4945
+fhvhv,2019,233,UN/Turtle Bay South,Manhattan,1472311,15.9891
+fhvhv,2019,234,Union Sq,Manhattan,2912091,17.2219
+fhvhv,2019,235,University Heights/Morris Heights,Bronx,1039410,10.6315
+fhvhv,2019,236,Upper East Side North,Manhattan,1899714,16.5434
+fhvhv,2019,237,Upper East Side South,Manhattan,1978449,17.0107
+fhvhv,2019,238,Upper West Side North,Manhattan,1506017,15.4493
+fhvhv,2019,239,Upper West Side South,Manhattan,1730112,16.4373
+fhvhv,2019,240,Van Cortlandt Park,Bronx,93826,13.0406
+fhvhv,2019,241,Van Cortlandt Village,Bronx,841748,12.0077
+fhvhv,2019,242,Van Nest/Morris Park,Bronx,768959,12.1241
+fhvhv,2019,243,Washington Heights North,Manhattan,1244900,14.5373
+fhvhv,2019,244,Washington Heights South,Manhattan,1783048,14.7891
+fhvhv,2019,245,West Brighton,Staten Island,146188,14.0648
+fhvhv,2019,246,West Chelsea/Hudson Yards,Manhattan,2428301,17.1274
+fhvhv,2019,247,West Concourse,Bronx,1135112,11.4112
+fhvhv,2019,248,West Farms/Bronx River,Bronx,514275,11.4689
+fhvhv,2019,249,West Village,Manhattan,2083005,16.6401
+fhvhv,2019,250,Westchester Village/Unionport,Bronx,472859,12.1476
+fhvhv,2019,251,Westerleigh,Staten Island,132950,13.5223
+fhvhv,2019,252,Whitestone,Queens,252715,15.9637
+fhvhv,2019,253,Willets Point,Queens,17588,26.8244
+fhvhv,2019,254,Williamsbridge/Olinville,Bronx,843075,12.1908
+fhvhv,2019,255,Williamsburg (North Side),Brooklyn,2570870,17.2312
+fhvhv,2019,256,Williamsburg (South Side),Brooklyn,2051336,15.7128
+fhvhv,2019,257,Windsor Terrace,Brooklyn,349666,16.9017
+fhvhv,2019,258,Woodhaven,Queens,619404,14.3939
+fhvhv,2019,259,Woodlawn/Wakefield,Bronx,441593,13.9157
+fhvhv,2019,260,Woodside,Queens,891765,12.5649
+fhvhv,2019,261,World Trade Center,Manhattan,813801,22.9866
+fhvhv,2019,262,Yorkville East,Manhattan,1086235,15.2941
+fhvhv,2019,263,Yorkville West,Manhattan,1400434,15.8574
+fhvhv,2020,1,Newark Airport,EWR,3767,54.3301
+fhvhv,2020,2,Jamaica Bay,Queens,364,27.3223
+fhvhv,2020,3,Allerton/Pelham Gardens,Bronx,341057,14.4671
+fhvhv,2020,4,Alphabet City,Manhattan,509371,16.3815
+fhvhv,2020,5,Arden Heights,Staten Island,34769,18.0658
+fhvhv,2020,6,Arrochar/Fort Wadsworth,Staten Island,68701,16.2685
+fhvhv,2020,7,Astoria,Queens,1347765,15.8603
+fhvhv,2020,8,Astoria Park,Queens,5375,17.0055
+fhvhv,2020,9,Auburndale,Queens,101932,15.4357
+fhvhv,2020,10,Baisley Park,Queens,485877,15.5923
+fhvhv,2020,11,Bath Beach,Brooklyn,163130,15.55
+fhvhv,2020,12,Battery Park,Manhattan,11949,22.127
+fhvhv,2020,13,Battery Park City,Manhattan,508293,20.026
+fhvhv,2020,14,Bay Ridge,Brooklyn,765189,17.1075
+fhvhv,2020,15,Bay Terrace/Fort Totten,Queens,77380,18.6509
+fhvhv,2020,16,Bayside,Queens,231254,16.343
+fhvhv,2020,17,Bedford,Brooklyn,1435591,15.8869
+fhvhv,2020,18,Bedford Park,Bronx,858677,13.7455
+fhvhv,2020,19,Bellerose,Queens,76283,19.2446
+fhvhv,2020,20,Belmont,Bronx,491392,13.8837
+fhvhv,2020,21,Bensonhurst East,Brooklyn,388927,14.6822
+fhvhv,2020,22,Bensonhurst West,Brooklyn,498250,14.9005
+fhvhv,2020,23,Bloomfield/Emerson Hill,Staten Island,181560,16.7293
+fhvhv,2020,24,Bloomingdale,Manhattan,231684,17.0865
+fhvhv,2020,25,Boerum Hill,Brooklyn,734517,18.5049
+fhvhv,2020,26,Borough Park,Brooklyn,780058,13.2473
+fhvhv,2020,27,Breezy Point/Fort Tilden/Riis Beach,Queens,15622,39.3046
+fhvhv,2020,28,Briarwood/Jamaica Hills,Queens,305119,16.4546
+fhvhv,2020,29,Brighton Beach,Brooklyn,291183,14.9643
+fhvhv,2020,30,Broad Channel,Queens,6138,19.7273
+fhvhv,2020,31,Bronx Park,Bronx,62556,16.7075
+fhvhv,2020,32,Bronxdale,Bronx,449916,14.7032
+fhvhv,2020,33,Brooklyn Heights,Brooklyn,610759,19.8962
+fhvhv,2020,34,Brooklyn Navy Yard,Brooklyn,114217,16.9347
+fhvhv,2020,35,Brownsville,Brooklyn,1235636,14.8569
+fhvhv,2020,36,Bushwick North,Brooklyn,1155778,16.554
+fhvhv,2020,37,Bushwick South,Brooklyn,1758154,16.9491
+fhvhv,2020,38,Cambria Heights,Queens,133225,18.1755
+fhvhv,2020,39,Canarsie,Brooklyn,1338681,15.2178
+fhvhv,2020,40,Carroll Gardens,Brooklyn,309688,18.2045
+fhvhv,2020,41,Central Harlem,Manhattan,1078071,16.0232
+fhvhv,2020,42,Central Harlem North,Manhattan,1663886,15.6441
+fhvhv,2020,43,Central Park,Manhattan,195388,17.767
+fhvhv,2020,44,Charleston/Tottenville,Staten Island,44333,19.912
+fhvhv,2020,45,Chinatown,Manhattan,284838,17.6186
+fhvhv,2020,46,City Island,Bronx,31299,25.5567
+fhvhv,2020,47,Claremont/Bathgate,Bronx,629954,13.362
+fhvhv,2020,48,Clinton East,Manhattan,1168284,17.9953
+fhvhv,2020,49,Clinton Hill,Brooklyn,872474,16.5884
+fhvhv,2020,50,Clinton West,Manhattan,776410,16.921
+fhvhv,2020,51,Co-Op City,Bronx,519015,16.2202
+fhvhv,2020,52,Cobble Hill,Brooklyn,183340,18.6579
+fhvhv,2020,53,College Point,Queens,187606,17.8814
+fhvhv,2020,54,Columbia Street,Brooklyn,75768,18.2881
+fhvhv,2020,55,Coney Island,Brooklyn,361397,19.2925
+fhvhv,2020,56,Corona,Queens,454779,15.1173
+fhvhv,2020,57,Corona,Queens,35086,14.7898
+fhvhv,2020,58,Country Club,Bronx,43165,16.3226
+fhvhv,2020,59,Crotona Park,Bronx,30062,14.0758
+fhvhv,2020,60,Crotona Park East,Bronx,454176,13.6311
+fhvhv,2020,61,Crown Heights North,Brooklyn,2487824,15.78
+fhvhv,2020,62,Crown Heights South,Brooklyn,633616,15.7827
+fhvhv,2020,63,Cypress Hills,Brooklyn,547201,15.9751
+fhvhv,2020,64,Douglaston,Queens,59944,19.1551
+fhvhv,2020,65,Downtown Brooklyn/MetroTech,Brooklyn,633528,18.7703
+fhvhv,2020,66,DUMBO/Vinegar Hill,Brooklyn,446256,18.7756
+fhvhv,2020,67,Dyker Heights,Brooklyn,234802,15.4281
+fhvhv,2020,68,East Chelsea,Manhattan,1094437,18.0178
+fhvhv,2020,69,East Concourse/Concourse Village,Bronx,999501,13.8356
+fhvhv,2020,70,East Elmhurst,Queens,297207,16.3729
+fhvhv,2020,71,East Flatbush/Farragut,Brooklyn,787053,15.1244
+fhvhv,2020,72,East Flatbush/Remsen Village,Brooklyn,1008734,14.4385
+fhvhv,2020,73,East Flushing,Queens,144572,14.2632
+fhvhv,2020,74,East Harlem North,Manhattan,1269986,15.354
+fhvhv,2020,75,East Harlem South,Manhattan,1077384,16.8736
+fhvhv,2020,76,East New York,Brooklyn,1913308,15.4121
+fhvhv,2020,77,East New York/Pennsylvania Avenue,Brooklyn,575458,15.5611
+fhvhv,2020,78,East Tremont,Bronx,796210,13.5858
+fhvhv,2020,79,East Village,Manhattan,1773783,16.0938
+fhvhv,2020,80,East Williamsburg,Brooklyn,1042477,16.6101
+fhvhv,2020,81,Eastchester,Bronx,413545,15.1528
+fhvhv,2020,82,Elmhurst,Queens,1011752,14.6487
+fhvhv,2020,83,Elmhurst/Maspeth,Queens,279704,14.3206
+fhvhv,2020,84,Eltingville/Annadale/Prince's Bay,Staten Island,51013,17.4429
+fhvhv,2020,85,Erasmus,Brooklyn,558269,15.9243
+fhvhv,2020,86,Far Rockaway,Queens,208742,21.3713
+fhvhv,2020,87,Financial District North,Manhattan,748626,20.8355
+fhvhv,2020,88,Financial District South,Manhattan,242639,22.3421
+fhvhv,2020,89,Flatbush/Ditmas Park,Brooklyn,1381731,16.4047
+fhvhv,2020,90,Flatiron,Manhattan,820216,16.887
+fhvhv,2020,91,Flatlands,Brooklyn,868864,15.6491
+fhvhv,2020,92,Flushing,Queens,583356,15.9911
+fhvhv,2020,93,Flushing Meadows-Corona Park,Queens,40630,18.7736
+fhvhv,2020,94,Fordham South,Bronx,415799,13.7147
+fhvhv,2020,95,Forest Hills,Queens,797405,16.7554
+fhvhv,2020,96,Forest Park/Highland Park,Queens,23450,17.3605
+fhvhv,2020,97,Fort Greene,Brooklyn,987748,16.9111
+fhvhv,2020,98,Fresh Meadows,Queens,114443,16.5631
+fhvhv,2020,99,Freshkills Park,Staten Island,2937,15.9192
+fhvhv,2020,100,Garment District,Manhattan,598065,20.0622
+fhvhv,2020,101,Glen Oaks,Queens,70663,22.7589
+fhvhv,2020,102,Glendale,Queens,355059,15.0415
+fhvhv,2020,105,Governor's Island/Ellis Island/Liberty Island,Manhattan,12,28.7142
+fhvhv,2020,106,Gowanus,Brooklyn,275565,17.0815
+fhvhv,2020,107,Gramercy,Manhattan,991157,16.1543
+fhvhv,2020,108,Gravesend,Brooklyn,212871,15.634
+fhvhv,2020,109,Great Kills,Staten Island,77578,17.4661
+fhvhv,2020,110,Great Kills Park,Staten Island,293,21.5272
+fhvhv,2020,111,Green-Wood Cemetery,Brooklyn,7248,16.3704
+fhvhv,2020,112,Greenpoint,Brooklyn,1005682,17.1089
+fhvhv,2020,113,Greenwich Village North,Manhattan,746002,16.6883
+fhvhv,2020,114,Greenwich Village South,Manhattan,682125,16.7621
+fhvhv,2020,115,Grymes Hill/Clifton,Staten Island,113154,15.1663
+fhvhv,2020,116,Hamilton Heights,Manhattan,800502,16.4711
+fhvhv,2020,117,Hammels/Arverne,Queens,228711,22.932
+fhvhv,2020,118,Heartland Village/Todt Hill,Staten Island,125747,17.1472
+fhvhv,2020,119,Highbridge,Bronx,671225,13.6389
+fhvhv,2020,120,Highbridge Park,Manhattan,16913,15.5127
+fhvhv,2020,121,Hillcrest/Pomonok,Queens,296330,16.8664
+fhvhv,2020,122,Hollis,Queens,166217,16.7575
+fhvhv,2020,123,Homecrest,Brooklyn,418106,13.6964
+fhvhv,2020,124,Howard Beach,Queens,179068,16.572
+fhvhv,2020,125,Hudson Sq,Manhattan,367984,18.3288
+fhvhv,2020,126,Hunts Point,Bronx,561524,14.4389
+fhvhv,2020,127,Inwood,Manhattan,583447,15.7713
+fhvhv,2020,128,Inwood Hill Park,Manhattan,39823,17.1506
+fhvhv,2020,129,Jackson Heights,Queens,1096996,14.8346
+fhvhv,2020,130,Jamaica,Queens,888114,15.2522
+fhvhv,2020,131,Jamaica Estates,Queens,198502,16.7105
+fhvhv,2020,132,JFK Airport,Queens,1065171,41.128
+fhvhv,2020,133,Kensington,Brooklyn,297090,16.2198
+fhvhv,2020,134,Kew Gardens,Queens,282417,16.495
+fhvhv,2020,135,Kew Gardens Hills,Queens,234734,16.5513
+fhvhv,2020,136,Kingsbridge Heights,Bronx,498114,13.6919
+fhvhv,2020,137,Kips Bay,Manhattan,861164,15.6347
+fhvhv,2020,138,LaGuardia Airport,Queens,1116351,33.1913
+fhvhv,2020,139,Laurelton,Queens,227352,16.52
+fhvhv,2020,140,Lenox Hill East,Manhattan,931690,17.9096
+fhvhv,2020,141,Lenox Hill West,Manhattan,890207,16.7458
+fhvhv,2020,142,Lincoln Square East,Manhattan,810809,17.6448
+fhvhv,2020,143,Lincoln Square West,Manhattan,691275,16.3705
+fhvhv,2020,144,Little Italy/NoLiTa,Manhattan,810681,17.1546
+fhvhv,2020,145,Long Island City/Hunters Point,Queens,880710,17.7234
+fhvhv,2020,146,Long Island City/Queens Plaza,Queens,343392,17.5945
+fhvhv,2020,147,Longwood,Bronx,429312,14.2409
+fhvhv,2020,148,Lower East Side,Manhattan,1107534,17.0195
+fhvhv,2020,149,Madison,Brooklyn,325881,14.0816
+fhvhv,2020,150,Manhattan Beach,Brooklyn,163262,15.7202
+fhvhv,2020,151,Manhattan Valley,Manhattan,499930,17.3494
+fhvhv,2020,152,Manhattanville,Manhattan,398837,16.1731
+fhvhv,2020,153,Marble Hill,Manhattan,199062,13.5292
+fhvhv,2020,154,Marine Park/Floyd Bennett Field,Brooklyn,15230,21.9344
+fhvhv,2020,155,Marine Park/Mill Basin,Brooklyn,434875,16.4955
+fhvhv,2020,156,Mariners Harbor,Staten Island,183400,15.1282
+fhvhv,2020,157,Maspeth,Queens,370983,14.8173
+fhvhv,2020,158,Meatpacking/West Village West,Manhattan,616369,17.3853
+fhvhv,2020,159,Melrose South,Bronx,819336,13.9942
+fhvhv,2020,160,Middle Village,Queens,293178,15.4938
+fhvhv,2020,161,Midtown Center,Manhattan,1079253,19.4946
+fhvhv,2020,162,Midtown East,Manhattan,884973,18.4983
+fhvhv,2020,163,Midtown North,Manhattan,757820,19.2367
+fhvhv,2020,164,Midtown South,Manhattan,977946,17.9996
+fhvhv,2020,165,Midwood,Brooklyn,451731,15.0104
+fhvhv,2020,166,Morningside Heights,Manhattan,604215,16.8032
+fhvhv,2020,167,Morrisania/Melrose,Bronx,734494,13.912
+fhvhv,2020,168,Mott Haven/Port Morris,Bronx,1058593,14.7382
+fhvhv,2020,169,Mount Hope,Bronx,936757,13.3205
+fhvhv,2020,170,Murray Hill,Manhattan,1168418,16.526
+fhvhv,2020,171,Murray Hill-Queens,Queens,247641,14.6623
+fhvhv,2020,172,New Dorp/Midland Beach,Staten Island,71948,16.8144
+fhvhv,2020,173,North Corona,Queens,348246,14.2253
+fhvhv,2020,174,Norwood,Bronx,662394,14.9071
+fhvhv,2020,175,Oakland Gardens,Queens,81600,17.7526
+fhvhv,2020,176,Oakwood,Staten Island,43794,17.7792
+fhvhv,2020,177,Ocean Hill,Brooklyn,835717,15.458
+fhvhv,2020,178,Ocean Parkway South,Brooklyn,158522,13.7443
+fhvhv,2020,179,Old Astoria,Queens,481057,16.3629
+fhvhv,2020,180,Ozone Park,Queens,230703,15.5137
+fhvhv,2020,181,Park Slope,Brooklyn,1270075,17.8186
+fhvhv,2020,182,Parkchester,Bronx,426367,15.2592
+fhvhv,2020,183,Pelham Bay,Bronx,187048,15.5123
+fhvhv,2020,184,Pelham Bay Park,Bronx,34626,18.4727
+fhvhv,2020,185,Pelham Parkway,Bronx,492400,14.9274
+fhvhv,2020,186,Penn Station/Madison Sq West,Manhattan,750833,18.4927
+fhvhv,2020,187,Port Richmond,Staten Island,85351,15.0211
+fhvhv,2020,188,Prospect-Lefferts Gardens,Brooklyn,1298023,15.9786
+fhvhv,2020,189,Prospect Heights,Brooklyn,485529,17.2602
+fhvhv,2020,190,Prospect Park,Brooklyn,86556,17.3539
+fhvhv,2020,191,Queens Village,Queens,334726,17.6676
+fhvhv,2020,192,Queensboro Hill,Queens,176754,15.4375
+fhvhv,2020,193,Queensbridge/Ravenswood,Queens,212313,17.2329
+fhvhv,2020,194,Randalls Island,Manhattan,16981,22.0766
+fhvhv,2020,195,Red Hook,Brooklyn,270765,19.8658
+fhvhv,2020,196,Rego Park,Queens,351996,16.0811
+fhvhv,2020,197,Richmond Hill,Queens,586436,15.0523
+fhvhv,2020,198,Ridgewood,Queens,902907,16.246
+fhvhv,2020,199,Rikers Island,Bronx,7,29.5586
+fhvhv,2020,200,Riverdale/North Riverdale/Fieldston,Bronx,204203,19.4671
+fhvhv,2020,201,Rockaway Park,Queens,77638,24.6011
+fhvhv,2020,202,Roosevelt Island,Manhattan,80107,20.9511
+fhvhv,2020,203,Rosedale,Queens,194183,18.5257
+fhvhv,2020,204,Rossville/Woodrow,Staten Island,28522,18.8189
+fhvhv,2020,205,Saint Albans,Queens,583008,16.1549
+fhvhv,2020,206,Saint George/New Brighton,Staten Island,269627,15.2262
+fhvhv,2020,207,Saint Michaels Cemetery/Woodside,Queens,55911,14.3228
+fhvhv,2020,208,Schuylerville/Edgewater Park,Bronx,461592,16.1113
+fhvhv,2020,209,Seaport,Manhattan,259843,19.8452
+fhvhv,2020,210,Sheepshead Bay,Brooklyn,467895,14.7192
+fhvhv,2020,211,SoHo,Manhattan,670100,17.66
+fhvhv,2020,212,Soundview/Bruckner,Bronx,457281,13.6705
+fhvhv,2020,213,Soundview/Castle Hill,Bronx,917666,14.6955
+fhvhv,2020,214,South Beach/Dongan Hills,Staten Island,103144,16.7427
+fhvhv,2020,215,South Jamaica,Queens,487753,15.1718
+fhvhv,2020,216,South Ozone Park,Queens,784456,14.3988
+fhvhv,2020,217,South Williamsburg,Brooklyn,257557,13.3839
+fhvhv,2020,218,Springfield Gardens North,Queens,290993,16.4255
+fhvhv,2020,219,Springfield Gardens South,Queens,254908,16.9871
+fhvhv,2020,220,Spuyten Duyvil/Kingsbridge,Bronx,507909,15.0111
+fhvhv,2020,221,Stapleton,Staten Island,193264,15.1131
+fhvhv,2020,222,Starrett City,Brooklyn,203139,15.9774
+fhvhv,2020,223,Steinway,Queens,671517,16.1983
+fhvhv,2020,224,Stuy Town/Peter Cooper Village,Manhattan,316037,15.7919
+fhvhv,2020,225,Stuyvesant Heights,Brooklyn,1421410,16.8009
+fhvhv,2020,226,Sunnyside,Queens,855683,16.1418
+fhvhv,2020,227,Sunset Park East,Brooklyn,337315,15.8788
+fhvhv,2020,228,Sunset Park West,Brooklyn,686066,17.5692
+fhvhv,2020,229,Sutton Place/Turtle Bay North,Manhattan,779113,16.1929
+fhvhv,2020,230,Times Sq/Theatre District,Manhattan,942035,20.5654
+fhvhv,2020,231,TriBeCa/Civic Center,Manhattan,1303258,18.8021
+fhvhv,2020,232,Two Bridges/Seward Park,Manhattan,677494,17.0935
+fhvhv,2020,233,UN/Turtle Bay South,Manhattan,722859,16.1334
+fhvhv,2020,234,Union Sq,Manhattan,1247315,17.0367
+fhvhv,2020,235,University Heights/Morris Heights,Bronx,889066,13.5381
+fhvhv,2020,236,Upper East Side North,Manhattan,963508,17.5146
+fhvhv,2020,237,Upper East Side South,Manhattan,971497,17.4602
+fhvhv,2020,238,Upper West Side North,Manhattan,824881,17.0524
+fhvhv,2020,239,Upper West Side South,Manhattan,848117,17.1727
+fhvhv,2020,240,Van Cortlandt Park,Bronx,83465,15.8393
+fhvhv,2020,241,Van Cortlandt Village,Bronx,681078,14.4997
+fhvhv,2020,242,Van Nest/Morris Park,Bronx,628934,14.2835
+fhvhv,2020,243,Washington Heights North,Manhattan,935987,16.2939
+fhvhv,2020,244,Washington Heights South,Manhattan,1364253,16.6322
+fhvhv,2020,245,West Brighton,Staten Island,98336,15.1598
+fhvhv,2020,246,West Chelsea/Hudson Yards,Manhattan,1028083,17.3384
+fhvhv,2020,247,West Concourse,Bronx,945521,13.0845
+fhvhv,2020,248,West Farms/Bronx River,Bronx,467826,13.8453
+fhvhv,2020,249,West Village,Manhattan,1060520,16.6247
+fhvhv,2020,250,Westchester Village/Unionport,Bronx,396568,14.4433
+fhvhv,2020,251,Westerleigh,Staten Island,93247,14.2494
+fhvhv,2020,252,Whitestone,Queens,166042,17.3871
+fhvhv,2020,253,Willets Point,Queens,4591,18.6689
+fhvhv,2020,254,Williamsbridge/Olinville,Bronx,771459,15.3613
+fhvhv,2020,255,Williamsburg (North Side),Brooklyn,1199818,18.659
+fhvhv,2020,256,Williamsburg (South Side),Brooklyn,1099511,17.2876
+fhvhv,2020,257,Windsor Terrace,Brooklyn,193841,18.0991
+fhvhv,2020,258,Woodhaven,Queens,485133,16.7083
+fhvhv,2020,259,Woodlawn/Wakefield,Bronx,389032,16.7925
+fhvhv,2020,260,Woodside,Queens,578620,14.6004
+fhvhv,2020,261,World Trade Center,Manhattan,381054,22.7714
+fhvhv,2020,262,Yorkville East,Manhattan,579608,16.7578
+fhvhv,2020,263,Yorkville West,Manhattan,786931,17.2288
+fhvhv,2021,1,Newark Airport,EWR,2412,60.659
+fhvhv,2021,2,Jamaica Bay,Queens,485,32.6382
+fhvhv,2021,3,Allerton/Pelham Gardens,Bronx,378962,17.0048
+fhvhv,2021,4,Alphabet City,Manhattan,607825,21.9164
+fhvhv,2021,5,Arden Heights,Staten Island,44364,20.7717
+fhvhv,2021,6,Arrochar/Fort Wadsworth,Staten Island,89420,19.4688
+fhvhv,2021,7,Astoria,Queens,1695800,18.3943
+fhvhv,2021,8,Astoria Park,Queens,7144,19.7537
+fhvhv,2021,9,Auburndale,Queens,133591,18.6119
+fhvhv,2021,10,Baisley Park,Queens,599965,17.8222
+fhvhv,2021,11,Bath Beach,Brooklyn,187634,18.4178
+fhvhv,2021,12,Battery Park,Manhattan,20065,27.0541
+fhvhv,2021,13,Battery Park City,Manhattan,744295,25.2366
+fhvhv,2021,14,Bay Ridge,Brooklyn,937391,19.5763
+fhvhv,2021,15,Bay Terrace/Fort Totten,Queens,102284,21.6021
+fhvhv,2021,16,Bayside,Queens,290443,19.3956
+fhvhv,2021,17,Bedford,Brooklyn,1603602,20.0359
+fhvhv,2021,18,Bedford Park,Bronx,851796,17.0569
+fhvhv,2021,19,Bellerose,Queens,107346,21.9173
+fhvhv,2021,20,Belmont,Bronx,526070,17.7281
+fhvhv,2021,21,Bensonhurst East,Brooklyn,451118,17.3212
+fhvhv,2021,22,Bensonhurst West,Brooklyn,602045,17.3391
+fhvhv,2021,23,Bloomfield/Emerson Hill,Staten Island,240486,19.4694
+fhvhv,2021,24,Bloomingdale,Manhattan,262781,20.8769
+fhvhv,2021,25,Boerum Hill,Brooklyn,918802,23.9369
+fhvhv,2021,26,Borough Park,Brooklyn,864835,15.8563
+fhvhv,2021,27,Breezy Point/Fort Tilden/Riis Beach,Queens,14111,36.13
+fhvhv,2021,28,Briarwood/Jamaica Hills,Queens,397630,18.7191
+fhvhv,2021,29,Brighton Beach,Brooklyn,350052,17.6537
+fhvhv,2021,30,Broad Channel,Queens,8312,21.9277
+fhvhv,2021,31,Bronx Park,Bronx,83949,25.1859
+fhvhv,2021,32,Bronxdale,Bronx,467981,17.626
+fhvhv,2021,33,Brooklyn Heights,Brooklyn,794481,25.2629
+fhvhv,2021,34,Brooklyn Navy Yard,Brooklyn,141262,22.522
+fhvhv,2021,35,Brownsville,Brooklyn,1286122,18.13
+fhvhv,2021,36,Bushwick North,Brooklyn,1330377,20.4996
+fhvhv,2021,37,Bushwick South,Brooklyn,2035193,20.9278
+fhvhv,2021,38,Cambria Heights,Queens,167055,20.7579
+fhvhv,2021,39,Canarsie,Brooklyn,1481999,18.081
+fhvhv,2021,40,Carroll Gardens,Brooklyn,418383,22.7032
+fhvhv,2021,41,Central Harlem,Manhattan,1195268,20.046
+fhvhv,2021,42,Central Harlem North,Manhattan,1748078,19.625
+fhvhv,2021,43,Central Park,Manhattan,276381,21.8748
+fhvhv,2021,44,Charleston/Tottenville,Staten Island,60919,23.171
+fhvhv,2021,45,Chinatown,Manhattan,375867,23.3368
+fhvhv,2021,46,City Island,Bronx,35852,28.9109
+fhvhv,2021,47,Claremont/Bathgate,Bronx,665371,16.9721
+fhvhv,2021,48,Clinton East,Manhattan,1578865,23.0429
+fhvhv,2021,49,Clinton Hill,Brooklyn,1047924,21.2606
+fhvhv,2021,50,Clinton West,Manhattan,983641,21.4039
+fhvhv,2021,51,Co-Op City,Bronx,644885,19.4143
+fhvhv,2021,52,Cobble Hill,Brooklyn,244719,23.5232
+fhvhv,2021,53,College Point,Queens,232509,20.5673
+fhvhv,2021,54,Columbia Street,Brooklyn,91700,22.8391
+fhvhv,2021,55,Coney Island,Brooklyn,468378,22.7814
+fhvhv,2021,56,Corona,Queens,532595,17.6431
+fhvhv,2021,57,Corona,Queens,38556,18.8346
+fhvhv,2021,58,Country Club,Bronx,52047,19.0655
+fhvhv,2021,59,Crotona Park,Bronx,25600,17.7949
+fhvhv,2021,60,Crotona Park East,Bronx,464591,16.9177
+fhvhv,2021,61,Crown Heights North,Brooklyn,2651581,20.0981
+fhvhv,2021,62,Crown Heights South,Brooklyn,695062,20.1059
+fhvhv,2021,63,Cypress Hills,Brooklyn,621493,18.4561
+fhvhv,2021,64,Douglaston,Queens,79941,22.6337
+fhvhv,2021,65,Downtown Brooklyn/MetroTech,Brooklyn,727439,24.584
+fhvhv,2021,66,DUMBO/Vinegar Hill,Brooklyn,572563,24.0359
+fhvhv,2021,67,Dyker Heights,Brooklyn,284328,18.2411
+fhvhv,2021,68,East Chelsea,Manhattan,1652579,23.2301
+fhvhv,2021,69,East Concourse/Concourse Village,Bronx,926799,17.8892
+fhvhv,2021,70,East Elmhurst,Queens,351817,18.7873
+fhvhv,2021,71,East Flatbush/Farragut,Brooklyn,875207,18.0719
+fhvhv,2021,72,East Flatbush/Remsen Village,Brooklyn,1060719,17.5126
+fhvhv,2021,73,East Flushing,Queens,167125,17.1118
+fhvhv,2021,74,East Harlem North,Manhattan,1359384,19.2653
+fhvhv,2021,75,East Harlem South,Manhattan,1166335,20.9835
+fhvhv,2021,76,East New York,Brooklyn,2169499,17.7701
+fhvhv,2021,77,East New York/Pennsylvania Avenue,Brooklyn,632332,18.3714
+fhvhv,2021,78,East Tremont,Bronx,789278,16.9922
+fhvhv,2021,79,East Village,Manhattan,2384499,22.0086
+fhvhv,2021,80,East Williamsburg,Brooklyn,1323719,21.7158
+fhvhv,2021,81,Eastchester,Bronx,464220,17.801
+fhvhv,2021,82,Elmhurst,Queens,1236377,17.3565
+fhvhv,2021,83,Elmhurst/Maspeth,Queens,344989,16.6536
+fhvhv,2021,84,Eltingville/Annadale/Prince's Bay,Staten Island,64581,21.315
+fhvhv,2021,85,Erasmus,Brooklyn,616910,18.948
+fhvhv,2021,86,Far Rockaway,Queens,281497,24.0887
+fhvhv,2021,87,Financial District North,Manhattan,1013426,25.4188
+fhvhv,2021,88,Financial District South,Manhattan,337742,27.23
+fhvhv,2021,89,Flatbush/Ditmas Park,Brooklyn,1532346,19.3229
+fhvhv,2021,90,Flatiron,Manhattan,1148813,21.3647
+fhvhv,2021,91,Flatlands,Brooklyn,985650,18.1756
+fhvhv,2021,92,Flushing,Queens,734639,19.4413
+fhvhv,2021,93,Flushing Meadows-Corona Park,Queens,104946,33.3019
+fhvhv,2021,94,Fordham South,Bronx,407751,17.1289
+fhvhv,2021,95,Forest Hills,Queens,1042120,19.3638
+fhvhv,2021,96,Forest Park/Highland Park,Queens,25409,20.0257
+fhvhv,2021,97,Fort Greene,Brooklyn,1121657,22.0066
+fhvhv,2021,98,Fresh Meadows,Queens,148509,19.2061
+fhvhv,2021,99,Freshkills Park,Staten Island,4248,18.5046
+fhvhv,2021,100,Garment District,Manhattan,813584,25.2183
+fhvhv,2021,101,Glen Oaks,Queens,96689,25.2894
+fhvhv,2021,102,Glendale,Queens,424373,17.6642
+fhvhv,2021,105,Governor's Island/Ellis Island/Liberty Island,Manhattan,20,28.5705
+fhvhv,2021,106,Gowanus,Brooklyn,337201,21.0351
+fhvhv,2021,107,Gramercy,Manhattan,1283507,20.7841
+fhvhv,2021,108,Gravesend,Brooklyn,254922,18.0761
+fhvhv,2021,109,Great Kills,Staten Island,104115,20.5169
+fhvhv,2021,110,Great Kills Park,Staten Island,265,24.4481
+fhvhv,2021,111,Green-Wood Cemetery,Brooklyn,7697,20.0875
+fhvhv,2021,112,Greenpoint,Brooklyn,1357792,21.0602
+fhvhv,2021,113,Greenwich Village North,Manhattan,1019341,21.7525
+fhvhv,2021,114,Greenwich Village South,Manhattan,1017360,22.4781
+fhvhv,2021,115,Grymes Hill/Clifton,Staten Island,140994,17.9192
+fhvhv,2021,116,Hamilton Heights,Manhattan,827125,20.4844
+fhvhv,2021,117,Hammels/Arverne,Queens,288284,25.3129
+fhvhv,2021,118,Heartland Village/Todt Hill,Staten Island,175702,20.233
+fhvhv,2021,119,Highbridge,Bronx,630398,17.8971
+fhvhv,2021,120,Highbridge Park,Manhattan,17211,19.1696
+fhvhv,2021,121,Hillcrest/Pomonok,Queens,372423,19.4126
+fhvhv,2021,122,Hollis,Queens,198397,19.0717
+fhvhv,2021,123,Homecrest,Brooklyn,511130,16.0869
+fhvhv,2021,124,Howard Beach,Queens,233025,18.8393
+fhvhv,2021,125,Hudson Sq,Manhattan,522944,23.7417
+fhvhv,2021,126,Hunts Point,Bronx,572449,17.7714
+fhvhv,2021,127,Inwood,Manhattan,622676,19.0104
+fhvhv,2021,128,Inwood Hill Park,Manhattan,42716,19.7653
+fhvhv,2021,129,Jackson Heights,Queens,1315312,17.3513
+fhvhv,2021,130,Jamaica,Queens,1139992,17.4868
+fhvhv,2021,131,Jamaica Estates,Queens,256178,19.1867
+fhvhv,2021,132,JFK Airport,Queens,1748575,46.3657
+fhvhv,2021,133,Kensington,Brooklyn,350839,19.2197
+fhvhv,2021,134,Kew Gardens,Queens,344994,18.4434
+fhvhv,2021,135,Kew Gardens Hills,Queens,281861,19.13
+fhvhv,2021,136,Kingsbridge Heights,Bronx,471201,17.2023
+fhvhv,2021,137,Kips Bay,Manhattan,1028373,20.4389
+fhvhv,2021,138,LaGuardia Airport,Queens,1779181,35.8584
+fhvhv,2021,139,Laurelton,Queens,279281,18.8407
+fhvhv,2021,140,Lenox Hill East,Manhattan,998500,22.0528
+fhvhv,2021,141,Lenox Hill West,Manhattan,1110145,20.9436
+fhvhv,2021,142,Lincoln Square East,Manhattan,1072884,22.3609
+fhvhv,2021,143,Lincoln Square West,Manhattan,868594,21.0745
+fhvhv,2021,144,Little Italy/NoLiTa,Manhattan,1187580,23.0894
+fhvhv,2021,145,Long Island City/Hunters Point,Queens,1189861,21.0811
+fhvhv,2021,146,Long Island City/Queens Plaza,Queens,446564,20.683
+fhvhv,2021,147,Longwood,Bronx,419547,17.9066
+fhvhv,2021,148,Lower East Side,Manhattan,1587807,24.0529
+fhvhv,2021,149,Madison,Brooklyn,399134,16.4703
+fhvhv,2021,150,Manhattan Beach,Brooklyn,183305,18.3675
+fhvhv,2021,151,Manhattan Valley,Manhattan,547047,21.7524
+fhvhv,2021,152,Manhattanville,Manhattan,405195,19.9031
+fhvhv,2021,153,Marble Hill,Manhattan,184100,16.3435
+fhvhv,2021,154,Marine Park/Floyd Bennett Field,Brooklyn,18176,25.532
+fhvhv,2021,155,Marine Park/Mill Basin,Brooklyn,554314,19.4857
+fhvhv,2021,156,Mariners Harbor,Staten Island,226465,17.5458
+fhvhv,2021,157,Maspeth,Queens,458134,17.7004
+fhvhv,2021,158,Meatpacking/West Village West,Manhattan,1012309,23.2391
+fhvhv,2021,159,Melrose South,Bronx,820832,18.045
+fhvhv,2021,160,Middle Village,Queens,362296,17.9816
+fhvhv,2021,161,Midtown Center,Manhattan,1473530,24.1353
+fhvhv,2021,162,Midtown East,Manhattan,1174516,22.9975
+fhvhv,2021,163,Midtown North,Manhattan,1158928,23.9565
+fhvhv,2021,164,Midtown South,Manhattan,1479019,23.054
+fhvhv,2021,165,Midwood,Brooklyn,551708,17.6834
+fhvhv,2021,166,Morningside Heights,Manhattan,702942,20.4386
+fhvhv,2021,167,Morrisania/Melrose,Bronx,730908,17.4572
+fhvhv,2021,168,Mott Haven/Port Morris,Bronx,1096162,18.8129
+fhvhv,2021,169,Mount Hope,Bronx,903250,16.7325
+fhvhv,2021,170,Murray Hill,Manhattan,1518467,20.8558
+fhvhv,2021,171,Murray Hill-Queens,Queens,304521,17.4633
+fhvhv,2021,172,New Dorp/Midland Beach,Staten Island,96178,19.6848
+fhvhv,2021,173,North Corona,Queens,403348,16.8875
+fhvhv,2021,174,Norwood,Bronx,715344,17.9606
+fhvhv,2021,175,Oakland Gardens,Queens,98600,21.343
+fhvhv,2021,176,Oakwood,Staten Island,56248,21.2777
+fhvhv,2021,177,Ocean Hill,Brooklyn,889448,18.8898
+fhvhv,2021,178,Ocean Parkway South,Brooklyn,188794,16.181
+fhvhv,2021,179,Old Astoria,Queens,586449,19.1131
+fhvhv,2021,180,Ozone Park,Queens,284640,17.6197
+fhvhv,2021,181,Park Slope,Brooklyn,1564961,21.9703
+fhvhv,2021,182,Parkchester,Bronx,466484,17.9704
+fhvhv,2021,183,Pelham Bay,Bronx,223565,17.9902
+fhvhv,2021,184,Pelham Bay Park,Bronx,34269,20.7434
+fhvhv,2021,185,Pelham Parkway,Bronx,565699,17.8484
+fhvhv,2021,186,Penn Station/Madison Sq West,Manhattan,1073528,22.9905
+fhvhv,2021,187,Port Richmond,Staten Island,113795,17.4204
+fhvhv,2021,188,Prospect-Lefferts Gardens,Brooklyn,1490406,19.7257
+fhvhv,2021,189,Prospect Heights,Brooklyn,592897,22.1714
+fhvhv,2021,190,Prospect Park,Brooklyn,114527,22.224
+fhvhv,2021,191,Queens Village,Queens,417273,19.8053
+fhvhv,2021,192,Queensboro Hill,Queens,204724,18.2556
+fhvhv,2021,193,Queensbridge/Ravenswood,Queens,240498,19.6477
+fhvhv,2021,194,Randalls Island,Manhattan,23467,27.5203
+fhvhv,2021,195,Red Hook,Brooklyn,343570,23.7007
+fhvhv,2021,196,Rego Park,Queens,443127,18.4446
+fhvhv,2021,197,Richmond Hill,Queens,736125,16.9983
+fhvhv,2021,198,Ridgewood,Queens,1063368,19.5528
+fhvhv,2021,199,Rikers Island,Bronx,40,34.6212
+fhvhv,2021,200,Riverdale/North Riverdale/Fieldston,Bronx,258900,23.0285
+fhvhv,2021,201,Rockaway Park,Queens,104684,25.8725
+fhvhv,2021,202,Roosevelt Island,Manhattan,102941,25.2896
+fhvhv,2021,203,Rosedale,Queens,239530,20.4197
+fhvhv,2021,204,Rossville/Woodrow,Staten Island,38756,22.2399
+fhvhv,2021,205,Saint Albans,Queens,714457,18.1795
+fhvhv,2021,206,Saint George/New Brighton,Staten Island,331871,17.9604
+fhvhv,2021,207,Saint Michaels Cemetery/Woodside,Queens,47719,15.4426
+fhvhv,2021,208,Schuylerville/Edgewater Park,Bronx,554072,18.7616
+fhvhv,2021,209,Seaport,Manhattan,341947,25.0504
+fhvhv,2021,210,Sheepshead Bay,Brooklyn,558774,17.1176
+fhvhv,2021,211,SoHo,Manhattan,1019849,23.3005
+fhvhv,2021,212,Soundview/Bruckner,Bronx,486156,16.8285
+fhvhv,2021,213,Soundview/Castle Hill,Bronx,981720,17.6
+fhvhv,2021,214,South Beach/Dongan Hills,Staten Island,133714,20.0345
+fhvhv,2021,215,South Jamaica,Queens,592325,16.9773
+fhvhv,2021,216,South Ozone Park,Queens,975576,16.7392
+fhvhv,2021,217,South Williamsburg,Brooklyn,266097,16.7598
+fhvhv,2021,218,Springfield Gardens North,Queens,365767,18.3232
+fhvhv,2021,219,Springfield Gardens South,Queens,303299,19.3593
+fhvhv,2021,220,Spuyten Duyvil/Kingsbridge,Bronx,560713,18.4024
+fhvhv,2021,221,Stapleton,Staten Island,235410,17.9815
+fhvhv,2021,222,Starrett City,Brooklyn,239108,19.039
+fhvhv,2021,223,Steinway,Queens,822694,18.8494
+fhvhv,2021,224,Stuy Town/Peter Cooper Village,Manhattan,325912,20.7753
+fhvhv,2021,225,Stuyvesant Heights,Brooklyn,1597168,20.8207
+fhvhv,2021,226,Sunnyside,Queens,1045486,18.5765
+fhvhv,2021,227,Sunset Park East,Brooklyn,401173,18.8096
+fhvhv,2021,228,Sunset Park West,Brooklyn,854463,20.617
+fhvhv,2021,229,Sutton Place/Turtle Bay North,Manhattan,1011606,20.4072
+fhvhv,2021,230,Times Sq/Theatre District,Manhattan,1475155,25.6142
+fhvhv,2021,231,TriBeCa/Civic Center,Manhattan,1796761,24.016
+fhvhv,2021,232,Two Bridges/Seward Park,Manhattan,863828,22.5221
+fhvhv,2021,233,UN/Turtle Bay South,Manhattan,947222,20.4207
+fhvhv,2021,234,Union Sq,Manhattan,1698531,21.4157
+fhvhv,2021,235,University Heights/Morris Heights,Bronx,816725,17.4855
+fhvhv,2021,236,Upper East Side North,Manhattan,1228512,22.2496
+fhvhv,2021,237,Upper East Side South,Manhattan,1334955,21.8241
+fhvhv,2021,238,Upper West Side North,Manhattan,930769,22.002
+fhvhv,2021,239,Upper West Side South,Manhattan,1069216,22.1759
+fhvhv,2021,240,Van Cortlandt Park,Bronx,87068,18.8682
+fhvhv,2021,241,Van Cortlandt Village,Bronx,676661,17.6049
+fhvhv,2021,242,Van Nest/Morris Park,Bronx,703740,16.846
+fhvhv,2021,243,Washington Heights North,Manhattan,948990,20.1774
+fhvhv,2021,244,Washington Heights South,Manhattan,1373886,20.5761
+fhvhv,2021,245,West Brighton,Staten Island,121908,17.9254
+fhvhv,2021,246,West Chelsea/Hudson Yards,Manhattan,1529503,22.3126
+fhvhv,2021,247,West Concourse,Bronx,855622,17.6009
+fhvhv,2021,248,West Farms/Bronx River,Bronx,483299,16.9764
+fhvhv,2021,249,West Village,Manhattan,1620594,22.0796
+fhvhv,2021,250,Westchester Village/Unionport,Bronx,468389,17.1686
+fhvhv,2021,251,Westerleigh,Staten Island,124181,16.7639
+fhvhv,2021,252,Whitestone,Queens,210720,20.0224
+fhvhv,2021,253,Willets Point,Queens,14714,31.1991
+fhvhv,2021,254,Williamsbridge/Olinville,Bronx,832288,17.9875
+fhvhv,2021,255,Williamsburg (North Side),Brooklyn,1559520,23.8126
+fhvhv,2021,256,Williamsburg (South Side),Brooklyn,1406227,22.3489
+fhvhv,2021,257,Windsor Terrace,Brooklyn,247194,21.1569
+fhvhv,2021,258,Woodhaven,Queens,584011,18.7389
+fhvhv,2021,259,Woodlawn/Wakefield,Bronx,444789,19.6282
+fhvhv,2021,260,Woodside,Queens,716498,16.9067
+fhvhv,2021,261,World Trade Center,Manhattan,557048,27.5826
+fhvhv,2021,262,Yorkville East,Manhattan,666753,21.3506
+fhvhv,2021,263,Yorkville West,Manhattan,926058,21.7709
+fhvhv,2022,1,Newark Airport,EWR,21,54.839
+fhvhv,2022,2,Jamaica Bay,Queens,465,30.7789
+fhvhv,2022,3,Allerton/Pelham Gardens,Bronx,400863,16.8773
+fhvhv,2022,4,Alphabet City,Manhattan,719333,22.3153
+fhvhv,2022,5,Arden Heights,Staten Island,54589,21.4814
+fhvhv,2022,6,Arrochar/Fort Wadsworth,Staten Island,97605,20.1986
+fhvhv,2022,7,Astoria,Queens,2075869,18.6988
+fhvhv,2022,8,Astoria Park,Queens,7378,20.0894
+fhvhv,2022,9,Auburndale,Queens,163485,19.226
+fhvhv,2022,10,Baisley Park,Queens,641149,17.8444
+fhvhv,2022,11,Bath Beach,Brooklyn,221188,19.2255
+fhvhv,2022,12,Battery Park,Manhattan,31299,28.6801
+fhvhv,2022,13,Battery Park City,Manhattan,986216,27.882
+fhvhv,2022,14,Bay Ridge,Brooklyn,1083930,20.3046
+fhvhv,2022,15,Bay Terrace/Fort Totten,Queens,124428,22.3442
+fhvhv,2022,16,Bayside,Queens,362223,19.9181
+fhvhv,2022,17,Bedford,Brooklyn,1738018,19.9155
+fhvhv,2022,18,Bedford Park,Bronx,878428,16.8399
+fhvhv,2022,19,Bellerose,Queens,127644,22.1089
+fhvhv,2022,20,Belmont,Bronx,557859,17.7278
+fhvhv,2022,21,Bensonhurst East,Brooklyn,510545,18.0169
+fhvhv,2022,22,Bensonhurst West,Brooklyn,670954,18.023
+fhvhv,2022,23,Bloomfield/Emerson Hill,Staten Island,290880,20.1819
+fhvhv,2022,24,Bloomingdale,Manhattan,300951,22.2928
+fhvhv,2022,25,Boerum Hill,Brooklyn,1168938,24.3261
+fhvhv,2022,26,Borough Park,Brooklyn,1003719,16.4911
+fhvhv,2022,27,Breezy Point/Fort Tilden/Riis Beach,Queens,15720,36.4098
+fhvhv,2022,28,Briarwood/Jamaica Hills,Queens,475804,18.8875
+fhvhv,2022,29,Brighton Beach,Brooklyn,381753,18.2284
+fhvhv,2022,30,Broad Channel,Queens,8549,23.6188
+fhvhv,2022,31,Bronx Park,Bronx,74439,23.0164
+fhvhv,2022,32,Bronxdale,Bronx,472376,17.6893
+fhvhv,2022,33,Brooklyn Heights,Brooklyn,977794,26.3882
+fhvhv,2022,34,Brooklyn Navy Yard,Brooklyn,176684,22.9315
+fhvhv,2022,35,Brownsville,Brooklyn,1214177,17.5814
+fhvhv,2022,36,Bushwick North,Brooklyn,1652562,20.7339
+fhvhv,2022,37,Bushwick South,Brooklyn,2320829,20.6944
+fhvhv,2022,38,Cambria Heights,Queens,183651,21.4176
+fhvhv,2022,39,Canarsie,Brooklyn,1455889,17.6492
+fhvhv,2022,40,Carroll Gardens,Brooklyn,509460,23.5773
+fhvhv,2022,41,Central Harlem,Manhattan,1331960,20.2802
+fhvhv,2022,42,Central Harlem North,Manhattan,1873207,19.4087
+fhvhv,2022,43,Central Park,Manhattan,345110,23.9716
+fhvhv,2022,44,Charleston/Tottenville,Staten Island,73220,24.3648
+fhvhv,2022,45,Chinatown,Manhattan,531061,24.0651
+fhvhv,2022,46,City Island,Bronx,35841,29.4025
+fhvhv,2022,47,Claremont/Bathgate,Bronx,656227,16.4428
+fhvhv,2022,48,Clinton East,Manhattan,2159717,25.3309
+fhvhv,2022,49,Clinton Hill,Brooklyn,1236599,21.5271
+fhvhv,2022,50,Clinton West,Manhattan,1302749,22.856
+fhvhv,2022,51,Co-Op City,Bronx,681813,19.1231
+fhvhv,2022,52,Cobble Hill,Brooklyn,312114,24.2844
+fhvhv,2022,53,College Point,Queens,271708,21.5101
+fhvhv,2022,54,Columbia Street,Brooklyn,113626,23.7801
+fhvhv,2022,55,Coney Island,Brooklyn,506483,22.7876
+fhvhv,2022,56,Corona,Queens,584909,18.0495
+fhvhv,2022,57,Corona,Queens,42697,19.3142
+fhvhv,2022,58,Country Club,Bronx,60837,19.603
+fhvhv,2022,59,Crotona Park,Bronx,23701,17.9539
+fhvhv,2022,60,Crotona Park East,Bronx,445243,16.8153
+fhvhv,2022,61,Crown Heights North,Brooklyn,2786991,19.8989
+fhvhv,2022,62,Crown Heights South,Brooklyn,726156,20.1181
+fhvhv,2022,63,Cypress Hills,Brooklyn,624786,18.3985
+fhvhv,2022,64,Douglaston,Queens,104804,23.3719
+fhvhv,2022,65,Downtown Brooklyn/MetroTech,Brooklyn,931492,24.9198
+fhvhv,2022,66,DUMBO/Vinegar Hill,Brooklyn,751120,25.7359
+fhvhv,2022,67,Dyker Heights,Brooklyn,339578,19.0224
+fhvhv,2022,68,East Chelsea,Manhattan,2448510,25.7744
+fhvhv,2022,69,East Concourse/Concourse Village,Bronx,970065,17.7652
+fhvhv,2022,70,East Elmhurst,Queens,431230,20.0072
+fhvhv,2022,71,East Flatbush/Farragut,Brooklyn,875399,18.293
+fhvhv,2022,72,East Flatbush/Remsen Village,Brooklyn,1035135,17.3853
+fhvhv,2022,73,East Flushing,Queens,194489,18.0019
+fhvhv,2022,74,East Harlem North,Manhattan,1429072,19.2097
+fhvhv,2022,75,East Harlem South,Manhattan,1269398,21.6075
+fhvhv,2022,76,East New York,Brooklyn,2173855,17.2414
+fhvhv,2022,77,East New York/Pennsylvania Avenue,Brooklyn,592005,18.0875
+fhvhv,2022,78,East Tremont,Bronx,817566,16.8072
+fhvhv,2022,79,East Village,Manhattan,3080060,22.7734
+fhvhv,2022,80,East Williamsburg,Brooklyn,1708209,22.1793
+fhvhv,2022,81,Eastchester,Bronx,473226,17.3425
+fhvhv,2022,82,Elmhurst,Queens,1376597,17.4566
+fhvhv,2022,83,Elmhurst/Maspeth,Queens,420930,17.0071
+fhvhv,2022,84,Eltingville/Annadale/Prince's Bay,Staten Island,82623,21.8186
+fhvhv,2022,85,Erasmus,Brooklyn,633468,19.8324
+fhvhv,2022,86,Far Rockaway,Queens,288327,24.0507
+fhvhv,2022,87,Financial District North,Manhattan,1392393,27.8281
+fhvhv,2022,88,Financial District South,Manhattan,519726,29.4151
+fhvhv,2022,89,Flatbush/Ditmas Park,Brooklyn,1656289,20.1174
+fhvhv,2022,90,Flatiron,Manhattan,1522007,23.5432
+fhvhv,2022,91,Flatlands,Brooklyn,986642,18.3407
+fhvhv,2022,92,Flushing,Queens,957803,20.7589
+fhvhv,2022,93,Flushing Meadows-Corona Park,Queens,147942,34.0859
+fhvhv,2022,94,Fordham South,Bronx,410144,16.8355
+fhvhv,2022,95,Forest Hills,Queens,1275697,20.0289
+fhvhv,2022,96,Forest Park/Highland Park,Queens,27786,20.7097
+fhvhv,2022,97,Fort Greene,Brooklyn,1316648,22.3116
+fhvhv,2022,98,Fresh Meadows,Queens,171444,19.9478
+fhvhv,2022,99,Freshkills Park,Staten Island,4126,18.2698
+fhvhv,2022,100,Garment District,Manhattan,1200881,27.4878
+fhvhv,2022,101,Glen Oaks,Queens,116141,26.5977
+fhvhv,2022,102,Glendale,Queens,475124,17.8852
+fhvhv,2022,105,Governor's Island/Ellis Island/Liberty Island,Manhattan,42,31.2236
+fhvhv,2022,106,Gowanus,Brooklyn,439919,21.6451
+fhvhv,2022,107,Gramercy,Manhattan,1754080,22.1527
+fhvhv,2022,108,Gravesend,Brooklyn,281175,18.2279
+fhvhv,2022,109,Great Kills,Staten Island,124756,20.985
+fhvhv,2022,110,Great Kills Park,Staten Island,358,28.3434
+fhvhv,2022,111,Green-Wood Cemetery,Brooklyn,7240,20.6945
+fhvhv,2022,112,Greenpoint,Brooklyn,1829382,21.3265
+fhvhv,2022,113,Greenwich Village North,Manhattan,1371157,23.4048
+fhvhv,2022,114,Greenwich Village South,Manhattan,1464363,23.4137
+fhvhv,2022,115,Grymes Hill/Clifton,Staten Island,152892,18.0821
+fhvhv,2022,116,Hamilton Heights,Manhattan,933119,20.5332
+fhvhv,2022,117,Hammels/Arverne,Queens,270266,24.9243
+fhvhv,2022,118,Heartland Village/Todt Hill,Staten Island,202166,20.9575
+fhvhv,2022,119,Highbridge,Bronx,633809,18.1283
+fhvhv,2022,120,Highbridge Park,Manhattan,16064,19.6824
+fhvhv,2022,121,Hillcrest/Pomonok,Queens,421821,19.6437
+fhvhv,2022,122,Hollis,Queens,211462,18.8669
+fhvhv,2022,123,Homecrest,Brooklyn,576831,16.8583
+fhvhv,2022,124,Howard Beach,Queens,276258,19.2058
+fhvhv,2022,125,Hudson Sq,Manhattan,722298,25.5947
+fhvhv,2022,126,Hunts Point,Bronx,596823,17.4114
+fhvhv,2022,127,Inwood,Manhattan,683308,19.2879
+fhvhv,2022,128,Inwood Hill Park,Manhattan,48640,20.2004
+fhvhv,2022,129,Jackson Heights,Queens,1542682,17.6828
+fhvhv,2022,130,Jamaica,Queens,1289292,17.9566
+fhvhv,2022,131,Jamaica Estates,Queens,295044,19.481
+fhvhv,2022,132,JFK Airport,Queens,2958933,49.8274
+fhvhv,2022,133,Kensington,Brooklyn,402221,19.9772
+fhvhv,2022,134,Kew Gardens,Queens,422124,18.6475
+fhvhv,2022,135,Kew Gardens Hills,Queens,342346,19.5062
+fhvhv,2022,136,Kingsbridge Heights,Bronx,502583,17.1023
+fhvhv,2022,137,Kips Bay,Manhattan,1188092,21.4916
+fhvhv,2022,138,LaGuardia Airport,Queens,3369890,39.1336
+fhvhv,2022,139,Laurelton,Queens,315874,18.4321
+fhvhv,2022,140,Lenox Hill East,Manhattan,1217572,23.5336
+fhvhv,2022,141,Lenox Hill West,Manhattan,1403870,22.658
+fhvhv,2022,142,Lincoln Square East,Manhattan,1452037,24.6732
+fhvhv,2022,143,Lincoln Square West,Manhattan,1104345,22.9031
+fhvhv,2022,144,Little Italy/NoLiTa,Manhattan,1627800,24.295
+fhvhv,2022,145,Long Island City/Hunters Point,Queens,1638509,21.8386
+fhvhv,2022,146,Long Island City/Queens Plaza,Queens,550524,21.5517
+fhvhv,2022,147,Longwood,Bronx,411809,17.6079
+fhvhv,2022,148,Lower East Side,Manhattan,2294939,24.6865
+fhvhv,2022,149,Madison,Brooklyn,455428,17.0582
+fhvhv,2022,150,Manhattan Beach,Brooklyn,213027,19.1185
+fhvhv,2022,151,Manhattan Valley,Manhattan,625676,23.0365
+fhvhv,2022,152,Manhattanville,Manhattan,470965,20.4886
+fhvhv,2022,153,Marble Hill,Manhattan,183027,16.2108
+fhvhv,2022,154,Marine Park/Floyd Bennett Field,Brooklyn,19170,26.282
+fhvhv,2022,155,Marine Park/Mill Basin,Brooklyn,569722,19.9011
+fhvhv,2022,156,Mariners Harbor,Staten Island,237509,17.4959
+fhvhv,2022,157,Maspeth,Queens,587497,18.8777
+fhvhv,2022,158,Meatpacking/West Village West,Manhattan,1402772,24.6484
+fhvhv,2022,159,Melrose South,Bronx,847898,17.5916
+fhvhv,2022,160,Middle Village,Queens,424775,18.4737
+fhvhv,2022,161,Midtown Center,Manhattan,2435345,27.1097
+fhvhv,2022,162,Midtown East,Manhattan,1669432,25.3662
+fhvhv,2022,163,Midtown North,Manhattan,1796666,26.863
+fhvhv,2022,164,Midtown South,Manhattan,2196100,25.2833
+fhvhv,2022,165,Midwood,Brooklyn,618090,18.7026
+fhvhv,2022,166,Morningside Heights,Manhattan,903292,22.7081
+fhvhv,2022,167,Morrisania/Melrose,Bronx,715872,17.2614
+fhvhv,2022,168,Mott Haven/Port Morris,Bronx,1153493,18.6899
+fhvhv,2022,169,Mount Hope,Bronx,903747,16.5508
+fhvhv,2022,170,Murray Hill,Manhattan,2008481,22.8985
+fhvhv,2022,171,Murray Hill-Queens,Queens,366599,18.1057
+fhvhv,2022,172,New Dorp/Midland Beach,Staten Island,113276,20.362
+fhvhv,2022,173,North Corona,Queens,456149,17.1984
+fhvhv,2022,174,Norwood,Bronx,770534,17.8147
+fhvhv,2022,175,Oakland Gardens,Queens,133054,22.3063
+fhvhv,2022,176,Oakwood,Staten Island,64440,22.1202
+fhvhv,2022,177,Ocean Hill,Brooklyn,890645,18.6154
+fhvhv,2022,178,Ocean Parkway South,Brooklyn,211622,17.1985
+fhvhv,2022,179,Old Astoria,Queens,697197,19.5047
+fhvhv,2022,180,Ozone Park,Queens,318971,17.6301
+fhvhv,2022,181,Park Slope,Brooklyn,1961327,22.6023
+fhvhv,2022,182,Parkchester,Bronx,502132,18.1256
+fhvhv,2022,183,Pelham Bay,Bronx,243350,17.9032
+fhvhv,2022,184,Pelham Bay Park,Bronx,38226,19.9052
+fhvhv,2022,185,Pelham Parkway,Bronx,605342,18.0897
+fhvhv,2022,186,Penn Station/Madison Sq West,Manhattan,1529101,25.2905
+fhvhv,2022,187,Port Richmond,Staten Island,125308,17.5722
+fhvhv,2022,188,Prospect-Lefferts Gardens,Brooklyn,1551475,20.0517
+fhvhv,2022,189,Prospect Heights,Brooklyn,721111,22.5116
+fhvhv,2022,190,Prospect Park,Brooklyn,124134,22.0365
+fhvhv,2022,191,Queens Village,Queens,468444,19.9772
+fhvhv,2022,192,Queensboro Hill,Queens,241768,18.8911
+fhvhv,2022,193,Queensbridge/Ravenswood,Queens,300028,19.8957
+fhvhv,2022,194,Randalls Island,Manhattan,27741,28.4531
+fhvhv,2022,195,Red Hook,Brooklyn,375837,24.4609
+fhvhv,2022,196,Rego Park,Queens,502195,18.7335
+fhvhv,2022,197,Richmond Hill,Queens,849093,17.1992
+fhvhv,2022,198,Ridgewood,Queens,1238846,19.7401
+fhvhv,2022,199,Rikers Island,Bronx,100,37.1539
+fhvhv,2022,200,Riverdale/North Riverdale/Fieldston,Bronx,333370,24.0919
+fhvhv,2022,201,Rockaway Park,Queens,124406,26.3257
+fhvhv,2022,202,Roosevelt Island,Manhattan,143545,27.02
+fhvhv,2022,203,Rosedale,Queens,270384,19.768
+fhvhv,2022,204,Rossville/Woodrow,Staten Island,46970,23.7631
+fhvhv,2022,205,Saint Albans,Queens,745127,18.1293
+fhvhv,2022,206,Saint George/New Brighton,Staten Island,371519,17.821
+fhvhv,2022,207,Saint Michaels Cemetery/Woodside,Queens,44005,14.3427
+fhvhv,2022,208,Schuylerville/Edgewater Park,Bronx,604135,18.8516
+fhvhv,2022,209,Seaport,Manhattan,487700,27.0564
+fhvhv,2022,210,Sheepshead Bay,Brooklyn,621147,17.6085
+fhvhv,2022,211,SoHo,Manhattan,1361518,24.6837
+fhvhv,2022,212,Soundview/Bruckner,Bronx,493764,16.557
+fhvhv,2022,213,Soundview/Castle Hill,Bronx,931063,17.5356
+fhvhv,2022,214,South Beach/Dongan Hills,Staten Island,149582,20.7949
+fhvhv,2022,215,South Jamaica,Queens,617436,16.7557
+fhvhv,2022,216,South Ozone Park,Queens,1185341,16.5791
+fhvhv,2022,217,South Williamsburg,Brooklyn,303291,16.8542
+fhvhv,2022,218,Springfield Gardens North,Queens,390751,18.1169
+fhvhv,2022,219,Springfield Gardens South,Queens,318067,18.9855
+fhvhv,2022,220,Spuyten Duyvil/Kingsbridge,Bronx,637954,18.6455
+fhvhv,2022,221,Stapleton,Staten Island,255676,17.7907
+fhvhv,2022,222,Starrett City,Brooklyn,239322,18.4729
+fhvhv,2022,223,Steinway,Queens,985988,19.0459
+fhvhv,2022,224,Stuy Town/Peter Cooper Village,Manhattan,498863,21.9376
+fhvhv,2022,225,Stuyvesant Heights,Brooklyn,1725738,20.6805
+fhvhv,2022,226,Sunnyside,Queens,1225042,19.0745
+fhvhv,2022,227,Sunset Park East,Brooklyn,483512,19.509
+fhvhv,2022,228,Sunset Park West,Brooklyn,979176,21.0019
+fhvhv,2022,229,Sutton Place/Turtle Bay North,Manhattan,1334731,22.0689
+fhvhv,2022,230,Times Sq/Theatre District,Manhattan,2598785,28.4207
+fhvhv,2022,231,TriBeCa/Civic Center,Manhattan,2450732,25.8277
+fhvhv,2022,232,Two Bridges/Seward Park,Manhattan,969025,23.2789
+fhvhv,2022,233,UN/Turtle Bay South,Manhattan,1281555,22.1621
+fhvhv,2022,234,Union Sq,Manhattan,2309427,23.3366
+fhvhv,2022,235,University Heights/Morris Heights,Bronx,814572,17.1767
+fhvhv,2022,236,Upper East Side North,Manhattan,1564985,24.0926
+fhvhv,2022,237,Upper East Side South,Manhattan,1761677,23.6909
+fhvhv,2022,238,Upper West Side North,Manhattan,1104817,23.7304
+fhvhv,2022,239,Upper West Side South,Manhattan,1356183,24.3158
+fhvhv,2022,240,Van Cortlandt Park,Bronx,89830,18.7591
+fhvhv,2022,241,Van Cortlandt Village,Bronx,706153,17.7038
+fhvhv,2022,242,Van Nest/Morris Park,Bronx,768221,16.9679
+fhvhv,2022,243,Washington Heights North,Manhattan,1045924,20.7888
+fhvhv,2022,244,Washington Heights South,Manhattan,1481989,21.1541
+fhvhv,2022,245,West Brighton,Staten Island,144664,18.6167
+fhvhv,2022,246,West Chelsea/Hudson Yards,Manhattan,2222349,24.5353
+fhvhv,2022,247,West Concourse,Bronx,898899,18.2048
+fhvhv,2022,248,West Farms/Bronx River,Bronx,486415,16.9412
+fhvhv,2022,249,West Village,Manhattan,2132336,23.3924
+fhvhv,2022,250,Westchester Village/Unionport,Bronx,483163,17.1641
+fhvhv,2022,251,Westerleigh,Staten Island,142321,17.5474
+fhvhv,2022,252,Whitestone,Queens,243445,20.865
+fhvhv,2022,253,Willets Point,Queens,16907,34.7887
+fhvhv,2022,254,Williamsbridge/Olinville,Bronx,839639,17.6965
+fhvhv,2022,255,Williamsburg (North Side),Brooklyn,2140906,24.0042
+fhvhv,2022,256,Williamsburg (South Side),Brooklyn,1772045,22.5668
+fhvhv,2022,257,Windsor Terrace,Brooklyn,304671,22.3515
+fhvhv,2022,258,Woodhaven,Queens,641161,18.9559
+fhvhv,2022,259,Woodlawn/Wakefield,Bronx,477411,19.3437
+fhvhv,2022,260,Woodside,Queens,857604,17.2053
+fhvhv,2022,261,World Trade Center,Manhattan,803283,30.0854
+fhvhv,2022,262,Yorkville East,Manhattan,819782,23.1164
+fhvhv,2022,263,Yorkville West,Manhattan,1141379,23.4585
+fhvhv,2023,1,Newark Airport,EWR,18,62.9333
+fhvhv,2023,2,Jamaica Bay,Queens,453,29.4698
+fhvhv,2023,3,Allerton/Pelham Gardens,Bronx,456802,17.1908
+fhvhv,2023,4,Alphabet City,Manhattan,759502,22.3556
+fhvhv,2023,5,Arden Heights,Staten Island,61323,21.8926
+fhvhv,2023,6,Arrochar/Fort Wadsworth,Staten Island,115621,20.4957
+fhvhv,2023,7,Astoria,Queens,2221124,19.1693
+fhvhv,2023,8,Astoria Park,Queens,8387,20.3404
+fhvhv,2023,9,Auburndale,Queens,184702,19.8706
+fhvhv,2023,10,Baisley Park,Queens,740345,18.2033
+fhvhv,2023,11,Bath Beach,Brooklyn,246375,19.5636
+fhvhv,2023,12,Battery Park,Manhattan,35046,29.2883
+fhvhv,2023,13,Battery Park City,Manhattan,1019707,29.4419
+fhvhv,2023,14,Bay Ridge,Brooklyn,1171812,21.1187
+fhvhv,2023,15,Bay Terrace/Fort Totten,Queens,146484,22.8563
+fhvhv,2023,16,Bayside,Queens,400352,20.2485
+fhvhv,2023,17,Bedford,Brooklyn,1884014,19.7061
+fhvhv,2023,18,Bedford Park,Bronx,967294,17.1451
+fhvhv,2023,19,Bellerose,Queens,149706,22.7242
+fhvhv,2023,20,Belmont,Bronx,624453,18.202
+fhvhv,2023,21,Bensonhurst East,Brooklyn,557783,18.5929
+fhvhv,2023,22,Bensonhurst West,Brooklyn,746763,18.5548
+fhvhv,2023,23,Bloomfield/Emerson Hill,Staten Island,334538,20.5023
+fhvhv,2023,24,Bloomingdale,Manhattan,326868,22.6862
+fhvhv,2023,25,Boerum Hill,Brooklyn,1305491,24.5017
+fhvhv,2023,26,Borough Park,Brooklyn,1154799,17.0677
+fhvhv,2023,27,Breezy Point/Fort Tilden/Riis Beach,Queens,15322,35.8753
+fhvhv,2023,28,Briarwood/Jamaica Hills,Queens,530250,19.2719
+fhvhv,2023,29,Brighton Beach,Brooklyn,409752,18.8858
+fhvhv,2023,30,Broad Channel,Queens,10312,24.5021
+fhvhv,2023,31,Bronx Park,Bronx,84115,22.9816
+fhvhv,2023,32,Bronxdale,Bronx,516474,17.9271
+fhvhv,2023,33,Brooklyn Heights,Brooklyn,1062991,26.9252
+fhvhv,2023,34,Brooklyn Navy Yard,Brooklyn,175215,23.3
+fhvhv,2023,35,Brownsville,Brooklyn,1360949,17.4555
+fhvhv,2023,36,Bushwick North,Brooklyn,1798883,20.7815
+fhvhv,2023,37,Bushwick South,Brooklyn,2481451,20.7157
+fhvhv,2023,38,Cambria Heights,Queens,212820,21.6853
+fhvhv,2023,39,Canarsie,Brooklyn,1624724,17.6976
+fhvhv,2023,40,Carroll Gardens,Brooklyn,522901,24.251
+fhvhv,2023,41,Central Harlem,Manhattan,1461433,20.3618
+fhvhv,2023,42,Central Harlem North,Manhattan,2046433,19.2689
+fhvhv,2023,43,Central Park,Manhattan,347295,25.9478
+fhvhv,2023,44,Charleston/Tottenville,Staten Island,82758,23.9564
+fhvhv,2023,45,Chinatown,Manhattan,589761,24.5545
+fhvhv,2023,46,City Island,Bronx,38471,30.3757
+fhvhv,2023,47,Claremont/Bathgate,Bronx,727821,16.6833
+fhvhv,2023,48,Clinton East,Manhattan,2214758,26.7061
+fhvhv,2023,49,Clinton Hill,Brooklyn,1355503,21.8083
+fhvhv,2023,50,Clinton West,Manhattan,1387203,23.8818
+fhvhv,2023,51,Co-Op City,Bronx,778094,19.7219
+fhvhv,2023,52,Cobble Hill,Brooklyn,348532,24.7738
+fhvhv,2023,53,College Point,Queens,304510,22.1667
+fhvhv,2023,54,Columbia Street,Brooklyn,125748,24.4076
+fhvhv,2023,55,Coney Island,Brooklyn,581939,22.8778
+fhvhv,2023,56,Corona,Queens,655385,18.5245
+fhvhv,2023,57,Corona,Queens,49802,19.433
+fhvhv,2023,58,Country Club,Bronx,69163,19.9079
+fhvhv,2023,59,Crotona Park,Bronx,25059,18.1757
+fhvhv,2023,60,Crotona Park East,Bronx,494411,17.0435
+fhvhv,2023,61,Crown Heights North,Brooklyn,3011523,19.727
+fhvhv,2023,62,Crown Heights South,Brooklyn,811164,19.939
+fhvhv,2023,63,Cypress Hills,Brooklyn,698668,18.5938
+fhvhv,2023,64,Douglaston,Queens,117066,24.2454
+fhvhv,2023,65,Downtown Brooklyn/MetroTech,Brooklyn,1064330,24.7626
+fhvhv,2023,66,DUMBO/Vinegar Hill,Brooklyn,846178,26.2607
+fhvhv,2023,67,Dyker Heights,Brooklyn,388058,19.9024
+fhvhv,2023,68,East Chelsea,Manhattan,2525207,27.4658
+fhvhv,2023,69,East Concourse/Concourse Village,Bronx,1087221,17.9489
+fhvhv,2023,70,East Elmhurst,Queens,525999,19.996
+fhvhv,2023,71,East Flatbush/Farragut,Brooklyn,958024,18.4829
+fhvhv,2023,72,East Flatbush/Remsen Village,Brooklyn,1136342,17.5469
+fhvhv,2023,73,East Flushing,Queens,219631,18.4798
+fhvhv,2023,74,East Harlem North,Manhattan,1587613,19.1141
+fhvhv,2023,75,East Harlem South,Manhattan,1450559,21.6594
+fhvhv,2023,76,East New York,Brooklyn,2445052,17.3724
+fhvhv,2023,77,East New York/Pennsylvania Avenue,Brooklyn,644672,17.8911
+fhvhv,2023,78,East Tremont,Bronx,928010,17.139
+fhvhv,2023,79,East Village,Manhattan,3180772,23.1381
+fhvhv,2023,80,East Williamsburg,Brooklyn,1821581,22.4423
+fhvhv,2023,81,Eastchester,Bronx,538056,17.5041
+fhvhv,2023,82,Elmhurst,Queens,1523713,17.8339
+fhvhv,2023,83,Elmhurst/Maspeth,Queens,470430,17.4355
+fhvhv,2023,84,Eltingville/Annadale/Prince's Bay,Staten Island,94051,22.2879
+fhvhv,2023,85,Erasmus,Brooklyn,696018,19.8988
+fhvhv,2023,86,Far Rockaway,Queens,345731,22.8599
+fhvhv,2023,87,Financial District North,Manhattan,1417579,29.8783
+fhvhv,2023,88,Financial District South,Manhattan,579214,31.243
+fhvhv,2023,89,Flatbush/Ditmas Park,Brooklyn,1792708,20.5036
+fhvhv,2023,90,Flatiron,Manhattan,1568944,25.0278
+fhvhv,2023,91,Flatlands,Brooklyn,1078965,18.7694
+fhvhv,2023,92,Flushing,Queens,1110023,21.0826
+fhvhv,2023,93,Flushing Meadows-Corona Park,Queens,168235,33.6813
+fhvhv,2023,94,Fordham South,Bronx,452714,16.9497
+fhvhv,2023,95,Forest Hills,Queens,1427020,20.5142
+fhvhv,2023,96,Forest Park/Highland Park,Queens,30083,21.1549
+fhvhv,2023,97,Fort Greene,Brooklyn,1427704,22.3168
+fhvhv,2023,98,Fresh Meadows,Queens,191522,20.3882
+fhvhv,2023,99,Freshkills Park,Staten Island,4571,18.1428
+fhvhv,2023,100,Garment District,Manhattan,1287914,29.681
+fhvhv,2023,101,Glen Oaks,Queens,131359,27.7795
+fhvhv,2023,102,Glendale,Queens,523278,18.3749
+fhvhv,2023,105,Governor's Island/Ellis Island/Liberty Island,Manhattan,40,48.4262
+fhvhv,2023,106,Gowanus,Brooklyn,457510,21.8193
+fhvhv,2023,107,Gramercy,Manhattan,1882476,22.9916
+fhvhv,2023,108,Gravesend,Brooklyn,301519,18.8713
+fhvhv,2023,109,Great Kills,Staten Island,140149,21.5514
+fhvhv,2023,110,Great Kills Park,Staten Island,344,25.4069
+fhvhv,2023,111,Green-Wood Cemetery,Brooklyn,7776,20.7501
+fhvhv,2023,112,Greenpoint,Brooklyn,2016082,22.0539
+fhvhv,2023,113,Greenwich Village North,Manhattan,1456906,24.5816
+fhvhv,2023,114,Greenwich Village South,Manhattan,1530035,24.1236
+fhvhv,2023,115,Grymes Hill/Clifton,Staten Island,177166,18.0113
+fhvhv,2023,116,Hamilton Heights,Manhattan,1009217,20.5242
+fhvhv,2023,117,Hammels/Arverne,Queens,319436,23.8706
+fhvhv,2023,118,Heartland Village/Todt Hill,Staten Island,227153,21.3609
+fhvhv,2023,119,Highbridge,Bronx,709116,18.0583
+fhvhv,2023,120,Highbridge Park,Manhattan,20471,20.0486
+fhvhv,2023,121,Hillcrest/Pomonok,Queens,473284,20.2299
+fhvhv,2023,122,Hollis,Queens,239196,19.1145
+fhvhv,2023,123,Homecrest,Brooklyn,621490,17.5716
+fhvhv,2023,124,Howard Beach,Queens,315323,19.7796
+fhvhv,2023,125,Hudson Sq,Manhattan,783147,27.2271
+fhvhv,2023,126,Hunts Point,Bronx,659468,17.7794
+fhvhv,2023,127,Inwood,Manhattan,771215,19.6683
+fhvhv,2023,128,Inwood Hill Park,Manhattan,56862,21.1016
+fhvhv,2023,129,Jackson Heights,Queens,1735618,18.1248
+fhvhv,2023,130,Jamaica,Queens,1555762,18.4196
+fhvhv,2023,131,Jamaica Estates,Queens,328275,19.9552
+fhvhv,2023,132,JFK Airport,Queens,3567289,51.5958
+fhvhv,2023,133,Kensington,Brooklyn,439030,20.5778
+fhvhv,2023,134,Kew Gardens,Queens,484356,19.3083
+fhvhv,2023,135,Kew Gardens Hills,Queens,386779,20.0245
+fhvhv,2023,136,Kingsbridge Heights,Bronx,557228,17.4601
+fhvhv,2023,137,Kips Bay,Manhattan,1305897,22.0756
+fhvhv,2023,138,LaGuardia Airport,Queens,3831603,42.2263
+fhvhv,2023,139,Laurelton,Queens,359023,18.4854
+fhvhv,2023,140,Lenox Hill East,Manhattan,1351373,24.5967
+fhvhv,2023,141,Lenox Hill West,Manhattan,1515670,23.9255
+fhvhv,2023,142,Lincoln Square East,Manhattan,1604835,26.2464
+fhvhv,2023,143,Lincoln Square West,Manhattan,1190119,23.9345
+fhvhv,2023,144,Little Italy/NoLiTa,Manhattan,1736824,25.2551
+fhvhv,2023,145,Long Island City/Hunters Point,Queens,1809181,22.2254
+fhvhv,2023,146,Long Island City/Queens Plaza,Queens,576446,22.3478
+fhvhv,2023,147,Longwood,Bronx,452943,17.6944
+fhvhv,2023,148,Lower East Side,Manhattan,2451064,25.0398
+fhvhv,2023,149,Madison,Brooklyn,506328,17.7206
+fhvhv,2023,150,Manhattan Beach,Brooklyn,231413,20.0727
+fhvhv,2023,151,Manhattan Valley,Manhattan,689175,23.3812
+fhvhv,2023,152,Manhattanville,Manhattan,515477,20.4459
+fhvhv,2023,153,Marble Hill,Manhattan,202337,16.3696
+fhvhv,2023,154,Marine Park/Floyd Bennett Field,Brooklyn,22078,28.0685
+fhvhv,2023,155,Marine Park/Mill Basin,Brooklyn,614270,20.3784
+fhvhv,2023,156,Mariners Harbor,Staten Island,290000,17.2135
+fhvhv,2023,157,Maspeth,Queens,697051,19.5592
+fhvhv,2023,158,Meatpacking/West Village West,Manhattan,1410654,25.6821
+fhvhv,2023,159,Melrose South,Bronx,969160,17.6087
+fhvhv,2023,160,Middle Village,Queens,469050,19.0087
+fhvhv,2023,161,Midtown Center,Manhattan,2684708,29.5332
+fhvhv,2023,162,Midtown East,Manhattan,1795433,27.702
+fhvhv,2023,163,Midtown North,Manhattan,1921603,29.8636
+fhvhv,2023,164,Midtown South,Manhattan,2429209,27.0766
+fhvhv,2023,165,Midwood,Brooklyn,661670,19.4894
+fhvhv,2023,166,Morningside Heights,Manhattan,993459,23.3424
+fhvhv,2023,167,Morrisania/Melrose,Bronx,806743,17.4034
+fhvhv,2023,168,Mott Haven/Port Morris,Bronx,1293678,18.7955
+fhvhv,2023,169,Mount Hope,Bronx,1010103,16.7812
+fhvhv,2023,170,Murray Hill,Manhattan,2099345,24.4614
+fhvhv,2023,171,Murray Hill-Queens,Queens,421692,18.6004
+fhvhv,2023,172,New Dorp/Midland Beach,Staten Island,126819,20.8251
+fhvhv,2023,173,North Corona,Queens,530641,17.7018
+fhvhv,2023,174,Norwood,Bronx,847023,18.2147
+fhvhv,2023,175,Oakland Gardens,Queens,154062,22.7682
+fhvhv,2023,176,Oakwood,Staten Island,70338,23.5562
+fhvhv,2023,177,Ocean Hill,Brooklyn,969026,18.5882
+fhvhv,2023,178,Ocean Parkway South,Brooklyn,231582,18.0201
+fhvhv,2023,179,Old Astoria,Queens,770194,20.0851
+fhvhv,2023,180,Ozone Park,Queens,363551,17.8433
+fhvhv,2023,181,Park Slope,Brooklyn,2162174,23.1553
+fhvhv,2023,182,Parkchester,Bronx,558464,18.4804
+fhvhv,2023,183,Pelham Bay,Bronx,277777,18.1279
+fhvhv,2023,184,Pelham Bay Park,Bronx,46684,20.3337
+fhvhv,2023,185,Pelham Parkway,Bronx,659377,18.6621
+fhvhv,2023,186,Penn Station/Madison Sq West,Manhattan,1474021,27.0308
+fhvhv,2023,187,Port Richmond,Staten Island,147920,17.6963
+fhvhv,2023,188,Prospect-Lefferts Gardens,Brooklyn,1690952,20.0153
+fhvhv,2023,189,Prospect Heights,Brooklyn,804648,22.7526
+fhvhv,2023,190,Prospect Park,Brooklyn,150164,22.7202
+fhvhv,2023,191,Queens Village,Queens,540764,19.8711
+fhvhv,2023,192,Queensboro Hill,Queens,278550,19.6633
+fhvhv,2023,193,Queensbridge/Ravenswood,Queens,321264,20.2857
+fhvhv,2023,194,Randalls Island,Manhattan,37235,30.1583
+fhvhv,2023,195,Red Hook,Brooklyn,420885,25.5197
+fhvhv,2023,196,Rego Park,Queens,546907,19.2449
+fhvhv,2023,197,Richmond Hill,Queens,953125,17.7213
+fhvhv,2023,198,Ridgewood,Queens,1361696,19.9962
+fhvhv,2023,199,Rikers Island,Bronx,146,33.3466
+fhvhv,2023,200,Riverdale/North Riverdale/Fieldston,Bronx,385755,24.7724
+fhvhv,2023,201,Rockaway Park,Queens,142467,26.2817
+fhvhv,2023,202,Roosevelt Island,Manhattan,161782,28.6267
+fhvhv,2023,203,Rosedale,Queens,313184,19.7547
+fhvhv,2023,204,Rossville/Woodrow,Staten Island,54785,24.5408
+fhvhv,2023,205,Saint Albans,Queens,846966,18.3269
+fhvhv,2023,206,Saint George/New Brighton,Staten Island,445793,17.6672
+fhvhv,2023,207,Saint Michaels Cemetery/Woodside,Queens,38959,14.2816
+fhvhv,2023,208,Schuylerville/Edgewater Park,Bronx,683967,19.2744
+fhvhv,2023,209,Seaport,Manhattan,539173,28.166
+fhvhv,2023,210,Sheepshead Bay,Brooklyn,687343,18.103
+fhvhv,2023,211,SoHo,Manhattan,1364746,26.2276
+fhvhv,2023,212,Soundview/Bruckner,Bronx,561962,16.7121
+fhvhv,2023,213,Soundview/Castle Hill,Bronx,1017209,17.8759
+fhvhv,2023,214,South Beach/Dongan Hills,Staten Island,175817,21.1225
+fhvhv,2023,215,South Jamaica,Queens,687519,16.9111
+fhvhv,2023,216,South Ozone Park,Queens,1459078,16.5958
+fhvhv,2023,217,South Williamsburg,Brooklyn,359050,17.0407
+fhvhv,2023,218,Springfield Gardens North,Queens,457296,17.8701
+fhvhv,2023,219,Springfield Gardens South,Queens,367200,19.0241
+fhvhv,2023,220,Spuyten Duyvil/Kingsbridge,Bronx,712952,19.0012
+fhvhv,2023,221,Stapleton,Staten Island,302937,17.8009
+fhvhv,2023,222,Starrett City,Brooklyn,266485,18.7706
+fhvhv,2023,223,Steinway,Queens,1066801,19.6727
+fhvhv,2023,224,Stuy Town/Peter Cooper Village,Manhattan,538431,22.5747
+fhvhv,2023,225,Stuyvesant Heights,Brooklyn,1847889,20.5581
+fhvhv,2023,226,Sunnyside,Queens,1358137,19.4584
+fhvhv,2023,227,Sunset Park East,Brooklyn,537205,19.8502
+fhvhv,2023,228,Sunset Park West,Brooklyn,1077094,21.8018
+fhvhv,2023,229,Sutton Place/Turtle Bay North,Manhattan,1417863,23.5933
+fhvhv,2023,230,Times Sq/Theatre District,Manhattan,2655919,31.3734
+fhvhv,2023,231,TriBeCa/Civic Center,Manhattan,2626111,27.2064
+fhvhv,2023,232,Two Bridges/Seward Park,Manhattan,1068577,23.5593
+fhvhv,2023,233,UN/Turtle Bay South,Manhattan,1366572,23.9278
+fhvhv,2023,234,Union Sq,Manhattan,2428042,24.7938
+fhvhv,2023,235,University Heights/Morris Heights,Bronx,904567,17.3591
+fhvhv,2023,236,Upper East Side North,Manhattan,1716950,25.6432
+fhvhv,2023,237,Upper East Side South,Manhattan,1866681,25.8041
+fhvhv,2023,238,Upper West Side North,Manhattan,1186667,24.3841
+fhvhv,2023,239,Upper West Side South,Manhattan,1476924,25.6344
+fhvhv,2023,240,Van Cortlandt Park,Bronx,104552,18.9195
+fhvhv,2023,241,Van Cortlandt Village,Bronx,783096,18.0056
+fhvhv,2023,242,Van Nest/Morris Park,Bronx,834553,17.4982
+fhvhv,2023,243,Washington Heights North,Manhattan,1166354,21.012
+fhvhv,2023,244,Washington Heights South,Manhattan,1638543,21.4088
+fhvhv,2023,245,West Brighton,Staten Island,167783,19.245
+fhvhv,2023,246,West Chelsea/Hudson Yards,Manhattan,2449227,26.1346
+fhvhv,2023,247,West Concourse,Bronx,1034375,17.9823
+fhvhv,2023,248,West Farms/Bronx River,Bronx,527125,17.194
+fhvhv,2023,249,West Village,Manhattan,2187446,24.0794
+fhvhv,2023,250,Westchester Village/Unionport,Bronx,521178,17.5463
+fhvhv,2023,251,Westerleigh,Staten Island,167990,18.1327
+fhvhv,2023,252,Whitestone,Queens,269418,21.4578
+fhvhv,2023,253,Willets Point,Queens,10090,30.0338
+fhvhv,2023,254,Williamsbridge/Olinville,Bronx,948637,17.8954
+fhvhv,2023,255,Williamsburg (North Side),Brooklyn,2305692,24.5972
+fhvhv,2023,256,Williamsburg (South Side),Brooklyn,1928203,23.1515
+fhvhv,2023,257,Windsor Terrace,Brooklyn,325288,23.0159
+fhvhv,2023,258,Woodhaven,Queens,710369,19.459
+fhvhv,2023,259,Woodlawn/Wakefield,Bronx,538331,19.7104
+fhvhv,2023,260,Woodside,Queens,960800,17.6218
+fhvhv,2023,261,World Trade Center,Manhattan,845882,31.8829
+fhvhv,2023,262,Yorkville East,Manhattan,887620,23.9513
+fhvhv,2023,263,Yorkville West,Manhattan,1252810,24.1579
 fhvhv,2024,1,Newark Airport,EWR,14,82.6843
 fhvhv,2024,2,Jamaica Bay,Queens,509,28.4682
 fhvhv,2024,3,Allerton/Pelham Gardens,Bronx,487478,17.8093
@@ -3646,7 +4951,7 @@ yellow,2022,80,East Williamsburg,Brooklyn,9273,23.0163
 yellow,2022,81,Eastchester,Bronx,556,34.1095
 yellow,2022,82,Elmhurst,Queens,4034,28.7641
 yellow,2022,83,Elmhurst/Maspeth,Queens,1447,22.3023
-yellow,2022,84,Eltingville/Annadale/Prince's Bay,Staten Island,8,63.9162
+yellow,2022,84,Eltingville/Annadale/Prince's Bay,Staten Island,8,63.9163
 yellow,2022,85,Erasmus,Brooklyn,923,29.1566
 yellow,2022,86,Far Rockaway,Queens,934,48.9718
 yellow,2022,87,Financial District North,Manhattan,224137,17.9865

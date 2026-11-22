@@ -4,7 +4,7 @@
 
 > 📍 Live progress and the exact stopping point are in **[STATUS.md](STATUS.md)**.
 
-> **One-line pitch:** PySpark on a managed **Dataproc** cluster processes over a billion NYC taxi and Uber/Lyft trips. Validated results are loaded into **BigQuery** and served through a **login-protected web dashboard**. The dashboard runs on **Cloud Run** (serverless, auto-scaling) behind **Firebase Hosting** (CDN). Everything is deployed by **Terraform + GitHub Actions** and watched by **Cloud Monitoring** dashboards and alerts.
+> **One-line pitch:** PySpark on a managed **Dataproc** cluster processes two billion NYC taxi and Uber/Lyft trips (2019 to today). Validated results are loaded into **BigQuery** and served through a **login-protected web dashboard**. The dashboard runs on **Cloud Run** (serverless, auto-scaling) behind **Firebase Hosting** (CDN). Everything is deployed by **Terraform + GitHub Actions** and watched by **Cloud Monitoring** dashboards and alerts.
 
 ---
 
@@ -45,7 +45,7 @@ This is how the grade is calculated. For each criterion: what full marks needs, 
 
 ## 1. Problem statement and target users
 
-**Problem.** New York's taxi and rideshare trip records are public but huge: more than a billion rows, with schemas that change from year to year. Non-engineers can't explore them, and ad-hoc analyses often contain errors nobody checks. People who need answers ("Did congestion pricing speed up Manhattan traffic?" "When and where do drivers earn the most?") have no trustworthy, easy-to-use source.
+**Problem.** New York's taxi and rideshare trip records are public but huge: about two billion rows since 2019, with schemas that change from year to year. Non-engineers can't explore them, and ad-hoc analyses often contain errors nobody checks. People who need answers ("Did congestion pricing speed up Manhattan traffic?" "When and where do drivers earn the most?") have no trustworthy, easy-to-use source.
 
 **Solution.** A cloud pipeline turns the raw records into validated, aggregated insights, and a secure web dashboard presents them.
 
@@ -202,11 +202,11 @@ This is how the grade is calculated. For each criterion: what full marks needs, 
 | Item | Estimate |
 |---|---|
 | Dataproc: 10–15 pipeline runs + scaling + MapReduce | ≈ $10–12 |
-| Cloud Storage (~50 GB, ~3 months) | ≈ $3–4 |
+| Cloud Storage (~105 GB: 45 GB raw + 59 GB curated, ~3 months) | ≈ $6–7 |
 | Cloud Run (load tests + demo day with min 1 instance) | ≈ $1–3 |
 | BigQuery, Firebase, Monitoring, Artifact Registry | ≈ $0 (free tiers) |
 | Cloud KMS (1 key) | ≈ $0.20 |
-| **Total** | **≈ $15–20 of the $300 trial credit** |
+| **Total** | **≈ $18–25 of the $300 trial credit** |
 
 ### (b) Monthly running cost for the report (must come from the Pricing Calculator)
 
@@ -215,13 +215,13 @@ Steady-state scenario: data refreshed once a month (full Dataproc run, about 2 h
 | Service | Assumption | ≈ $/month |
 |---|---|---|
 | Dataproc | 4 × n2-standard-2 × 2 h + Dataproc fee | ~1 |
-| Cloud Storage | 60 GB Standard | ~1.20 |
+| Cloud Storage | 105 GB Standard (raw + curated) | ~2.10 |
 | BigQuery | < 1 GB storage, queries under the free 1 TB | ~0 |
 | Cloud Run | ~50k requests, scale to zero (free tier) | ~0 (≈ 15–20 if min 1 instance) |
 | Firebase Hosting + Auth | free tier | 0 |
 | Monitoring, Logging | free allotment | 0 |
 | KMS + Artifact Registry | 1 key; < 1 GB images | ~0.20 |
-| **Total** | | **≈ $3–5 / month** (≈ $20 with an always-warm API) |
+| **Total** | | **≈ $4–6 / month** (≈ $20 with an always-warm API) |
 
 *These are approximations for planning. The report must use the official calculator export at cloud.google.com/products/calculator, with a link and screenshot.*
 

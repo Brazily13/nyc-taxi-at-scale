@@ -171,10 +171,25 @@ function switchTab(tab) {
 function coverageNote() {
   const cov = state.meta.coverage || {};
   const missing = state.services.filter((s) => cov[s] && !cov[s].years.includes(state.year));
+  // Services that only have part of the selected year (e.g. Uber/Lyft start Feb 2019; the
+  // latest year stops at the last published month), grouped by the months they do cover.
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const partial = {};
+  if (state.year) {
+    state.services.filter((s) => cov[s] && cov[s].years.includes(state.year)).forEach((s) => {
+      const from = cov[s].first.startsWith(`${state.year}-`) ? +cov[s].first.slice(5) : 1;
+      const to = cov[s].last.startsWith(`${state.year}-`) ? +cov[s].last.slice(5) : 12;
+      if (from > 1 || to < 12) (partial[`${MON[from - 1]}–${MON[to - 1]} ${state.year}`] ||= []).push(SERVICE_LABEL[s] || s);
+    });
+  }
+  const parts = [];
+  if (missing.length) parts.push("No data for " + missing.map((s) =>
+    `${SERVICE_LABEL[s] || s} in ${state.year} (available ${cov[s].first} → ${cov[s].last})`).join("; "));
+  Object.entries(partial).forEach(([range, names]) => parts.push(
+    `Partial year: ${names.join(", ")} ${names.length > 1 ? "have" : "has"} data for ${range} only`));
   const el = $("coverage-note");
-  if (!missing.length) { el.classList.add("hidden"); return; }
-  el.textContent = "ℹ️ No data for " + missing.map((s) =>
-    `${SERVICE_LABEL[s] || s} in ${state.year} (available ${cov[s].first} → ${cov[s].last})`).join("; ") + ".";
+  if (!parts.length) { el.classList.add("hidden"); return; }
+  el.textContent = "ℹ️ " + parts.join(". ") + ".";
   el.classList.remove("hidden");
 }
 
@@ -247,7 +262,7 @@ const RENDER = {
         name: c, type: "scatter", mode: "lines", line: { color: COLORS[c], width: 2.5 } })),
       layout({ shapes: [yearBand(y), congestionLine] }));
     // Market share only for months where EVERY selected service has data
-    // (Uber/Lyft data starts in 2024; earlier months would wrongly show taxis at 100 %).
+    // (NYC publishes Uber/Lyft records only from Feb 2019, so Jan 2019 would show taxis at 100 %).
     const totals = groupBy(rows, "date");
     const nServices = new Set(rows.map((d) => d.service)).size;
     const complete = new Set(Object.entries(totals)

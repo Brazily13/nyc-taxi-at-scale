@@ -17,15 +17,16 @@ This document is evidence for the report's *Security* and *Testing* sections and
 | Phone layout (375 px) and medium widths (~1000 px) | Viewport emulation | ✅ after fixes Q2–Q3 |
 | Filters visibly change the numbers | Compare KPIs for 2019 / 2020 / 2024 / Green only | ✅ after fix Q4 (see table below) |
 | Load test | `scripts/loadtest.sh` (50 users, 1 min) | ✅ 2,436 requests, 0 failures, p95 13 ms |
-| Full data pipeline | 1,026,191,174 rows, 219 files | ✅ 7 validation checks pass, 0 fail |
+| Full data pipeline | **2,023,634,064 rows, 278 files** (all of 2019-01 → 2026-09) in 13 min on a laptop | ✅ 7 validation checks pass, 0 fail (row counts match the source files for every month) |
 
-KPI check after fix Q4 (Overview, values from the live page):
+KPI check after fixes Q4 + Q9 (Overview, values from the live page, all data):
 
 | Filter | Trips | Valid | Rejected | Avg fare | Revenue |
 |---|---|---|---|---|---|
-| 2019, all services | 90.9M | 88.3M | 2.89% | $13.28 | $1.67B |
-| 2020, all services | 26.4M | 25.5M | 3.45% | $12.67 | $465.4M |
+| 2019, all services | 325.5M | 314.2M | 3.47% | $15.13 | $6.09B |
+| 2020, all services | 169.7M | 164.1M | 3.30% | $16.04 | $3.30B |
 | 2024, all services | 281.3M | 269.2M | 4.31% | $23.59 | $8.07B |
+| 2020, Uber / Lyft only | 143.3M | 138.6M | 3.27% | $16.65 | $2.84B |
 | 2024, Green taxi only | 660,218 | 610,724 | 7.50% | $17.75 | $14.5M |
 
 ### QA bugs found and fixed
@@ -39,8 +40,11 @@ KPI check after fix Q4 (Overview, values from the live page):
 | Q5 | Market share showed taxis at 100% before 2024 (no Uber/Lyft data downloaded before 2024) | Share chart starts at the first month with data for every selected service |
 | Q6 | Uber line nearly invisible in dark mode | New palette checked on light and dark backgrounds |
 | Q7 | Browsers kept old JavaScript after an update | `Cache-Control: no-cache` on HTML/JS/CSS (local server + Firebase Hosting) |
-| Q9 | **Uber/Lyft showed nothing for 2019–2023 (e.g. during COVID):** only 2024+ had been downloaded to save time on day 1 | Downloading Uber/Lyft Feb 2019 → Dec 2023 (NYC publishes these from Feb 2019); the app now shows "No data for Uber / Lyft in 2020 (available …)" instead of a silent zero |
+| Q9 | **Uber/Lyft showed nothing for 2019–2023 (e.g. during COVID):** only 2024+ had been downloaded to save time on day 1 | ✅ Downloaded Uber/Lyft Feb 2019 → Dec 2023 (NYC publishes these from Feb 2019; 92 months, 39 GB) and rebuilt: 2020 now shows 143M Uber/Lyft trips and the April 2020 drop (−80%). The app also says "No data for …" when a service has no data in a year, and "Partial year: … Feb–Dec 2019 only" when it has only part of it |
 | Q8 | One downloaded file was truncated by a dropped connection | Download script retries until the Parquet footer (`PAR1`) is present |
+| Q10 | **Full rebuild ran out of memory** after adding 2019–2022 Uber/Lyft: those files are a single 20M-row block (one Spark task each), and Spark sorted each task's rows before writing. Worse, `run_local_pipeline.sh` printed "done" with exit 0, so the stale results looked current | Spark now streams each file straight to its month folder (each file is exactly one service + month, so no sort is needed; same results, verified on 2024 KPIs); the script now stops with an error when a step fails |
+| Q11 | At ~670 px the last tab was half hidden with no hint the row scrolls; partial years (Uber/Lyft 2019, everything in 2026) looked complete | Compact tabs below 760 px (all 7 fit), fade on the right edge on phones; partial-year notice |
+| Q12 | Cloud-day settings would have repeated Q9: `config.env.example` loaded Uber/Lyft for 2024+ only, and `infra/run_pipeline.sh` defaulted to 2019–2025 (no 2026) | Both now cover 2019–2026, same as the local run; README §1b updated |
 
 ---
 

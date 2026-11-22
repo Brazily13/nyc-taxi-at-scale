@@ -130,7 +130,8 @@ button { cursor: pointer; }
 .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(14px);
   background: color-mix(in srgb, var(--surface) 78%, transparent); border-bottom: 1px solid var(--border); }
 .topbar-inner { max-width: 1320px; margin: 0 auto; padding: 10px var(--gutter); display: flex; align-items: center; gap: 20px; }
-.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center;
+  justify-content: safe center; /* if the tabs ever overflow, keep the first one reachable */ }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs button { border: 0; background: transparent; padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 14px;
   color: var(--muted); white-space: nowrap; transition: background .15s, color .15s; }
@@ -217,7 +218,12 @@ th { color: var(--muted); font-weight: 600; }
   .tabs { order: 3; flex-basis: 100%; justify-content: flex-start; }
   .user { margin-left: auto; }
 }
+/* narrower: compact tabs so all 7 still fit down to ~640 px */
+@media (max-width: 760px) { .tabs button { padding: 7px 10px; font-size: 13px; } }
 @media (max-width: 560px) {
+  /* phones: the tab row scrolls sideways; fade the right edge so it's clear there's more */
+  .tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 24px; }
   .user-email { display: none; }
   .hero-stats li { min-width: 0; flex: 1; padding: 10px 12px; }
   .hero-stats strong { font-size: 18px; }

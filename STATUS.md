@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-22 05:12 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-22 05:30 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** ⏳ **Full Spark rebuild running on all 278 monthly files (~2.02 billion rows)**, log `report/logs/finish_and_rebuild.log`. All downloads finished at 05:10 and every file passed the `PAR1` check (Yellow 93 + Green 93 + Uber/Lyft 92 months = 44 GB). The first rebuild crashed out of memory (older Uber/Lyft files are one 20M-row block, and Spark sorted each block before writing); fixed in `jobs/tlc_common.py` (stream rows to their month's folder, no sort) and `scripts/run_local_pipeline.sh` now stops with an error instead of reporting "done" on a failed step. **If anything stopped, run `scripts/finish_data_and_rebuild.sh` again** (safe to re-run). When it finishes: check `report/validation_local.txt` (expect raw_counts PASS for 278 months), restart `scripts/dev.sh`, check Uber/Lyft through COVID on the dashboard, commit `data/results/`. Meanwhile done: QA + security review ([report](report/QA_SECURITY_REVIEW.md)), UI redesign, filter-aware KPIs, "no data" notices, self-hosted Plotly; 38 tests pass.
+> **Where we stopped exactly:** ✅ **All data is in and processed.** 278 monthly files (Yellow + Green 2019-01 → 2026-09, Uber/Lyft 2019-02 → 2026-09) = **2,023,634,064 rows** processed locally in 13 min; validation 7 pass / 0 fail. Dashboard checked: Uber/Lyft now shows through COVID (2020: 143M trips, April 2020 −80%), market share starts Feb 2019, partial years are labelled. Local app running at http://localhost:8000 (test account in the emulator only). **Next:** report draft (sections 1–5), teammate walkthroughs, then cloud day (see *Next steps*). Nothing is running in the background.
 
 ## Done ✅
 
@@ -12,7 +12,7 @@
 | Spark pipeline | `jobs/clean.py` (schema drift, nanosecond timestamps, per-row quality tags), `jobs/aggregate.py` (10 result tables), MapReduce comparison | `jobs/` |
 | Tests | **38 passing**: Spark pipeline, API, and security regression tests (forged tokens, fuzzing every endpoint × filter, no schema exposure, prod emulator guard) | `.venv/bin/pytest -q` |
 | CI speed | Test job back to ~1 min (switched `pip` → `uv`; pip's resolver took 7.5 min) | GitHub Actions |
-| QA + security review | 8 QA bugs + 10 security findings fixed (account enumeration, vulnerable Starlette, over-broad deploy IAM, …); auth verified against a production-mode server | [report/QA_SECURITY_REVIEW.md](report/QA_SECURITY_REVIEW.md) |
+| QA + security review | 12 QA bugs + 10 security findings fixed (account enumeration, vulnerable Starlette, over-broad deploy IAM, …); auth verified against a production-mode server | [report/QA_SECURITY_REVIEW.md](report/QA_SECURITY_REVIEW.md) |
 | UI redesign | Split-screen login (animated NYC skyline, moving taxi, checker-cab band), sign-in/create toggle, show-password, spinners; dashboard: sticky header, filter chips, KPI count-up, balanced grids, no overflow at any width | `web/public/` |
 | Real-data check | Jan 2024 (3.02M rows): Spark counts = Parquet metadata counts exactly; sanity checks pass | `report/raw_counts_local.csv` |
 | API | FastAPI, CSV locally / BigQuery on GCP, Firebase token required (401 without) | `api/` |
@@ -21,12 +21,12 @@
 | IaC | Terraform for all GCP resources (KMS, GCS, BigQuery, VPC, IAM, WIF, Cloud Run, Firebase, monitoring, alerts, budget); `terraform validate` passes | `infra/terraform/` |
 | CI/CD | `ci.yml` green on GitHub; `deploy.yml` + `pipeline.yml` ready (skip until GCP vars exist) | GitHub Actions |
 | GitHub | Repo [Brazily13/nyc-taxi-at-scale](https://github.com/Brazily13/nyc-taxi-at-scale) (**private**); `gh` CLI installed and logged in | `gh repo view` |
-| Full local run | 1,026,191,174 rows from 219 monthly files processed in **474 s** on a laptop (clean 338 s, aggregate 136 s); 978,888,410 valid (4.61% rejected); validation 7 pass / 0 fail / 1 warning (green-taxi months with >5% rejects, to explain in the report) | `report/validation_local.txt`, `data/results/` |
+| Full local run | **2,023,634,064 rows from 278 monthly files** processed in **774 s** on a laptop (clean 558 s, aggregate 216 s); 1,937,758,087 valid (4.24% rejected); validation 7 pass / 0 fail / 1 warning (months with >5% rejects, mostly green taxi, to explain in the report); row counts match the source files for every month | `report/validation_local.txt`, `data/results/` |
 | Data | **All of it:** Yellow + Green 2019-01 → 2026-09 (93 months each) + Uber/Lyft 2019-02 → 2026-09 (92 months; NYC publishes them from Feb 2019) = 278 files, 44 GB, every file checked complete; Oct–Dec 2026 not published yet | `data/raw/` (not in git) |
 
 ## In progress ⏳
 
-- Full Spark rebuild on all 278 files (`scripts/finish_data_and_rebuild.sh`, log `report/logs/finish_and_rebuild.log`)
+- Nothing running.
 
 ## Not committed yet 📝
 
@@ -34,8 +34,9 @@
 
 ## Headline findings (for the report and demo)
 
-- **COVID:** yellow-taxi trips in April 2020 were **96.9% below** April 2019; yearly yellow trips fell from 82.2M (2019) to 23.8M (2020) and had only recovered to 43.7M by 2025.
-- **Market share 2025:** Uber 60.6%, Lyft 23.4%, Yellow taxi 15.8%, Green taxi 0.2%.
+- **COVID:** in April 2020 yellow-taxi trips were **96.9% below** April 2019, Uber/Lyft trips **80.0% below** (21.0M → 4.2M). Over the year, yellow trips fell 71% (82.2M → 23.8M) and had only recovered to 43.7M by 2025 (−47% vs 2019); Uber/Lyft bounced back much faster.
+- **Taxis lost the market:** yellow taxis had **24.4%** of all trips in Feb–Dec 2019 and **15.8%** in 2025. Smaller apps disappeared: Juno's last month was Nov 2019, Via's Oct 2021.
+- **Market share 2025:** Uber 60.6%, Lyft 23.4%, Yellow taxi 15.8%, Green taxi 0.2% (Feb–Dec 2019: Uber 52.0%, Yellow 24.4%, Lyft 16.5%, Via 3.3%, Juno 2.0%, Green 1.8%).
 - **Tips:** yellow credit-card tips average **25.3%** of the fare; cash tips are not recorded (≈0%).
 - **Congestion pricing (from 5 Jan 2025):** average speed of trips inside Manhattan, Jan–Jun 2024 → 2025: yellow 9.43 → 9.50 mph (+0.8%), Uber/Lyft 10.04 → 10.08 mph (+0.4%). Only a small change *at borough level*. Honest caveat for the report: the charge zone is Manhattan below 60th St, and our metric covers all of Manhattan.
 - **Busiest yellow pickup zones:** Upper East Side South (237), Midtown Center (161), Upper East Side North (236), JFK (132).
@@ -91,3 +92,6 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-22 03:00 | Connection improved: 2.3 → 3.4 MB/s. Added 2 more streams (2020, 2022), but the total stayed at 3.4 MB/s (the connection is the limit). ETA about 05:00 |
 | 2026-11-22 05:10 | All 278 files downloaded and verified (44 GB). First rebuild crashed out of memory after 30 s: older Uber/Lyft files are a single 20M-row block and Spark sorted each one before writing. The pipeline script hid the failure (printed "done", exit 0) |
 | 2026-11-22 05:12 | Fixed: Spark streams each file straight to its month folder (no sort; also applies on Dataproc); pipeline script now stops with an error on a failed step. Rebuild re-run |
+| 2026-11-22 05:25 | Rebuild done: 2,023,634,064 rows from 278 files in 774 s; validation 7 pass / 0 fail (raw row counts match for all 278 months). 2024 KPIs identical to the earlier run, so the write change didn't alter results |
+| 2026-11-22 05:30 | Dashboard checked with all data: Uber/Lyft through COVID, share chart from Feb 2019; added "Partial year" notice (Uber/Lyft 2019, everything in 2026); tabs fit down to ~640 px and fade on phones; 38 tests pass. Login page now says 2B+ trips; plan's storage cost updated (105 GB: raw + curated) |
+| 2026-11-22 05:35 | Cloud-day config fixed before it bit: `config.env.example` still loaded Uber/Lyft 2024+ only and `run_pipeline.sh` defaulted to 2019–2025; both now 2019–2026. Results, validation and docs committed |

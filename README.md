@@ -2,7 +2,7 @@
 
 **Big-data analytics on Google Cloud: Spark on Dataproc → BigQuery → a secure, auto-scaling web dashboard.**
 
-PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green taxis, Uber/Lyft; hundreds of millions of rows) on an ephemeral Dataproc cluster. The pipeline validates every row and loads the results into BigQuery. A login-protected dashboard serves them through a FastAPI backend on Cloud Run (serverless, auto-scaling) and a static front end on Firebase Hosting (CDN). Terraform defines all the infrastructure; GitHub Actions tests and deploys it; Cloud Monitoring watches it.
+PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green taxis, Uber/Lyft; about two billion rows, 2019 to today) on an ephemeral Dataproc cluster. The pipeline validates every row and loads the results into BigQuery. A login-protected dashboard serves them through a FastAPI backend on Cloud Run (serverless, auto-scaling) and a static front end on Firebase Hosting (CDN). Terraform defines all the infrastructure; GitHub Actions tests and deploys it; Cloud Monitoring watches it.
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the requirements and rubric mapping, the report outline and the demo script, and **[STATUS.md](STATUS.md) for current progress and exactly where we stopped**.
 
@@ -49,12 +49,12 @@ Java 17: if `java -version` fails, unpack a [Temurin 17](https://adoptium.net/) 
 .venv/bin/pytest -q
 ```
 
-**1b. Data + Spark pipeline** (downloads are idempotent; shrink the years for a quick run):
+**1b. Data + Spark pipeline** (about 45 GB and ~2 billion rows in total; downloads are idempotent and verified, so re-running only fetches missing months. Shrink the years for a quick run, or use `scripts/finish_data_and_rebuild.sh` to download everything and rebuild in one go):
 
 ```bash
 ingest/download_tlc.sh data/raw yellow "2019 2020 2021 2022 2023 2024 2025 2026"
 ingest/download_tlc.sh data/raw green  "2019 2020 2021 2022 2023 2024 2025 2026"
-ingest/download_tlc.sh data/raw fhvhv  "2024 2025 2026"
+ingest/download_tlc.sh data/raw fhvhv  "2019 2020 2021 2022 2023 2024 2025 2026"   # Uber/Lyft start Feb 2019; ~39 GB
 scripts/run_local_pipeline.sh            # → data/results/*.csv + validation report
 ```
 

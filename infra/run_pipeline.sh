@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.."
 source config.env
 
 CONFIG="${1:-L}"
-YEARS="${2:-2019-2025}"
+YEARS="${2:-2019-2026}"
 SERVICES="${SERVICES:-yellow,green,fhvhv}"
 RUN_ID="$(echo "$CONFIG" | tr 'A-Z' 'a-z')-$(date +%m%d%H%M%S)"
 CLUSTER="tlc-$RUN_ID"
