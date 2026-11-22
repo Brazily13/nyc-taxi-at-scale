@@ -19,4 +19,4 @@ for _ in $(seq 1 60); do curl -s 127.0.0.1:9099 >/dev/null && break; sleep 1; do
 echo "== API + web on http://localhost:8000"
 export DATA_BACKEND=csv DATA_DIR="$ROOT/data/results" SERVE_WEB=1 \
        FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIREBASE_PROJECT_ID=demo-nyc-taxi
-.venv/bin/uvicorn api.main:app --host 127.0.0.1 --port "${PORT:-8000}" --workers "${WORKERS:-1}"
+.venv/bin/uvicorn api.main:app --host 127.0.0.1 --port "${PORT:-8000}" --workers "${WORKERS:-1}" --no-server-header

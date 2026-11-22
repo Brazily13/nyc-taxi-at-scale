@@ -48,7 +48,6 @@ resource "google_project_iam_member" "api_runs_queries" {
 # --- Deployer (CI/CD): deploy the app and run the data pipeline, nothing more.
 locals {
   deployer_project_roles = [
-    "roles/run.developer",                     # deploy new Cloud Run revisions
     "roles/firebasehosting.admin",             # deploy the static site
     "roles/dataproc.editor",                   # run the pipeline workflow
     "roles/bigquery.jobUser",                  # load results into BigQuery
@@ -60,6 +59,14 @@ resource "google_project_iam_member" "deployer" {
   for_each = toset(local.deployer_project_roles)
   project  = var.project_id
   role     = each.value
+  member   = "serviceAccount:${google_service_account.deployer.email}"
+}
+
+# Deploy new revisions of THIS service only (not every Cloud Run service in the project).
+resource "google_cloud_run_v2_service_iam_member" "deployer_deploys_api" {
+  name     = google_cloud_run_v2_service.api.name
+  location = google_cloud_run_v2_service.api.location
+  role     = "roles/run.developer"
   member   = "serviceAccount:${google_service_account.deployer.email}"
 }
 
@@ -111,8 +118,9 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "attribute.repository" = "assertion.repository"
     "attribute.ref"        = "assertion.ref"
   }
-  # Only workflows from OUR repository can obtain credentials.
-  attribute_condition = "assertion.repository == '${var.github_repo}'"
+  # Only workflows from OUR repository's main branch can obtain credentials
+  # (a pushed feature branch or a pull request cannot deploy).
+  attribute_condition = "assertion.repository == '${var.github_repo}' && assertion.ref == 'refs/heads/main'"
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }

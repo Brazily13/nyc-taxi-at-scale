@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-22 02:00 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-22 03:30 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** ✅ the full local run is done and validated (1,026,191,174 rows, 219 months, all checks pass). The dashboard shows the full data and everything is pushed. **Next: QA by teammates** (see the QA checklist below) and the report draft. Then cloud day.
+> **Where we stopped exactly:** ⏳ **Downloading Uber/Lyft 2019-02 → 2023-12** (59 files, ~25 GB, ~2–2.5 h; log `report/logs/dl_fhvhv_2019_2023.log`): until now Uber/Lyft only had 2024+, so COVID-era Uber showed nothing. When it finishes: check all files (`PAR1` footer), run `scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, restart `scripts/dev.sh`, check the Overview market-share chart now starts 2019-02, commit `data/results/`. Meanwhile done: QA + security review ([report](report/QA_SECURITY_REVIEW.md)), UI redesign, filter-aware KPIs, "no data" notices, self-hosted Plotly; 38 tests pass.
 
 ## Done ✅
 
@@ -10,10 +10,12 @@
 |---|---|---|
 | Plan | Requirements + 15-mark rubric mapping, architecture, report outline, demo script | [PROJECT_PLAN.md](PROJECT_PLAN.md) |
 | Spark pipeline | `jobs/clean.py` (schema drift, nanosecond timestamps, per-row quality tags), `jobs/aggregate.py` (10 result tables), MapReduce comparison | `jobs/` |
-| Tests | 28 passing (Spark pipeline + API: auth, numbers, security headers, input validation) | `.venv/bin/pytest -q` |
+| Tests | **38 passing**: Spark pipeline, API, and security regression tests (forged tokens, fuzzing every endpoint × filter, no schema exposure, prod emulator guard) | `.venv/bin/pytest -q` |
+| QA + security review | 8 QA bugs + 10 security findings fixed (account enumeration, vulnerable Starlette, over-broad deploy IAM, …); auth verified against a production-mode server | [report/QA_SECURITY_REVIEW.md](report/QA_SECURITY_REVIEW.md) |
+| UI redesign | Split-screen login (animated NYC skyline, moving taxi, checker-cab band), sign-in/create toggle, show-password, spinners; dashboard: sticky header, filter chips, KPI count-up, balanced grids, no overflow at any width | `web/public/` |
 | Real-data check | Jan 2024 (3.02M rows): Spark counts = Parquet metadata counts exactly; sanity checks pass | `report/raw_counts_local.csv` |
 | API | FastAPI, CSV locally / BigQuery on GCP, Firebase token required (401 without) | `api/` |
-| Web app | Login + 7 dashboard tabs, works locally with the Firebase Auth emulator | `web/public/`, `scripts/dev.sh` |
+| Web app | Login + 7 dashboard tabs; KPIs and chart titles follow the year + service filters; works locally with the Firebase Auth emulator | `web/public/`, `scripts/dev.sh` |
 | Load test | Local, 50 users × 1 min: 2,436 requests, 0 failures, p95 13 ms | `report/loadtest/` |
 | IaC | Terraform for all GCP resources (KMS, GCS, BigQuery, VPC, IAM, WIF, Cloud Run, Firebase, monitoring, alerts, budget); `terraform validate` passes | `infra/terraform/` |
 | CI/CD | `ci.yml` green on GitHub; `deploy.yml` + `pipeline.yml` ready (skip until GCP vars exist) | GitHub Actions |
@@ -23,7 +25,7 @@
 
 ## In progress ⏳
 
-- Nothing running.
+- Uber/Lyft download 2019-02 → 2023-12 (`report/logs/dl_fhvhv_2019_2023.log`)
 
 ## Not committed yet 📝
 
@@ -37,14 +39,18 @@
 - **Congestion pricing (from 5 Jan 2025):** average speed of trips inside Manhattan, Jan–Jun 2024 → 2025: yellow 9.43 → 9.50 mph (+0.8%), Uber/Lyft 10.04 → 10.08 mph (+0.4%). Only a small change *at borough level*. Honest caveat for the report: the charge zone is Manhattan below 60th St, and our metric covers all of Manhattan.
 - **Busiest yellow pickup zones:** Upper East Side South (237), Midtown Center (161), Upper East Side North (236), JFK (132).
 
-## QA checklist (teammates)
+## QA checklist
 
-- [ ] Fresh clone → follow README §1 → tests pass, `scripts/dev.sh` works
-- [ ] Create account, sign in, sign out; wrong password and short password show friendly errors
-- [ ] Every tab, every year in the dropdown, every service checkbox combination (including none)
-- [ ] Phone-width layout (browser dev tools)
-- [ ] `curl -i localhost:8000/api/meta` returns 401
-- [ ] `scripts/loadtest.sh` runs and produces the HTML report
+Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/QA_SECURITY_REVIEW.md)). Teammates should still do a quick pass on their own machine:
+
+- [x] Fresh clone → README §1 → tests pass
+- [x] Login errors, sign-up, sign-out
+- [x] Every tab × year × service combination
+- [x] Phone and medium widths
+- [x] `curl -i localhost:8000/api/meta` → 401
+- [x] Load test runs
+- [ ] Teammate 2 (security owner): read the QA/security report and re-run the 401 checks yourself
+- [ ] Teammate 3 (scaling owner): run `scripts/loadtest.sh` yourself and look at the HTML report
 
 ## Next steps (in order)
 
@@ -74,3 +80,8 @@
 | 2026-11-22 01:45 | Fixed `ingest/download_tlc.sh` (retries until the Parquet `PAR1` footer is present); checked all 219 files (only that one bad); re-downloaded it; full Spark run restarted |
 | 2026-11-22 01:50 | Full run done: 1.03B rows in 474 s; all validation checks pass; findings recorded |
 | 2026-11-22 02:00 | Dashboard fixes: Uber colour readable in dark mode; market share starts at first month with all services; front-end files always revalidated (no stale JS after deploys) |
+| 2026-11-22 02:30 | QA pass: fresh clone, login flows, all tabs/years/filters, phone layout; found fare-per-mile outliers (fixed: ratio of sums), chart overflow, cramped header |
+| 2026-11-22 03:00 | UI redesign: new login page (NYC night theme, checker-cab band, animated taxi) and dashboard layout |
+| 2026-11-22 03:15 | User report "all years show the same data": KPIs were all-time totals. Fixed with `/api/summary`; year shaded on timelines; titles show scope |
+| 2026-11-22 03:30 | Security review: 10 findings fixed (account enumeration, Starlette CVEs, deploy IAM, WIF main-only, SRI, …); 8 new security tests |
+| 2026-11-22 03:45 | User spotted Uber/Lyft empty during COVID: data scope was 2024+ only. Started download of 2019-02 → 2023-12; app now says "no data for … (available …)"; Plotly self-hosted (SRI attempt blocked a truncated hash, which confirmed enforcement) |

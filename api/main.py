@@ -36,6 +36,12 @@ TABLES = {"dq_summary", "monthly_trips", "hour_dow", "zone_pickups", "zone_month
           "tip_by_payment", "speed_by_hour", "airport_trips", "manhattan_trips", "benchmarks", "mr_benchmarks"}
 REJECT_REASONS = ["missing_timestamp", "pickup_outside_file_month", "bad_duration",
                   "bad_distance", "bad_speed", "negative_fare", "bad_zone"]
+ALLOWED_SERVICES = {"yellow", "green", "fhvhv"}
+
+# Safety guard: the Auth emulator disables token signature checks. It must never be active
+# when serving real data (BigQuery backend = production), so refuse to start in that case.
+if DATA_BACKEND == "bigquery" and os.getenv("FIREBASE_AUTH_EMULATOR_HOST"):
+    raise RuntimeError("FIREBASE_AUTH_EMULATOR_HOST must not be set in production")
 
 # ---------------------------------------------------------------- logging (JSON -> Cloud Logging)
 log = logging.getLogger("api")
@@ -44,7 +50,8 @@ _h.setFormatter(logging.Formatter("%(message)s"))
 log.addHandler(_h)
 log.setLevel(logging.INFO)
 
-app = FastAPI(title="NYC Taxi at Scale API", docs_url=None, redoc_url=None)
+# No interactive docs and no published schema: nothing to help an attacker map the API.
+app = FastAPI(title="NYC Taxi at Scale API", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.middleware("http")
@@ -61,8 +68,8 @@ async def security_and_logging(request: Request, call_next):
         response.headers["Cache-Control"] = "no-cache"   # always revalidate, so new deploys show at once
         # Same policy Firebase Hosting sends in production (web/firebase.json), plus the local emulator.
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self' https://www.gstatic.com https://cdn.plot.ly; "
-            "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+            "default-src 'self'; script-src 'self' https://www.gstatic.com; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; "
             "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com "
             "http://127.0.0.1:9099; frame-ancestors 'none'")
     if request.url.path.startswith("/api/"):
@@ -149,8 +156,14 @@ def records(df: pd.DataFrame) -> list[dict]:
     return json.loads(df.to_json(orient="records"))
 
 
-def services_param(services: str | None = Query(None, description="comma-separated: yellow,green,fhvhv")):
-    return [s for s in services.split(",") if s] if services else None
+def services_param(services: str | None = Query(None, max_length=64, description="comma-separated: yellow,green,fhvhv")):
+    """Allow-list validation: anything but known service names is rejected with 422."""
+    if not services:
+        return None
+    chosen = [s for s in services.split(",") if s]
+    if not set(chosen) <= ALLOWED_SERVICES:
+        raise HTTPException(status_code=422, detail="services must be a comma-separated list of: yellow, green, fhvhv")
+    return chosen
 
 
 # ---------------------------------------------------------------- endpoints
@@ -180,6 +193,31 @@ def meta(user: dict = Depends(current_user)):
         "total_revenue": float(m.total_revenue.sum()),
         "first_month": f"{int(dq.year.min())}-{int(dq[dq.year == dq.year.min()].month.min()):02d}",
         "last_month": f"{int(dq.year.max())}-{int(dq[dq.year == dq.year.max()].month.max()):02d}",
+        # Which months each service actually has, so the UI can say "no data" instead of showing 0.
+        "coverage": {
+            svc: {"first": f"{int(g.year.min())}-{int(g[g.year == g.year.min()].month.min()):02d}",
+                  "last": f"{int(g.year.max())}-{int(g[g.year == g.year.max()].month.max()):02d}",
+                  "years": sorted(int(y) for y in g.year.unique())}
+            for svc, g in dq.groupby("service")
+        },
+    }
+
+
+@app.get("/api/summary")
+def summary(year: int | None = None, services=Depends(services_param), user: dict = Depends(current_user)):
+    """KPI numbers for the CURRENT filters (selected services, and one year or all years)."""
+    dq = _filter(table("dq_summary"), services, year)
+    m = _filter(table("monthly_trips"), services, year)
+    total, valid = int(dq.total_rows.sum()), int(dq.valid_rows.sum())
+    return {
+        "year": year,
+        "services": services or sorted(ALLOWED_SERVICES),
+        "total_rows": total,
+        "valid_rows": valid,
+        "reject_rate": round(1 - valid / total, 6) if total else 0.0,
+        "months": int(len(dq[["year", "month"]].drop_duplicates())),
+        "total_revenue": float(m.total_revenue.sum()) if not m.empty else 0.0,
+        "avg_fare": round(float((m.avg_fare * m.trips).sum() / m.trips.sum()), 2) if not m.empty and m.trips.sum() else None,
     }
 
 

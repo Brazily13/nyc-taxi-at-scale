@@ -14,4 +14,4 @@ COPY api /app/api
 RUN useradd --create-home --uid 10001 appuser
 USER appuser
 
-CMD exec uvicorn api.main:app --host 0.0.0.0 --port ${PORT} --workers 1 --proxy-headers
+CMD exec uvicorn api.main:app --host 0.0.0.0 --port ${PORT} --workers 1 --proxy-headers --no-server-header

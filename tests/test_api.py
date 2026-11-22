@@ -68,7 +68,7 @@ def test_health_is_public(client):
 
 
 @pytest.mark.parametrize("path", ["/api/meta", "/api/monthly", "/api/heatmap?year=2024",
-                                  "/api/zones?year=2024", "/api/quality", "/api/me"])
+                                  "/api/zones?year=2024", "/api/quality", "/api/me", "/api/summary"])
 def test_data_endpoints_require_login(client, path):
     assert client.get(path).status_code == 401
     assert client.get(path, headers={"Authorization": "Bearer forged"}).status_code == 401
@@ -78,6 +78,17 @@ def test_meta(client):
     m = client.get("/api/meta", headers=AUTH).json()
     assert m["total_rows"] == 315 and m["valid_rows"] == 300
     assert m["services"] == ["fhvhv", "yellow"] and m["years"] == [2024]
+
+
+def test_summary_follows_filters(client):
+    """KPIs must change with the year and service filters (regression: they used to be global)."""
+    all_ = client.get("/api/summary", headers=AUTH).json()
+    assert all_["total_rows"] == 315 and all_["valid_rows"] == 300
+    y = client.get("/api/summary?services=yellow&year=2024", headers=AUTH).json()
+    assert y["total_rows"] == 110 and y["valid_rows"] == 100 and y["total_revenue"] == 2500.0
+    assert y["avg_fare"] == 20.0 and y["months"] == 1
+    none = client.get("/api/summary?year=1999", headers=AUTH).json()
+    assert none["total_rows"] == 0 and none["reject_rate"] == 0.0 and none["avg_fare"] is None
 
 
 def test_monthly_and_service_filter(client):
@@ -113,3 +124,9 @@ def test_security_headers(client):
 def test_bad_input_is_rejected(client):
     assert client.get("/api/heatmap?year=abc", headers=AUTH).status_code == 422
     assert client.get("/api/zones?year=2024&limit=9999", headers=AUTH).status_code == 422
+
+
+def test_meta_reports_coverage_per_service(client):
+    cov = client.get("/api/meta", headers=AUTH).json()["coverage"]
+    assert cov["yellow"] == {"first": "2024-01", "last": "2024-01", "years": [2024]}
+    assert set(cov) == {"yellow", "fhvhv"}

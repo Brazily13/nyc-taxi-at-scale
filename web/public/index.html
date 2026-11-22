@@ -5,83 +5,174 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NYC Taxi at Scale</title>
   <meta name="description" content="Validated insights from over a billion NYC taxi and rideshare trips, processed with Spark on Google Cloud.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script src="vendor/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
-  <!-- Login -->
-  <section id="login-view" class="login hidden" aria-labelledby="login-title">
-    <div class="login-card">
-      <div class="brand">🚕</div>
-      <h1 id="login-title">NYC Taxi at Scale</h1>
-      <p class="muted">Insights from NYC taxi &amp; rideshare trips, processed with Spark on Google Cloud.</p>
-      <form id="login-form" autocomplete="on">
-        <label>Email <input id="email" type="email" required autocomplete="username"></label>
-        <label>Password <input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
-        <div class="row">
-          <button type="submit" class="primary" id="signin-btn">Sign in</button>
-          <button type="button" id="signup-btn">Create account</button>
+  <!-- =============================== LOGIN =============================== -->
+  <section id="login-view" class="auth hidden" aria-labelledby="login-title">
+    <div class="auth-hero" aria-hidden="false">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="logo"><span class="logo-mark">🚕</span><span>NYC Taxi at Scale</span></div>
+        <h1 id="login-title">A billion New York rides,<br><span class="hl">one dashboard.</span></h1>
+        <p class="hero-sub">Every yellow cab, green cab, Uber and Lyft trip since 2019, cleaned and validated with Apache Spark on Google Cloud, then turned into answers.</p>
+        <ul class="hero-stats">
+          <li><strong>1B+</strong><span>trips processed</span></li>
+          <li><strong>2019–2026</strong><span>monthly records</span></li>
+          <li><strong>7</strong><span>validation checks</span></li>
+        </ul>
+      </div>
+      <!-- animated night road -->
+      <svg class="skyline" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="buildings">
+          <rect x="0" y="90" width="60" height="130"/><rect x="65" y="40" width="45" height="180"/>
+          <rect x="115" y="110" width="70" height="110"/><rect x="190" y="20" width="38" height="200"/>
+          <rect x="233" y="70" width="60" height="150"/><rect x="298" y="120" width="50" height="100"/>
+          <rect x="353" y="55" width="42" height="165"/><rect x="400" y="95" width="75" height="125"/>
+          <rect x="480" y="30" width="48" height="190"/><rect x="533" y="80" width="62" height="140"/>
+          <rect x="600" y="125" width="55" height="95"/><rect x="660" y="45" width="40" height="175"/>
+          <rect x="705" y="100" width="95" height="120"/>
+        </g>
+        <g class="windows">
+          <rect x="75" y="60" width="6" height="6"/><rect x="92" y="90" width="6" height="6"/><rect x="200" y="40" width="6" height="6"/>
+          <rect x="212" y="85" width="6" height="6"/><rect x="245" y="95" width="6" height="6"/><rect x="365" y="75" width="6" height="6"/>
+          <rect x="492" y="50" width="6" height="6"/><rect x="505" y="110" width="6" height="6"/><rect x="672" y="70" width="6" height="6"/>
+          <rect x="420" y="120" width="6" height="6"/><rect x="548" y="100" width="6" height="6"/><rect x="725" y="130" width="6" height="6"/>
+        </g>
+      </svg>
+      <div class="checker checker-road" aria-hidden="true"></div>
+      <div class="road" aria-hidden="true"><div class="lane"></div><div class="taxi">🚕</div></div>
+      <div class="checker checker-seam" aria-hidden="true"></div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="checker checker-card" aria-hidden="true"></div>
+        <div class="logo logo-mobile"><span class="logo-mark">🚕</span><span>NYC Taxi at Scale</span></div>
+        <h2 id="auth-heading">Welcome back</h2>
+        <p class="muted" id="auth-sub">Sign in to explore the dashboard.</p>
+
+        <div class="segmented" role="tablist" aria-label="Sign in or create account">
+          <button type="button" role="tab" id="mode-signin" class="active" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" id="mode-signup" aria-selected="false">Create account</button>
         </div>
-        <p id="login-error" class="error" role="alert"></p>
-      </form>
-      <p id="env-note" class="muted small"></p>
+
+        <form id="login-form" autocomplete="on" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input id="email" type="email" required autocomplete="username" placeholder="you@example.com">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="pw-wrap">
+              <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+              <button type="button" id="pw-toggle" class="pw-toggle" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <button type="submit" class="btn-primary" id="submit-btn"><span class="btn-label">Sign in</span><span class="spinner" aria-hidden="true"></span></button>
+          <p id="login-error" class="form-error" role="alert"></p>
+        </form>
+        <p id="env-note" class="env-note"></p>
+        <p class="secure-note">🔒 Encrypted connection · Firebase Authentication</p>
+      </div>
     </div>
   </section>
 
-  <!-- App -->
+  <!-- =============================== APP =============================== -->
   <div id="app-view" class="hidden">
     <header class="topbar">
-      <div class="title"><span class="brand-sm">🚕</span> NYC Taxi at Scale</div>
-      <div class="filters">
-        <label>Year <select id="year"></select></label>
-        <fieldset id="services" class="services"><legend class="sr-only">Services</legend></fieldset>
+      <div class="topbar-inner">
+        <div class="logo"><span class="logo-mark">🚕</span><span>NYC Taxi at Scale</span></div>
+        <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+          <button role="tab" data-tab="overview" class="active">Overview</button>
+          <button role="tab" data-tab="demand">Demand</button>
+          <button role="tab" data-tab="geography">Geography</button>
+          <button role="tab" data-tab="money">Money</button>
+          <button role="tab" data-tab="congestion">Congestion</button>
+          <button role="tab" data-tab="quality">Data quality</button>
+          <button role="tab" data-tab="performance">Cloud</button>
+        </nav>
+        <div class="user">
+          <span class="avatar" id="avatar" aria-hidden="true">?</span>
+          <span id="user-email" class="user-email"></span>
+          <button id="signout-btn" class="btn-ghost">Sign out</button>
+        </div>
       </div>
-      <div class="user"><span id="user-email" class="muted small"></span><button id="signout-btn">Sign out</button></div>
+      <div class="checker checker-top" aria-hidden="true"></div>
     </header>
-    <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="overview" class="active">Overview</button>
-      <button role="tab" data-tab="demand">Demand</button>
-      <button role="tab" data-tab="geography">Geography</button>
-      <button role="tab" data-tab="money">Money</button>
-      <button role="tab" data-tab="congestion">Congestion</button>
-      <button role="tab" data-tab="quality">Data quality</button>
-      <button role="tab" data-tab="performance">Cloud performance</button>
-    </nav>
-    <main>
-      <section data-panel="overview">
-        <div class="kpis" id="kpis"></div>
-        <div class="chart" id="c-monthly"></div>
-        <div class="chart" id="c-share"></div>
-      </section>
-      <section data-panel="demand" class="hidden">
-        <div class="chart tall" id="c-heatmap"></div>
-        <p class="note">Darker = more pickups. Weekday peaks are the evening rush; Friday and Saturday stay busy late at night.</p>
-      </section>
-      <section data-panel="geography" class="hidden">
-        <div class="chart tall" id="c-zones"></div>
-        <div class="chart" id="c-airports"></div>
-      </section>
-      <section data-panel="money" class="hidden">
-        <div class="grid2"><div class="chart" id="c-fare"></div><div class="chart" id="c-fpm"></div></div>
-        <div class="chart" id="c-tips"></div>
-        <p class="note">Cash tips are not recorded in the data, so cash trips show 0% tips.</p>
-      </section>
-      <section data-panel="congestion" class="hidden">
-        <div class="chart" id="c-manhattan"></div>
-        <div class="chart" id="c-speedhour"></div>
-        <p class="note">Manhattan congestion pricing started on 5 January 2025 (dashed line).</p>
-      </section>
-      <section data-panel="quality" class="hidden">
-        <div class="chart" id="c-reasons"></div>
-        <div class="chart" id="c-rejectrate"></div>
-      </section>
-      <section data-panel="performance" class="hidden">
-        <div class="grid2"><div class="chart" id="c-bench-time"></div><div class="chart" id="c-bench-cost"></div></div>
-        <div id="perf-table"></div>
-      </section>
-      <p id="app-error" class="error" role="alert"></p>
-    </main>
-    <footer class="muted small">Data: NYC Taxi &amp; Limousine Commission trip records · Processed with Apache Spark on Google Cloud Dataproc</footer>
+
+    <div class="container">
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <h2 id="page-title">Overview</h2>
+          <p id="page-sub" class="muted">Trips, market share and headline numbers.</p>
+        </div>
+        <div class="filters">
+          <label class="select"><span>Year</span><select id="year"></select></label>
+          <div id="services" class="chips" role="group" aria-label="Services"></div>
+        </div>
+      </div>
+
+      <p id="app-error" class="banner-error hidden" role="alert"></p>
+      <p id="coverage-note" class="banner-info hidden" role="status"></p>
+
+      <main>
+        <section data-panel="overview" class="panel">
+          <div class="kpis" id="kpis"></div>
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-monthly"></div>
+            <p class="card-note">Dashed line: Manhattan congestion pricing starts (5 Jan 2025).</p></div>
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-share"></div></div>
+        </section>
+
+        <section data-panel="demand" class="panel hidden">
+          <div class="card"><h3 class="card-title"></h3><div class="chart tall" id="c-heatmap"></div>
+            <p class="card-note">Darker = more pickups. Weekday evenings peak; Friday and Saturday nights stay busy.</p></div>
+        </section>
+
+        <section data-panel="geography" class="panel hidden">
+          <div class="card"><h3 class="card-title"></h3><div class="chart tall" id="c-zones"></div></div>
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-airports"></div></div>
+        </section>
+
+        <section data-panel="money" class="panel hidden">
+          <div class="grid2">
+            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-fare"></div></div>
+            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-fpm"></div></div>
+          </div>
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-tips"></div>
+            <p class="card-note">Cash tips are not recorded in the data, so cash trips show ~0% tips.</p></div>
+        </section>
+
+        <section data-panel="congestion" class="panel hidden">
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-manhattan"></div>
+            <p class="card-note">Dashed line: congestion pricing starts (5 Jan 2025). The charge zone is Manhattan below 60th St; this chart covers all of Manhattan.</p></div>
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-speedhour"></div></div>
+        </section>
+
+        <section data-panel="quality" class="panel hidden">
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-reasons"></div></div>
+          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-rejectrate"></div></div>
+        </section>
+
+        <section data-panel="performance" class="panel hidden">
+          <div class="grid2">
+            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-bench-time"></div></div>
+            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-bench-cost"></div></div>
+          </div>
+          <div class="card" id="perf-card"><h3 class="card-title">All runs</h3><div id="perf-table" class="table-wrap"></div></div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer">
+      Data: NYC Taxi &amp; Limousine Commission trip records · Processed with Apache Spark on Google Cloud Dataproc
+    </footer>
   </div>
 
   <script type="module" src="app.js"></script>

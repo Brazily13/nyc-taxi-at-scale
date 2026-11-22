@@ -289,7 +289,8 @@ def build_aggregates(curated: DataFrame, zones: DataFrame) -> dict[str, DataFram
     out["borough_stats"] = t.groupBy("service", "year", "pu_borough").agg(
         F.count("*").alias("trips"),
         _r(F.avg("fare")).alias("avg_fare"),
-        _r(F.avg(F.col("fare") / F.col("distance_mi"))).alias("avg_fare_per_mile"),
+        # ratio of sums, not mean of ratios: very short trips would otherwise explode the average
+        _r(F.sum("fare") / F.sum("distance_mi")).alias("avg_fare_per_mile"),
         _r(F.avg("speed_mph")).alias("avg_speed_mph"),
         _r(F.avg("distance_mi")).alias("avg_distance_mi"),
     )

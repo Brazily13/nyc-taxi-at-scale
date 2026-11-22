@@ -9,13 +9,26 @@ import {
 
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const $ = (id) => document.getElementById(id);
+// Escape anything inserted with innerHTML (defence in depth against XSS).
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 const SERVICE_LABEL = { yellow: "Yellow taxi", green: "Green taxi", fhvhv: "Uber / Lyft" };
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 // Every colour must read on both the light and the dark background.
 const COLORS = { "Yellow taxi": "#E0A800", "Green taxi": "#2E9E5B", Uber: "#4C6EF5", Lyft: "#D6339B",
   Via: "#15AABF", Juno: "#868E96", "Other HVFHV": "#ADB5BD",
   JFK: "#4C6EF5", LGA: "#E8590C", EWR: "#2E9E5B",
-  yellow: "#E0A800", green: "#2E9E5B", fhvhv: "#4C6EF5" };
+  yellow: "#E0A800", green: "#2E9E5B", fhvhv: "#4C6EF5",
+  Manhattan: "#F5B301", Brooklyn: "#4C6EF5", Queens: "#D6339B", Bronx: "#2E9E5B", "Staten Island": "#15AABF" };
+const PAGES = {
+  overview: ["Overview", "Trips, market share and headline numbers."],
+  demand: ["Demand", "When New Yorkers ride: hour of day × day of week."],
+  geography: ["Geography", "The busiest pickup zones and airport traffic."],
+  money: ["Money", "Fares by borough, price per mile and tipping."],
+  congestion: ["Congestion", "Traffic speeds before and after congestion pricing."],
+  quality: ["Data quality", "How many records each validation rule rejected."],
+  performance: ["Cloud performance", "Spark on Dataproc: runtime and cost vs cluster size."],
+};
 
 // ------------------------------------------------------------------ auth
 async function firebaseConfig() {
@@ -27,44 +40,88 @@ const app = initializeApp(await firebaseConfig());
 const auth = getAuth(app);
 if (LOCAL) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
-  $("env-note").textContent = "Local mode: accounts live in the Firebase Auth emulator.";
+  $("env-note").textContent = "Local mode: accounts live in the Firebase Auth emulator on this computer.";
 }
 
+// Security: never reveal whether an email is registered (prevents account enumeration).
 const friendly = (e) => ({
-  "auth/invalid-credential": "Wrong email or password.",
-  "auth/user-not-found": "No account with that email. Use Create account.",
-  "auth/wrong-password": "Wrong email or password.",
-  "auth/email-already-in-use": "That email already has an account. Sign in instead.",
+  "auth/invalid-credential": "Incorrect email or password.",
+  "auth/user-not-found": "Incorrect email or password.",
+  "auth/wrong-password": "Incorrect email or password.",
+  "auth/invalid-login-credentials": "Incorrect email or password.",
+  "auth/email-already-in-use": "Could not create that account. Try signing in instead.",
   "auth/weak-password": "Password must be at least 6 characters.",
-  "auth/invalid-email": "That email address is not valid.",
-}[e.code] || e.message);
+  "auth/invalid-email": "Please enter a valid email address.",
+  "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
+  "auth/network-request-failed": "Network problem. Check your connection and try again.",
+}[e.code] || "Something went wrong. Please try again.");
+
+let mode = "signin";
+function setMode(m) {
+  mode = m;
+  $("mode-signin").classList.toggle("active", m === "signin");
+  $("mode-signup").classList.toggle("active", m === "signup");
+  $("mode-signin").setAttribute("aria-selected", m === "signin");
+  $("mode-signup").setAttribute("aria-selected", m === "signup");
+  $("auth-heading").textContent = m === "signin" ? "Welcome back" : "Create your account";
+  $("auth-sub").textContent = m === "signin" ? "Sign in to explore the dashboard." : "It takes ten seconds. No credit card, ever.";
+  document.querySelector("#submit-btn .btn-label").textContent = m === "signin" ? "Sign in" : "Create account";
+  $("password").autocomplete = m === "signin" ? "current-password" : "new-password";
+  $("login-error").textContent = "";
+}
+$("mode-signin").onclick = () => setMode("signin");
+$("mode-signup").onclick = () => setMode("signup");
+$("pw-toggle").onclick = () => {
+  const show = $("password").type === "password";
+  $("password").type = show ? "text" : "password";
+  $("pw-toggle").textContent = show ? "Hide" : "Show";
+  $("pw-toggle").setAttribute("aria-label", show ? "Hide password" : "Show password");
+};
 
 $("login-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
-  $("login-error").textContent = "";
-  try { await signInWithEmailAndPassword(auth, $("email").value, $("password").value); }
-  catch (e) { $("login-error").textContent = friendly(e); }
-});
-$("signup-btn").addEventListener("click", async () => {
-  $("login-error").textContent = "";
-  if (!$("login-form").reportValidity()) return;
-  try { await createUserWithEmailAndPassword(auth, $("email").value, $("password").value); }
-  catch (e) { $("login-error").textContent = friendly(e); }
+  const email = $("email").value.trim(), pw = $("password").value;
+  $("email").removeAttribute("aria-invalid"); $("password").removeAttribute("aria-invalid");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    $("email").setAttribute("aria-invalid", "true");
+    $("login-error").textContent = "Please enter a valid email address."; return;
+  }
+  if (pw.length < 6) {
+    $("password").setAttribute("aria-invalid", "true");
+    $("login-error").textContent = "Password must be at least 6 characters."; return;
+  }
+  const btn = $("submit-btn");
+  btn.disabled = true; btn.classList.add("loading"); $("login-error").textContent = "";
+  try {
+    if (mode === "signin") await signInWithEmailAndPassword(auth, email, pw);
+    else await createUserWithEmailAndPassword(auth, email, pw);
+  } catch (e) {
+    $("login-error").textContent = friendly(e);
+  } finally {
+    btn.disabled = false; btn.classList.remove("loading");
+  }
 });
 $("signout-btn").addEventListener("click", () => signOut(auth));
 
 onAuthStateChanged(auth, async (user) => {
   $("login-view").classList.toggle("hidden", !!user);
   $("app-view").classList.toggle("hidden", !user);
-  if (user) { $("user-email").textContent = user.email; await start(); }
+  if (user) {
+    $("user-email").textContent = user.email;
+    $("avatar").textContent = (user.email || "?")[0].toUpperCase();
+    $("password").value = "";
+    await start();
+  } else {
+    setMode("signin");
+  }
 });
 
 // ------------------------------------------------------------------ API
 async function api(path) {
   const token = await auth.currentUser.getIdToken();
   const r = await fetch(path, { headers: { Authorization: `Bearer ${token}` } });
-  if (r.status === 401) { await signOut(auth); throw new Error("Session expired, please sign in again."); }
-  if (!r.ok) throw new Error(`${path} → HTTP ${r.status}`);
+  if (r.status === 401) { await signOut(auth); throw new Error("Your session expired. Please sign in again."); }
+  if (!r.ok) throw new Error(`Could not load data (HTTP ${r.status}). Please try again.`);
   return r.json();
 }
 
@@ -72,157 +129,230 @@ async function api(path) {
 const state = { meta: null, year: null, services: [], tab: "overview", started: false };
 const qs = (extra = {}) => new URLSearchParams({ services: state.services.join(","), ...extra }).toString();
 
+function showError(msg) {
+  $("app-error").textContent = msg || "";
+  $("app-error").classList.toggle("hidden", !msg);
+}
+
 async function start() {
   if (state.started) return render();
   state.started = true;
   try { state.meta = await api("/api/meta"); }
-  catch (e) { $("app-error").textContent = e.message; return; }
+  catch (e) { showError(e.message); state.started = false; return; }
   const m = state.meta;
   state.year = m.years[m.years.length - 1];
   state.services = [...m.services];
-  $("year").innerHTML = m.years.map((y) => `<option ${y === state.year ? "selected" : ""}>${y}</option>`).join("");
+  $("year").innerHTML = m.years.map((y) => `<option ${y === state.year ? "selected" : ""}>${esc(y)}</option>`).join("");
   $("year").onchange = () => { state.year = +$("year").value; render(); };
-  $("services").innerHTML += m.services.map((s) =>
-    `<label><input type="checkbox" value="${s}" checked> ${SERVICE_LABEL[s] || s}</label>`).join("");
+  $("services").innerHTML = m.services.map((s) =>
+    `<label class="chip" style="--c:${COLORS[s] || "#888"}"><input type="checkbox" value="${esc(s)}" checked>` +
+    `<span class="dot"></span>${esc(SERVICE_LABEL[s] || s)}</label>`).join("");
   $("services").onchange = () => {
     state.services = [...document.querySelectorAll("#services input:checked")].map((i) => i.value);
     render();
   };
-  document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
-    document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
-    state.tab = b.dataset.tab;
-    document.querySelectorAll("main section").forEach((s) => s.classList.toggle("hidden", s.dataset.panel !== state.tab));
-    render();
+  document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => switchTab(b.dataset.tab));
+  switchTab("overview");
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tabs button").forEach((x) => {
+    x.classList.toggle("active", x.dataset.tab === tab);
+    x.setAttribute("aria-selected", x.dataset.tab === tab);
   });
+  document.querySelectorAll("main .panel").forEach((s) => s.classList.toggle("hidden", s.dataset.panel !== tab));
+  $("page-title").textContent = PAGES[tab][0];
+  $("page-sub").textContent = PAGES[tab][1];
   render();
 }
 
+// Tell the user when a selected service has no data for the selected year (instead of a silent 0).
+function coverageNote() {
+  const cov = state.meta.coverage || {};
+  const missing = state.services.filter((s) => cov[s] && !cov[s].years.includes(state.year));
+  const el = $("coverage-note");
+  if (!missing.length) { el.classList.add("hidden"); return; }
+  el.textContent = "ℹ️ No data for " + missing.map((s) =>
+    `${SERVICE_LABEL[s] || s} in ${state.year} (available ${cov[s].first} → ${cov[s].last})`).join("; ") + ".";
+  el.classList.remove("hidden");
+}
+
 async function render() {
-  $("app-error").textContent = "";
-  if (!state.services.length) { $("app-error").textContent = "Select at least one service."; return; }
-  try { await RENDER[state.tab](); } catch (e) { $("app-error").textContent = e.message; }
+  showError("");
+  if (!state.services.length) { $("coverage-note").classList.add("hidden"); showError("Select at least one service to see data."); return; }
+  coverageNote();
+  try {
+    await RENDER[state.tab]();
+    // Charts drawn while hidden get a default width; fit them to their cards now.
+    document.querySelectorAll(`.panel[data-panel="${state.tab}"] .js-plotly-plot`).forEach((p) => Plotly.Plots.resize(p));
+  } catch (e) { showError(e.message); }
 }
 
 // ------------------------------------------------------------------ charts
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-function layout(title, extra = {}) {
-  return { title: { text: title, font: { size: 15 } }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-    font: { color: css("--text") }, margin: { t: 48, r: 16, b: 48, l: 64 }, legend: { orientation: "h", y: -0.18 },
-    xaxis: { gridcolor: css("--border") }, yaxis: { gridcolor: css("--border") }, ...extra };
+function layout(extra = {}) {
+  return { paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", autosize: true,
+    font: { family: "Inter, system-ui, sans-serif", color: css("--text"), size: 12 },
+    margin: { t: 16, r: 12, b: 56, l: 60 }, legend: { orientation: "h", y: -0.2 },
+    hoverlabel: { font: { family: "Inter, system-ui, sans-serif" } },
+    xaxis: { gridcolor: css("--border"), zeroline: false }, yaxis: { gridcolor: css("--border"), zeroline: false }, ...extra };
 }
-const plot = (id, traces, lay) => Plotly.react(id, traces, lay, { responsive: true, displaylogo: false });
+function plot(id, title, traces, lay) {
+  const el = $(id);
+  el.closest(".card").querySelector(".card-title").textContent = title;
+  return Plotly.react(el, traces, lay, { responsive: true, displaylogo: false,
+    modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"] });
+}
 const groupBy = (rows, key) => rows.reduce((a, r) => ((a[r[key]] ||= []).push(r), a), {});
-const fmt = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n.toLocaleString();
+const fmt = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : Math.round(n).toLocaleString();
+// Shade the selected year on all-years timelines so the year filter is always visible.
+const yearBand = (y) => ({ type: "rect", xref: "x", yref: "paper", x0: `${y}-01-01`, x1: `${y}-12-31`, y0: 0, y1: 1,
+  fillcolor: "rgba(245,179,1,0.13)", line: { width: 0 }, layer: "below" });
+const selectedLabel = () => state.services.length === state.meta.services.length
+  ? "all services" : state.services.map((s) => SERVICE_LABEL[s] || s).join(" + ");
 const congestionLine = { type: "line", x0: "2025-01", x1: "2025-01", yref: "paper", y0: 0, y1: 1,
-  line: { dash: "dash", color: "#c62828" } };
+  line: { dash: "dash", color: "#E03131", width: 1.5 } };
+
+function countUp(el, target, format) {
+  const t0 = performance.now(), dur = 900;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = format(target * eased);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 const RENDER = {
   async overview() {
-    const m = state.meta;
-    $("kpis").innerHTML = [
-      ["Rows processed", fmt(m.total_rows)], ["Valid trips", fmt(m.valid_rows)],
-      ["Rejected by quality rules", ((1 - m.valid_rows / m.total_rows) * 100).toFixed(2) + "%"],
-      ["Months covered", `${m.months} (${m.first_month} → ${m.last_month})`],
-      ["Passenger revenue", "$" + fmt(Math.round(m.total_revenue))],
-    ].map(([l, v]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+    // KPIs follow BOTH filters (selected year + selected services).
+    const s = await api("/api/summary?" + qs({ year: state.year }));
+    const y = state.year;
+    const kpis = [
+      ["🚕", `Trips in ${y}`, s.total_rows, fmt, "#F5B301"],
+      ["✅", `Valid trips in ${y}`, s.valid_rows, fmt, "#2E9E5B"],
+      ["🧹", "Rejected by quality rules", s.reject_rate * 100, (v) => v.toFixed(2) + "%", "#E03131"],
+      ["🎟️", `Average fare in ${y}`, s.avg_fare || 0, (v) => "$" + v.toFixed(2), "#4C6EF5"],
+      ["💵", `Passenger revenue in ${y}`, s.total_revenue, (v) => "$" + fmt(v), "#D6339B"],
+    ];
+    $("kpis").innerHTML = kpis.map(([ico, l], i) =>
+      `<div class="kpi" style="--k:${kpis[i][4]}"><div class="ico">${ico}</div><div class="v" data-i="${i}">0</div><div class="l">${esc(l)}</div></div>`).join("");
+    document.querySelectorAll("#kpis .v").forEach((el) => { const k = kpis[+el.dataset.i]; countUp(el, k[2], k[3]); });
+
     const rows = await api("/api/monthly?" + qs());
     const by = groupBy(rows, "company");
-    plot("c-monthly", Object.entries(by).map(([c, r]) => ({ x: r.map((d) => d.date), y: r.map((d) => d.trips),
-      name: c, type: "scatter", mode: "lines", line: { color: COLORS[c] } })),
-      layout("Trips per month: the COVID collapse and the rise of Uber/Lyft", { shapes: [congestionLine] }));
-    // Market share is only meaningful for months where EVERY selected service has data
-    // (e.g. Uber/Lyft data starts in 2024; earlier months would wrongly show taxis at 100 %).
+    plot("c-monthly", `Trips per month, ${selectedLabel()} · all years (highlighted: ${y})`,
+      Object.entries(by).map(([c, r]) => ({ x: r.map((d) => d.date), y: r.map((d) => d.trips),
+        name: c, type: "scatter", mode: "lines", line: { color: COLORS[c], width: 2.5 } })),
+      layout({ shapes: [yearBand(y), congestionLine] }));
+    // Market share only for months where EVERY selected service has data
+    // (Uber/Lyft data starts in 2024; earlier months would wrongly show taxis at 100 %).
     const totals = groupBy(rows, "date");
     const nServices = new Set(rows.map((d) => d.service)).size;
     const complete = new Set(Object.entries(totals)
       .filter(([, r]) => new Set(r.map((d) => d.service)).size === nServices).map(([date]) => date));
-    const shareRows = rows.filter((d) => complete.has(d.date));
     const first = [...complete].sort()[0];
-    plot("c-share", Object.entries(groupBy(shareRows, "company")).map(([c, r]) => ({ x: r.map((d) => d.date),
-      y: r.map((d) => d.trips / totals[d.date].reduce((s, x) => s + x.trips, 0) * 100),
-      name: c, type: "scatter", mode: "lines", stackgroup: "one", line: { color: COLORS[c] } })),
-      layout(`Market share (% of trips), from ${first}: first month with data for all selected services`,
-        { yaxis: { ticksuffix: "%", range: [0, 100], gridcolor: css("--border") } }));
+    plot("c-share", `Market share (% of trips), from ${first}: first month with data for every selected service`,
+      Object.entries(groupBy(rows.filter((d) => complete.has(d.date)), "company")).map(([c, r]) => ({
+        x: r.map((d) => d.date), y: r.map((d) => d.trips / totals[d.date].reduce((s, x) => s + x.trips, 0) * 100),
+        name: c, type: "scatter", mode: "lines", stackgroup: "one", line: { color: COLORS[c], width: 0.5 } })),
+      layout({ shapes: [yearBand(y)], yaxis: { ticksuffix: "%", range: [0, 100], gridcolor: css("--border") } }));
   },
 
   async demand() {
     const rows = await api("/api/heatmap?" + qs({ year: state.year }));
     const z = DOW.map(() => Array(24).fill(0));
     rows.forEach((r) => { z[r.pickup_dow - 1][r.pickup_hour] = r.trips; });
-    plot("c-heatmap", [{ z, x: [...Array(24).keys()].map((h) => `${h}:00`), y: DOW, type: "heatmap",
-      colorscale: "YlOrRd", hovertemplate: "%{y} %{x}<br>%{z:,} trips<extra></extra>" }],
-      layout(`When do people ride? Pickups by hour and weekday, ${state.year}`, { yaxis: { autorange: "reversed" } }));
+    const total = rows.reduce((a, r) => a + r.trips, 0);
+    plot("c-heatmap", `Pickups by hour and weekday, ${state.year} · ${selectedLabel()} · ${fmt(total)} trips`,
+      [{ z, x: [...Array(24).keys()].map((h) => `${h}:00`), y: DOW, type: "heatmap", colorscale: "YlOrRd",
+        hovertemplate: "%{y} %{x}<br>%{z:,} trips<extra></extra>", xgap: 2, ygap: 2 }],
+      layout({ yaxis: { autorange: "reversed" }, margin: { t: 16, r: 12, b: 48, l: 48 } }));
   },
 
   async geography() {
     const z = await api("/api/zones?" + qs({ year: state.year, limit: 20 }));
     z.reverse();
-    plot("c-zones", [{ x: z.map((r) => r.trips), y: z.map((r) => `${r.pu_zone_name} (${r.pu_borough})`),
-      type: "bar", orientation: "h", marker: { color: "#E0A800" } }],
-      layout(`Top 20 pickup zones, ${state.year}`, { margin: { t: 48, r: 16, b: 40, l: 260 } }));
+    plot("c-zones", `Top 20 pickup zones, ${state.year} · ${selectedLabel()}`,
+      [{ x: z.map((r) => r.trips), y: z.map((r) => `${r.pu_zone_name} · ${r.pu_borough}`), type: "bar", orientation: "h",
+        marker: { color: z.map((r) => COLORS[r.pu_borough] || "#868E96") },
+        hovertemplate: "%{y}<br>%{x:,} trips<extra></extra>" }],
+      layout({ margin: { t: 16, r: 16, b: 40, l: 250 } }));
     const a = await api("/api/airports?" + qs());
-    plot("c-airports", Object.entries(groupBy(a, "airport")).map(([ap, r]) => ({ x: r.map((d) => d.date),
-      y: r.map((d) => d.trips), name: ap, type: "scatter", mode: "lines", line: { color: COLORS[ap] } })),
-      layout("Airport trips per month (pickup or drop-off)"));
+    plot("c-airports", `Airport trips per month (pickup or drop-off) · ${selectedLabel()} · all years (highlighted: ${state.year})`,
+      Object.entries(groupBy(a, "airport")).map(([ap, r]) => ({ x: r.map((d) => d.date),
+        y: r.map((d) => d.trips), name: ap, type: "scatter", mode: "lines", line: { color: COLORS[ap], width: 2.5 } })),
+      layout({ shapes: [yearBand(state.year)] }));
   },
 
   async money() {
     const { boroughs, tips } = await api("/api/money?" + qs({ year: state.year }));
-    const bars = (field) => Object.entries(groupBy(boroughs, "service")).map(([s, r]) => ({
+    const b = boroughs.filter((d) => d.trips >= 1000);   // hide tiny, noisy groups
+    const bars = (field) => Object.entries(groupBy(b, "service")).map(([s, r]) => ({
       x: r.map((d) => d.pu_borough), y: r.map((d) => d[field]), name: SERVICE_LABEL[s], type: "bar",
       marker: { color: COLORS[s] } }));
-    plot("c-fare", bars("avg_fare"), layout(`Average fare by pickup borough, ${state.year}`,
-      { barmode: "group", yaxis: { tickprefix: "$", gridcolor: css("--border") } }));
-    plot("c-fpm", bars("avg_fare_per_mile"), layout("Average fare per mile",
-      { barmode: "group", yaxis: { tickprefix: "$", gridcolor: css("--border") } }));
+    const money = { barmode: "group", yaxis: { tickprefix: "$", gridcolor: css("--border") } };
+    plot("c-fare", `Average fare by pickup borough, ${state.year}`, bars("avg_fare"), layout(money));
+    plot("c-fpm", "Fare per mile (total fares ÷ total miles)", bars("avg_fare_per_mile"), layout(money));
     const t = tips.filter((r) => r.trips > 100);
-    plot("c-tips", Object.entries(groupBy(t, "service")).map(([s, r]) => ({ x: r.map((d) => d.payment),
-      y: r.map((d) => d.avg_tip_pct), name: SERVICE_LABEL[s], type: "bar", marker: { color: COLORS[s] } })),
-      layout("Average tip (% of fare) by payment type", { barmode: "group", yaxis: { ticksuffix: "%", gridcolor: css("--border") } }));
+    plot("c-tips", "Average tip (% of fare) by payment type",
+      Object.entries(groupBy(t, "service")).map(([s, r]) => ({ x: r.map((d) => d.payment),
+        y: r.map((d) => d.avg_tip_pct), name: SERVICE_LABEL[s], type: "bar", marker: { color: COLORS[s] } })),
+      layout({ barmode: "group", yaxis: { ticksuffix: "%", gridcolor: css("--border") } }));
   },
 
   async congestion() {
     const { manhattan, speed_by_hour } = await api("/api/congestion?" + qs({ year: state.year }));
-    plot("c-manhattan", Object.entries(groupBy(manhattan, "service")).map(([s, r]) => ({ x: r.map((d) => d.date),
-      y: r.map((d) => d.avg_speed_mph), name: SERVICE_LABEL[s], type: "scatter", mode: "lines",
-      line: { color: COLORS[s] } })),
-      layout("Average speed of trips inside Manhattan (mph)", { shapes: [congestionLine] }));
-    plot("c-speedhour", Object.entries(groupBy(speed_by_hour, "pu_borough")).map(([b, r]) => ({
-      x: r.map((d) => d.pickup_hour), y: r.map((d) => d.avg_speed_mph), name: b, type: "scatter", mode: "lines+markers" })),
-      layout(`Average speed by hour of day and borough, ${state.year}`, { xaxis: { title: "Hour", dtick: 2, gridcolor: css("--border") } }));
+    plot("c-manhattan", `Average speed of trips inside Manhattan (mph) · all years (highlighted: ${state.year})`,
+      Object.entries(groupBy(manhattan, "service")).map(([s, r]) => ({ x: r.map((d) => d.date),
+        y: r.map((d) => d.avg_speed_mph), name: SERVICE_LABEL[s], type: "scatter", mode: "lines",
+        line: { color: COLORS[s], width: 2.5 } })),
+      layout({ shapes: [yearBand(state.year), congestionLine] }));
+    plot("c-speedhour", `Average speed by hour of day and borough, ${state.year}`,
+      Object.entries(groupBy(speed_by_hour, "pu_borough")).map(([b, r]) => ({
+        x: r.map((d) => d.pickup_hour), y: r.map((d) => d.avg_speed_mph), name: b, type: "scatter",
+        mode: "lines+markers", line: { color: COLORS[b], width: 2 }, marker: { size: 5 } })),
+      layout({ xaxis: { title: "Hour of day", dtick: 2, gridcolor: css("--border") }, yaxis: { title: "mph", gridcolor: css("--border") } }));
   },
 
   async quality() {
     const { by_reason, months } = await api("/api/quality");
-    plot("c-reasons", Object.entries(groupBy(by_reason, "service")).map(([s, r]) => ({ x: r.map((d) => d.reason),
-      y: r.map((d) => d.rows), name: SERVICE_LABEL[s], type: "bar", marker: { color: COLORS[s] } })),
-      layout("Rows rejected by each quality rule", { barmode: "group" }));
-    plot("c-rejectrate", Object.entries(groupBy(months, "service")).map(([s, r]) => ({
-      x: r.map((d) => `${d.year}-${String(d.month).padStart(2, "0")}`), y: r.map((d) => d.reject_rate * 100),
-      name: SERVICE_LABEL[s], type: "scatter", mode: "lines", line: { color: COLORS[s] } })),
-      layout("Share of rows rejected per month", { yaxis: { ticksuffix: "%", gridcolor: css("--border") } }));
+    plot("c-reasons", "Rows rejected by each quality rule (all years)",
+      Object.entries(groupBy(by_reason, "service")).map(([s, r]) => ({ x: r.map((d) => d.reason.replaceAll("_", " ")),
+        y: r.map((d) => d.rows), name: SERVICE_LABEL[s], type: "bar", marker: { color: COLORS[s] } })),
+      layout({ barmode: "group" }));
+    plot("c-rejectrate", "Share of rows rejected per month",
+      Object.entries(groupBy(months, "service")).map(([s, r]) => ({
+        x: r.map((d) => `${d.year}-${String(d.month).padStart(2, "0")}`), y: r.map((d) => d.reject_rate * 100),
+        name: SERVICE_LABEL[s], type: "scatter", mode: "lines", line: { color: COLORS[s], width: 2 } })),
+      layout({ yaxis: { ticksuffix: "%", gridcolor: css("--border") } }));
   },
 
   async performance() {
     const { benchmarks, mapreduce } = await api("/api/performance");
-    if (!benchmarks.length) {
-      $("perf-table").innerHTML = `<p class="muted">Benchmarks appear here after the Dataproc scaling experiment runs.</p>`;
+    const ok = benchmarks.filter((b) => b.all_jobs_done);
+    if (!ok.length) {
+      ["c-bench-time", "c-bench-cost"].forEach((id) => {
+        $(id).closest(".card").querySelector(".card-title").textContent = id === "c-bench-time" ? "Job time vs cluster size" : "Cost per run";
+        $(id).innerHTML = `<div class="empty">⏳ Appears after the Dataproc scaling experiment runs on Google Cloud.</div>`;
+      });
+      $("perf-table").innerHTML = `<div class="empty">No benchmark runs yet.</div>`;
       return;
     }
-    const ok = benchmarks.filter((b) => b.all_jobs_done);
     const byCfg = Object.values(groupBy(ok, "vcpus")).map((r) => {
       const med = (k) => r.map((d) => d[k]).sort((a, b) => a - b)[Math.floor((r.length - 1) / 2)];
       return { vcpus: r[0].vcpus, clean: med("clean_s"), agg: med("aggregate_s"), cost: med("est_cost_usd") };
     }).sort((a, b) => a.vcpus - b.vcpus);
-    plot("c-bench-time", [
-      { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.clean), name: "clean", type: "bar" },
-      { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.agg), name: "aggregate", type: "bar" }],
-      layout("Job time (seconds, median) vs cluster size", { barmode: "stack" }));
-    plot("c-bench-cost", [{ x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.cost), type: "bar",
-      marker: { color: "#2E9E5B" } }], layout("Estimated cost per run (USD)", { yaxis: { tickprefix: "$", gridcolor: css("--border") } }));
+    plot("c-bench-time", "Job time (seconds, median) vs cluster size", [
+      { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.clean), name: "clean", type: "bar", marker: { color: "#4C6EF5" } },
+      { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.agg), name: "aggregate", type: "bar", marker: { color: "#F5B301" } }],
+      layout({ barmode: "stack" }));
+    plot("c-bench-cost", "Estimated cost per run (USD)", [{ x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.cost),
+      type: "bar", marker: { color: "#2E9E5B" } }], layout({ yaxis: { tickprefix: "$", gridcolor: css("--border") } }));
     const rows = [...benchmarks, ...mapreduce];
     const cols = [...new Set(rows.flatMap(Object.keys))];
-    $("perf-table").innerHTML = `<table><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr>${rows.map((r) =>
-      `<tr>${cols.map((c) => `<td>${r[c] ?? ""}</td>`).join("")}</tr>`).join("")}</table>`;
+    $("perf-table").innerHTML = `<table><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${rows.map((r) =>
+      `<tr>${cols.map((c) => `<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</table>`;
   },
 };
