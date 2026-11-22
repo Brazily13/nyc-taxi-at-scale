@@ -1,6 +1,6 @@
 # QA and security review
 
-**Date:** 2026-11-22 · **Scope:** the whole repository (Spark jobs, API, web app, Terraform, CI/CD) running locally · **Result:** all QA checks pass; 11 security findings: 10 fixed, 1 accepted (S11, a developer-only tool), plus 5 accepted design decisions with reasons (§2.3). The full timeline of every issue (43, with found/fixed times) is in [REPORT.md §9](REPORT.md#9-testing-and-quality-assurance).
+**Date:** 2026-11-22 · **Scope:** the whole repository (Spark jobs, API, web app, Terraform, CI/CD) running locally · **Result:** all QA checks pass; 11 security findings: 10 fixed, 1 accepted (S11, a developer-only tool), plus 5 accepted design decisions with reasons (§2.3). The full timeline of every issue (43, with found/fixed times) is in the separate [QA report](QA_REPORT.md).
 
 This document is evidence for the report's *Security* and *Testing* sections and for rubric item 3 ("authentication, encryption and least-privilege access in place **and shown**").
 

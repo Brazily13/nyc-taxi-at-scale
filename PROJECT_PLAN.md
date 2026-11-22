@@ -37,7 +37,7 @@ This is how the grade is calculated. For each criterion: what full marks needs, 
 
 ### Deliverables checklist
 
-- **A. Report (8–12 pages)**, draft in [report/REPORT.md](report/REPORT.md): ◐ cover (names + IDs missing) ✅ problem + target users ✅ architecture diagram ([report/architecture.svg](report/architecture.svg)) ✅ service + deployment model with justification ◐ security, scaling and monitoring design (written; cloud evidence on cloud day) ◐ monthly cost + how to reduce it (estimate; Pricing Calculator on cloud day) ✅ challenges and lessons learned ◐ each member's contribution (to confirm) ✅ testing and QA, with all 43 issues and when each was fixed
+- **A. Report (8–12 pages)**, draft in [report/REPORT.md](report/REPORT.md): ◐ cover (names + IDs missing) ✅ problem + target users ✅ architecture diagram ([report/architecture.svg](report/architecture.svg)) ✅ service + deployment model with justification ◐ security, scaling and monitoring design (written; cloud evidence on cloud day) ◐ monthly cost + how to reduce it (estimate; Pricing Calculator on cloud day) ✅ challenges and lessons learned ◐ each member's contribution (to confirm) ✅ short QA summary in the report; full **testing and QA report** separately in [report/QA_REPORT.md](report/QA_REPORT.md) (all 43 issues and when each was fixed)
 - **B. Live demo (10 min + 5 min Q&A):** ☐ app from public URL ☐ architecture + cloud console ☐ load test, monitoring dashboard and an alert ☐ pipeline/IaC in action ☐ every member answers at least one question
 - **C. Source code:** ✅ Git repository link (private for now) ✅ README explaining how to deploy
 
@@ -258,6 +258,7 @@ Steady-state scenario: data refreshed once a month (full Dataproc run, about 2 h
 | 10. Challenges and lessons learned | 0.5 | Deliverable A |
 | 11. Member contributions | 0.25 | Deliverable A |
 | Appendix: repo link, dashboard URL | — | Deliverable C |
+| *Separate:* testing and QA report ([report/QA_REPORT.md](report/QA_REPORT.md)) | not counted | Supports security, features, report quality |
 
 ## 13. Demo script (10:00)
 

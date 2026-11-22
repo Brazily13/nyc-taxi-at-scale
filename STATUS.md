@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-22 12:20 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-22 13:12 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** ✅ **Report draft written:** [report/REPORT.md](report/REPORT.md) with the architecture diagram ([report/architecture.svg](report/architecture.svg)). Everything that can be written locally is final, including a QA section that lists **all 43 issues** with the time each was found and fixed. Cloud-only parts are marked **[TODO cloud day]** (16 places), and team names/IDs are placeholders. ⚠️ The draft is about 20 pages because of the detailed QA write-ups (§9.7); the limit is 8–12, so decide whether §9.7 moves to an appendix. **Next:** names/IDs, teammate walkthroughs, then cloud day. Local app at http://localhost:8000 (test account in the emulator only).
+> **Where we stopped exactly:** ✅ **Report draft written, QA split into its own report.** Main report: [report/REPORT.md](report/REPORT.md) (about 9–10 pages, within the 8–12 limit) with the architecture diagram ([report/architecture.svg](report/architecture.svg)) and a short QA summary in §9. Separate testing and QA report: [report/QA_REPORT.md](report/QA_REPORT.md), with all 43 issues and the time each was found and fixed. Cloud-only parts are marked **[TODO cloud day]**; team names/IDs are placeholders. **Next:** names/IDs, teammate walkthroughs, then cloud day. Local app at http://localhost:8000 (test account in the emulator only).
 
 ## Done ✅
 
@@ -17,7 +17,8 @@
 | Real-data check | Jan 2024 (3.02M rows): Spark counts = Parquet metadata counts exactly; sanity checks pass | `report/raw_counts_local.csv` |
 | API | FastAPI, CSV locally / BigQuery on GCP, Firebase token required (401 without) | `api/` |
 | Web app | Login + 7 dashboard tabs; KPIs and chart titles follow the year + service filters; works locally with the Firebase Auth emulator | `web/public/`, `scripts/dev.sh` |
-| Report draft | All sections written; architecture diagram; QA section with every issue, found/fixed times and how each was verified; 16 cloud-day placeholders | [report/REPORT.md](report/REPORT.md) |
+| Report draft | All 12 sections written, ~9–10 pages; architecture diagram; cloud-day placeholders marked | [report/REPORT.md](report/REPORT.md) |
+| Testing and QA report | Separate report: approach, 38 tests, validation, QA passes, security review, all 43 issues with found/fixed times, cause, fix, verification and commit | [report/QA_REPORT.md](report/QA_REPORT.md) |
 | Load test | Local, 50 users × 1 min: 2,436 requests, 0 failures, p95 13 ms | `report/loadtest/` |
 | IaC | Terraform for all GCP resources (KMS, GCS, BigQuery, VPC, IAM, WIF, Cloud Run, Firebase, monitoring, alerts, budget); `terraform validate` passes | `infra/terraform/` |
 | CI/CD | `ci.yml` green on GitHub; `deploy.yml` + `pipeline.yml` ready (skip until GCP vars exist) | GitHub Actions |
@@ -59,7 +60,7 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 
 1. Commit + push; confirm CI green ✅
 2. **QA (teammates):** run the app locally, try every tab and filter, try logging in with wrong passwords, report bugs
-3. ✅ Report draft written. Still to do: team names + IDs, decide on §9.7 length (appendix?), export to PDF/Word
+3. ✅ Report draft + separate QA report written. Still to do: team names + IDs, export both to PDF/Word
 4. **Cloud day:** create GCP account → bootstrap → `terraform apply` → upload data → run pipeline workflow → deploy workflow → live URL → cloud load test + alert email → screenshots → Pricing Calculator
 5. Report final + 2 timed demo rehearsals
 
@@ -98,3 +99,4 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-22 05:29 | Cloud-day config fixed before it bit: `config.env.example` still loaded Uber/Lyft 2024+ only and `run_pipeline.sh` defaulted to 2019–2025; both now 2019–2026. Results, validation and docs committed |
 | 2026-11-22 12:00 | Report draft started: architecture diagram (SVG) and sections 1–12; full issue timeline rebuilt from the build history |
 | 2026-11-22 12:15 | Final audit while writing the QA section: load-test figures reverted to 2,436 requests / p95 13 ms (the CSV used at 12:03 was written ~1 s before the run ended; the HTML report is final); five wrong log times corrected; QA review counts fixed (10 fixed + 1 accepted; 38 tests); re-tested login messages, `/openapi.json` (404) and server header (gone); `hashicorp/setup-terraform` v3 → v4 (last Node 20 warning) |
+| 2026-11-22 13:12 | QA moved out of the main report into its own [QA report](report/QA_REPORT.md); main report §9 is now a one-table summary, bringing it to ~9–10 pages |
