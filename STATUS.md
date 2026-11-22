@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-22 03:30 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-22 02:55 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** ⏳ **Downloading Uber/Lyft 2019-02 → 2023-12** (59 files, ~25 GB, ~2–2.5 h; log `report/logs/dl_fhvhv_2019_2023.log`): until now Uber/Lyft only had 2024+, so COVID-era Uber showed nothing. When it finishes: check all files (`PAR1` footer), run `scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, restart `scripts/dev.sh`, check the Overview market-share chart now starts 2019-02, commit `data/results/`. Meanwhile done: QA + security review ([report](report/QA_SECURITY_REVIEW.md)), UI redesign, filter-aware KPIs, "no data" notices, self-hosted Plotly; 38 tests pass.
+> **Where we stopped exactly:** ⏳ **Downloading Uber/Lyft 2019-02 → 2023-12** (59 files, ~28 GB, 3 parallel streams at ~2.3 MB/s, so about 3–3.5 h from 02:50; logs `report/logs/dl_fhvhv_2019_2023.log`, `dl_fhvhv_2021.log`, `dl_fhvhv_2023_2022.log`). An automatic follow-on then checks all files and reruns the full pipeline. If the laptop slept or the download stopped, just re-run `ingest/download_tlc.sh data/raw fhvhv "2019 2020 2021 2022 2023"` (finished files are skipped): until now Uber/Lyft only had 2024+, so COVID-era Uber showed nothing. When it finishes: check all files (`PAR1` footer), run `scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, restart `scripts/dev.sh`, check the Overview market-share chart now starts 2019-02, commit `data/results/`. Meanwhile done: QA + security review ([report](report/QA_SECURITY_REVIEW.md)), UI redesign, filter-aware KPIs, "no data" notices, self-hosted Plotly; 38 tests pass.
 
 ## Done ✅
 
@@ -11,6 +11,7 @@
 | Plan | Requirements + 15-mark rubric mapping, architecture, report outline, demo script | [PROJECT_PLAN.md](PROJECT_PLAN.md) |
 | Spark pipeline | `jobs/clean.py` (schema drift, nanosecond timestamps, per-row quality tags), `jobs/aggregate.py` (10 result tables), MapReduce comparison | `jobs/` |
 | Tests | **38 passing**: Spark pipeline, API, and security regression tests (forged tokens, fuzzing every endpoint × filter, no schema exposure, prod emulator guard) | `.venv/bin/pytest -q` |
+| CI speed | Test job back to ~1 min (switched `pip` → `uv`; pip's resolver took 7.5 min) | GitHub Actions |
 | QA + security review | 8 QA bugs + 10 security findings fixed (account enumeration, vulnerable Starlette, over-broad deploy IAM, …); auth verified against a production-mode server | [report/QA_SECURITY_REVIEW.md](report/QA_SECURITY_REVIEW.md) |
 | UI redesign | Split-screen login (animated NYC skyline, moving taxi, checker-cab band), sign-in/create toggle, show-password, spinners; dashboard: sticky header, filter chips, KPI count-up, balanced grids, no overflow at any width | `web/public/` |
 | Real-data check | Jan 2024 (3.02M rows): Spark counts = Parquet metadata counts exactly; sanity checks pass | `report/raw_counts_local.csv` |
@@ -25,7 +26,8 @@
 
 ## In progress ⏳
 
-- Uber/Lyft download 2019-02 → 2023-12 (`report/logs/dl_fhvhv_2019_2023.log`)
+- Uber/Lyft download 2019-02 → 2023-12 (3 parallel streams; logs in `report/logs/dl_fhvhv_*.log`)
+- Waiting: automatic file check + full pipeline rerun when the download completes
 
 ## Not committed yet 📝
 
@@ -85,3 +87,4 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-22 03:15 | User report "all years show the same data": KPIs were all-time totals. Fixed with `/api/summary`; year shaded on timelines; titles show scope |
 | 2026-11-22 03:30 | Security review: 10 findings fixed (account enumeration, Starlette CVEs, deploy IAM, WIF main-only, SRI, …); 8 new security tests |
 | 2026-11-22 03:45 | User spotted Uber/Lyft empty during COVID: data scope was 2024+ only. Started download of 2019-02 → 2023-12; app now says "no data for … (available …)"; Plotly self-hosted (SRI attempt blocked a truncated hash, which confirmed enforcement) |
+| 2026-11-22 02:50 | CI install switched to uv (8.5 min → ~1 min); Uber/Lyft download parallelised (1.5 → 2.3 MB/s); data limitation noted: NYC publishes Uber/Lyft (HVFHV) records only from Feb 2019 |
