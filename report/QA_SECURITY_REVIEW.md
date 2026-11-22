@@ -1,6 +1,6 @@
 # QA and security review
 
-**Date:** 2026-11-22 · **Scope:** the whole repository (Spark jobs, API, web app, Terraform, CI/CD) running locally · **Result:** all QA checks pass; 11 findings, all fixed except 3 accepted low-risk items (with reasons).
+**Date:** 2026-11-22 · **Scope:** the whole repository (Spark jobs, API, web app, Terraform, CI/CD) running locally · **Result:** all QA checks pass; 11 security findings: 10 fixed, 1 accepted (S11, a developer-only tool), plus 5 accepted design decisions with reasons (§2.3). The full timeline of every issue (43, with found/fixed times) is in [REPORT.md §9](REPORT.md#9-testing-and-quality-assurance).
 
 This document is evidence for the report's *Security* and *Testing* sections and for rubric item 3 ("authentication, encryption and least-privilege access in place **and shown**").
 
@@ -10,7 +10,7 @@ This document is evidence for the report's *Security* and *Testing* sections and
 
 | Check | How | Result |
 |---|---|---|
-| Fresh clone works | `git clone` from GitHub → README §1 setup → `pytest` | ✅ 28/28 then; **36/36** after this review's new tests |
+| Fresh clone works | `git clone` from GitHub → README §1 setup → `pytest` | ✅ 28/28 then; **38/38** now (security, summary and coverage tests added) |
 | Login: sign out, wrong password, unknown email, short password, duplicate sign-up, invalid email | Browser automation on the login form | ✅ friendly messages, no crashes (see finding S1) |
 | Every tab × every year × every service combination | Browser automation + API fuzz test | ✅ no errors; no chart overflows its card; page never scrolls sideways |
 | No service selected | Untick all chips | ✅ "Select at least one service to see data." |

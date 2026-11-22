@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 880" width="1280" height="880" font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>NYC Taxi at Scale: architecture on Google Cloud</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5f6368"/>
+    </marker>
+    <style>
+      .t  { font-size: 14px; font-weight: 700; fill: #202124; }
+      .b  { font-size: 12px; fill: #3c4043; }
+      .l  { font-size: 11px; fill: #5f6368; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+      .lane { font-size: 13px; font-weight: 700; fill: #5f6368; letter-spacing: .3px; }
+      .flow { stroke: #5f6368; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+      .ctl  { stroke: #5f6368; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#a); }
+      .ext  { fill: #f1f3f4; stroke: #80868b; }
+      .data { fill: #e8f0fe; stroke: #1a73e8; }
+      .comp { fill: #e6f4ea; stroke: #188038; }
+      .sec  { fill: #fce8e6; stroke: #d93025; }
+      .ops  { fill: #f3e8fd; stroke: #8430ce; }
+      .web  { fill: #fef7e0; stroke: #e37400; }
+      rect.box { stroke-width: 1.5; rx: 10; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="880" fill="#ffffff"/>
+
+  <!-- outside Google Cloud -->
+  <text x="20" y="40" class="lane">PUBLIC INTERNET</text>
+
+  <!-- Google Cloud boundary -->
+  <rect x="205" y="15" width="1060" height="850" rx="16" fill="none" stroke="#1a73e8" stroke-width="2"/>
+  <text x="225" y="40" class="t" fill="#1a73e8">Google Cloud project · region us-central1 · everything below created by Terraform</text>
+
+  <!-- lanes -->
+  <rect x="215" y="52" width="1040" height="184" rx="10" fill="#fafbfc" stroke="#e8eaed"/>
+  <text x="225" y="72" class="lane">① BATCH PIPELINE (BIG DATA)</text>
+  <rect x="215" y="248" width="1040" height="300" rx="10" fill="#fafbfc" stroke="#e8eaed"/>
+  <text x="225" y="270" class="lane">② SERVING: WEB APP AND API</text>
+  <rect x="215" y="560" width="1040" height="295" rx="10" fill="#fafbfc" stroke="#e8eaed"/>
+  <text x="225" y="582" class="lane">③ OPERATIONS</text>
+
+  <!-- ================= lane A ================= -->
+  <rect class="box ext" x="20" y="110" width="160" height="80"/>
+  <text x="32" y="132" class="t">NYC TLC open data</text>
+  <text x="32" y="152" class="b">monthly Parquet files</text>
+  <text x="32" y="170" class="b">278 files · 45 GB</text>
+
+  <rect class="box data" x="240" y="110" width="180" height="80"/>
+  <text x="252" y="132" class="t">Cloud Storage</text>
+  <text x="252" y="152" class="b">raw/ · as published</text>
+  <text x="252" y="170" class="b">CMEK-encrypted bucket</text>
+
+  <rect x="450" y="86" width="352" height="138" rx="10" fill="none" stroke="#188038" stroke-dasharray="5 4"/>
+  <text x="462" y="102" class="l" style="font-weight:600">VPC subnet · no public IPs · Private Google Access</text>
+  <rect class="box comp" x="470" y="112" width="312" height="100"/>
+  <text x="482" y="134" class="t">Dataproc · ephemeral cluster</text>
+  <text x="482" y="154" class="b">PySpark: clean → aggregate (10 tables)</text>
+  <text x="482" y="172" class="b">1 main + 3 workers · 8 vCPU</text>
+  <text x="482" y="190" class="b">created for each run, deleted after</text>
+
+  <rect class="box data" x="830" y="110" width="200" height="80"/>
+  <text x="842" y="132" class="t">Cloud Storage</text>
+  <text x="842" y="152" class="b">curated/ · Parquet by month</text>
+  <text x="842" y="170" class="b">results/ · 10 CSV tables</text>
+
+  <rect class="box sec" x="1080" y="110" width="165" height="80"/>
+  <text x="1092" y="132" class="t">Cloud KMS</text>
+  <text x="1092" y="152" class="b">customer-managed key</text>
+  <text x="1092" y="170" class="b">90-day rotation</text>
+
+  <path class="flow" d="M180 150 H238"/>
+  <text x="185" y="143" class="l">download</text>
+  <path class="flow" d="M420 150 H468"/>
+  <text x="428" y="143" class="l">read</text>
+  <path class="flow" d="M782 150 H828"/>
+  <text x="786" y="143" class="l">write</text>
+  <path class="ctl" d="M1080 150 H1032"/>
+  <text x="1040" y="143" class="l">CMEK</text>
+
+  <!-- ================= lane B ================= -->
+  <rect class="box ext" x="20" y="330" width="160" height="90"/>
+  <text x="32" y="352" class="t">Users</text>
+  <text x="32" y="372" class="b">web browser</text>
+  <text x="32" y="390" class="b">(desktop or phone)</text>
+
+  <rect class="box web" x="240" y="300" width="210" height="80"/>
+  <text x="252" y="322" class="t">Firebase Hosting (CDN)</text>
+  <text x="252" y="342" class="b">static site: HTML, JS, CSS</text>
+  <text x="252" y="360" class="b">HTTPS only · HSTS · CSP</text>
+
+  <rect class="box sec" x="240" y="440" width="210" height="80"/>
+  <text x="252" y="462" class="t">Firebase Auth</text>
+  <text x="252" y="482" class="b">(Identity Platform)</text>
+  <text x="252" y="500" class="b">sign-in → signed ID token</text>
+
+  <rect class="box comp" x="540" y="295" width="250" height="100"/>
+  <text x="552" y="317" class="t">Cloud Run · FastAPI API</text>
+  <text x="552" y="337" class="b">checks the ID token on every call</text>
+  <text x="552" y="355" class="b">auto-scales 0 → 10 instances</text>
+  <text x="552" y="373" class="b">runs as sa-api (read-only)</text>
+
+  <rect class="box ops" x="540" y="445" width="250" height="70"/>
+  <text x="552" y="467" class="t">Artifact Registry</text>
+  <text x="552" y="487" class="b">API container images</text>
+
+  <rect class="box data" x="860" y="295" width="200" height="100"/>
+  <text x="872" y="317" class="t">BigQuery</text>
+  <text x="872" y="337" class="b">dataset tlc · CMEK</text>
+  <text x="872" y="355" class="b">10 result tables</text>
+  <text x="872" y="373" class="b">read by the API only</text>
+
+  <path class="flow" d="M180 355 L238 342"/>
+  <text x="188" y="336" class="l">HTTPS</text>
+  <path class="flow" d="M180 402 L238 470"/>
+  <text x="184" y="474" class="l">sign in</text>
+  <path class="flow" d="M450 340 H538"/>
+  <text x="458" y="332" class="l">/api/** rewrite</text>
+  <path class="flow" d="M450 478 L538 382"/>
+  <text x="478" y="472" class="l">ID token</text>
+  <path class="flow" d="M790 345 H858"/>
+  <text x="798" y="337" class="l">SQL</text>
+  <path class="ctl" d="M665 445 V397"/>
+  <text x="672" y="426" class="l">image</text>
+  <path class="flow" d="M945 190 V293"/>
+  <text x="952" y="246" class="l">bq load</text>
+  <path class="ctl" d="M1162 190 V345 H1062"/>
+  <text x="1080" y="337" class="l">CMEK</text>
+
+  <!-- ================= lane C ================= -->
+  <rect class="box ext" x="20" y="650" width="160" height="90"/>
+  <text x="32" y="672" class="t">GitHub</text>
+  <text x="32" y="692" class="b">repository + Actions</text>
+  <text x="32" y="710" class="b">ci · deploy · pipeline</text>
+
+  <rect class="box ops" x="240" y="605" width="270" height="170"/>
+  <text x="252" y="627" class="t">Automation (no keys)</text>
+  <text x="252" y="647" class="b">Workload Identity Federation,</text>
+  <text x="252" y="665" class="b">main branch of this repo only</text>
+  <text x="252" y="687" class="b">deploy: terraform apply → image</text>
+  <text x="252" y="705" class="b">→ Cloud Run → Hosting → smoke test</text>
+  <text x="252" y="727" class="b">pipeline: Dataproc workflow</text>
+  <text x="252" y="745" class="b">→ bq load → validation checks</text>
+
+  <rect class="box ops" x="540" y="605" width="260" height="170"/>
+  <text x="552" y="627" class="t">Cloud Monitoring + Logging</text>
+  <text x="552" y="647" class="b">dashboard: requests, p95 latency,</text>
+  <text x="552" y="665" class="b">instance count, errors</text>
+  <text x="552" y="687" class="b">5 alert policies + uptime check</text>
+  <text x="552" y="705" class="b">budget alert (50/90/100% of $20)</text>
+  <text x="552" y="727" class="b">→ email to the team</text>
+
+  <rect class="box sec" x="830" y="605" width="230" height="170"/>
+  <text x="842" y="627" class="t">IAM · least privilege</text>
+  <text x="842" y="647" class="b">sa-dataproc: our bucket +</text>
+  <text x="842" y="665" class="b">  dataset only</text>
+  <text x="842" y="687" class="b">sa-api: read results only,</text>
+  <text x="842" y="705" class="b">  no bucket access</text>
+  <text x="842" y="727" class="b">sa-deployer: deploy the API</text>
+  <text x="842" y="749" class="b">no service-account keys</text>
+
+  <rect x="1085" y="605" width="160" height="170" rx="10" fill="#ffffff" stroke="#dadce0"/>
+  <text x="1097" y="627" class="t">Legend</text>
+  <path d="M1097 650 H1137" stroke="#5f6368" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="1145" y="654" class="b">requests,</text>
+  <text x="1145" y="670" class="b">data</text>
+  <path d="M1097 695 H1137" stroke="#5f6368" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="1145" y="699" class="b">control,</text>
+  <text x="1145" y="715" class="b">encryption</text>
+  <rect x="1097" y="732" width="40" height="22" rx="4" fill="none" stroke="#188038" stroke-dasharray="5 4"/>
+  <text x="1145" y="747" class="b">network</text>
+
+  <path class="flow" d="M180 695 H238"/>
+  <text x="186" y="688" class="l">OIDC</text>
+  <path class="ctl" d="M470 605 V570 H610 V517"/>
+  <text x="520" y="564" class="l">deploys</text>
+  <path class="ctl" d="M790 380 H815 V592 H670 V603"/>
+  <text x="722" y="588" class="l">metrics, logs</text>
+</svg>

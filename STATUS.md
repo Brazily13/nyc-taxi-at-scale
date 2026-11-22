@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-22 05:30 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-22 12:20 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** ✅ **All data is in and processed.** 278 monthly files (Yellow + Green 2019-01 → 2026-09, Uber/Lyft 2019-02 → 2026-09) = **2,023,634,064 rows** processed locally in 13 min; validation 7 pass / 0 fail. Dashboard checked: Uber/Lyft now shows through COVID (2020: 143M trips, April 2020 −80%), market share starts Feb 2019, partial years are labelled. Local app running at http://localhost:8000 (test account in the emulator only). **Next:** report draft (sections 1–5), teammate walkthroughs, then cloud day (see *Next steps*). Nothing is running in the background.
+> **Where we stopped exactly:** ✅ **Report draft written:** [report/REPORT.md](report/REPORT.md) with the architecture diagram ([report/architecture.svg](report/architecture.svg)). Everything that can be written locally is final, including a QA section that lists **all 43 issues** with the time each was found and fixed. Cloud-only parts are marked **[TODO cloud day]** (16 places), and team names/IDs are placeholders. ⚠️ The draft is about 20 pages because of the detailed QA write-ups (§9.7); the limit is 8–12, so decide whether §9.7 moves to an appendix. **Next:** names/IDs, teammate walkthroughs, then cloud day. Local app at http://localhost:8000 (test account in the emulator only).
 
 ## Done ✅
 
@@ -17,6 +17,7 @@
 | Real-data check | Jan 2024 (3.02M rows): Spark counts = Parquet metadata counts exactly; sanity checks pass | `report/raw_counts_local.csv` |
 | API | FastAPI, CSV locally / BigQuery on GCP, Firebase token required (401 without) | `api/` |
 | Web app | Login + 7 dashboard tabs; KPIs and chart titles follow the year + service filters; works locally with the Firebase Auth emulator | `web/public/`, `scripts/dev.sh` |
+| Report draft | All sections written; architecture diagram; QA section with every issue, found/fixed times and how each was verified; 16 cloud-day placeholders | [report/REPORT.md](report/REPORT.md) |
 | Load test | Local, 50 users × 1 min: 2,436 requests, 0 failures, p95 13 ms | `report/loadtest/` |
 | IaC | Terraform for all GCP resources (KMS, GCS, BigQuery, VPC, IAM, WIF, Cloud Run, Firebase, monitoring, alerts, budget); `terraform validate` passes | `infra/terraform/` |
 | CI/CD | `ci.yml` green on GitHub; `deploy.yml` + `pipeline.yml` ready (skip until GCP vars exist) | GitHub Actions |
@@ -58,7 +59,7 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 
 1. Commit + push; confirm CI green ✅
 2. **QA (teammates):** run the app locally, try every tab and filter, try logging in with wrong passwords, report bugs
-3. Report draft: sections 1–5 (problem, architecture diagram, service/deployment model, pipeline + validation, security)
+3. ✅ Report draft written. Still to do: team names + IDs, decide on §9.7 length (appendix?), export to PDF/Word
 4. **Cloud day:** create GCP account → bootstrap → `terraform apply` → upload data → run pipeline workflow → deploy workflow → live URL → cloud load test + alert email → screenshots → Pricing Calculator
 5. Report final + 2 timed demo rehearsals
 
@@ -79,19 +80,21 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-22 | GitHub repo created and pushed; first CI run green; `gh` installed |
 | 2026-11-22 | Yellow + Green data downloaded; Uber/Lyft download in progress |
 | 2026-11-22 01:38 | All 219 monthly files downloaded (21 GB); first full Spark run failed in 3 s: `fhvhv_tripdata_2026-07.parquet` was truncated by a dropped connection |
-| 2026-11-22 01:45 | Fixed `ingest/download_tlc.sh` (retries until the Parquet `PAR1` footer is present); checked all 219 files (only that one bad); re-downloaded it; full Spark run restarted |
+| 2026-11-22 01:42 | Fixed `ingest/download_tlc.sh` (retries until the Parquet `PAR1` footer is present); checked all 219 files (only that one bad); re-downloaded it; full Spark run restarted |
 | 2026-11-22 01:50 | Full run done: 1.03B rows in 474 s; all validation checks pass; findings recorded |
-| 2026-11-22 02:00 | Dashboard fixes: Uber colour readable in dark mode; market share starts at first month with all services; front-end files always revalidated (no stale JS after deploys) |
-| 2026-11-22 02:05 | QA pass: fresh clone, login flows, all tabs/years/filters, phone layout; found fare-per-mile outliers (fixed: ratio of sums), chart overflow, cramped header |
+| 2026-11-22 01:51 | Dashboard fixes: Uber colour readable in dark mode; market share starts at first month with all services; front-end files always revalidated (no stale JS after deploys) |
+| 2026-11-22 02:11 | QA pass: fresh clone, login flows, all tabs/years/filters, phone layout; found fare-per-mile outliers (fixed: ratio of sums), chart overflow, cramped header |
 | 2026-11-22 02:15 | UI redesign: new login page (NYC night theme, checker-cab band, animated taxi) and dashboard layout |
 | 2026-11-22 02:20 | User report "all years show the same data": KPIs were all-time totals. Fixed with `/api/summary`; year shaded on timelines; titles show scope |
-| 2026-11-22 02:30 | Security review: 10 findings fixed (account enumeration, Starlette CVEs, deploy IAM, WIF main-only, SRI, …); 8 new security tests |
+| 2026-11-22 02:30 | Security review: 10 findings fixed (account enumeration, Starlette CVEs, deploy IAM, WIF main-only, SRI, …); 7 new security tests |
 | 2026-11-22 02:35 | User spotted Uber/Lyft empty during COVID: data scope was 2024+ only. Started download of 2019-02 → 2023-12; app now says "no data for … (available …)"; Plotly self-hosted (SRI attempt blocked a truncated hash, which confirmed enforcement) |
-| 2026-11-22 02:50 | CI install switched to uv (8.5 min → ~1 min); Uber/Lyft download parallelised (1.5 → 2.3 MB/s); data limitation noted: NYC publishes Uber/Lyft (HVFHV) records only from Feb 2019 |
+| 2026-11-22 02:45 | CI install switched to uv (8.5 min → ~1 min); Uber/Lyft download parallelised (1.5 → 2.3 MB/s); data limitation noted: NYC publishes Uber/Lyft (HVFHV) records only from Feb 2019 |
 | 2026-11-22 02:53 | Audit of all background tasks: every failed one was already re-run or replaced, except the auto-rebuild waiter, which would have waited forever (its own command line matched its process search). Replaced by `scripts/finish_data_and_rebuild.sh` (retries failed downloads, verifies files, rebuilds) |
 | 2026-11-22 03:00 | Connection improved: 2.3 → 3.4 MB/s. Added 2 more streams (2020, 2022), but the total stayed at 3.4 MB/s (the connection is the limit). ETA about 05:00 |
 | 2026-11-22 05:10 | All 278 files downloaded and verified (44 GB). First rebuild crashed out of memory after 30 s: older Uber/Lyft files are a single 20M-row block and Spark sorted each one before writing. The pipeline script hid the failure (printed "done", exit 0) |
 | 2026-11-22 05:12 | Fixed: Spark streams each file straight to its month folder (no sort; also applies on Dataproc); pipeline script now stops with an error on a failed step. Rebuild re-run |
 | 2026-11-22 05:25 | Rebuild done: 2,023,634,064 rows from 278 files in 774 s; validation 7 pass / 0 fail (raw row counts match for all 278 months). 2024 KPIs identical to the earlier run, so the write change didn't alter results |
 | 2026-11-22 05:30 | Dashboard checked with all data: Uber/Lyft through COVID, share chart from Feb 2019; added "Partial year" notice (Uber/Lyft 2019, everything in 2026); tabs fit down to ~640 px and fade on phones; 38 tests pass. Login page now says 2B+ trips; plan's storage cost updated (105 GB: raw + curated) |
-| 2026-11-22 05:35 | Cloud-day config fixed before it bit: `config.env.example` still loaded Uber/Lyft 2024+ only and `run_pipeline.sh` defaulted to 2019–2025; both now 2019–2026. Results, validation and docs committed |
+| 2026-11-22 05:29 | Cloud-day config fixed before it bit: `config.env.example` still loaded Uber/Lyft 2024+ only and `run_pipeline.sh` defaulted to 2019–2025; both now 2019–2026. Results, validation and docs committed |
+| 2026-11-22 12:00 | Report draft started: architecture diagram (SVG) and sections 1–12; full issue timeline rebuilt from the build history |
+| 2026-11-22 12:15 | Final audit while writing the QA section: load-test figures reverted to 2,436 requests / p95 13 ms (the CSV used at 12:03 was written ~1 s before the run ended; the HTML report is final); five wrong log times corrected; QA review counts fixed (10 fixed + 1 accepted; 38 tests); re-tested login messages, `/openapi.json` (404) and server header (gone); `hashicorp/setup-terraform` v3 → v4 (last Node 20 warning) |

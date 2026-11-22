@@ -33,11 +33,11 @@ This is how the grade is calculated. For each criterion: what full marks needs, 
 | 4 Scalability | Auto-scaling or serverless, proven with a short load test (screenshots/graph) | Cloud Run autoscaling + Locust load test graph | ✅ local load test · ☐ Cloud Run scaling graph |
 | 5 Monitoring | Dashboard of key metrics + ≥ 1 working alert | Cloud Monitoring dashboard + 5 alert policies + budget alert (one fires during the load test) | ✅ dashboard + alerts in Terraform · ☐ alert fired |
 | 6 Automation | CI/CD **or** IaC | Terraform **and** GitHub Actions | ✅ Terraform valid, CI green · ☐ deploy run |
-| 7 Report | Architecture diagram, service model (IaaS/PaaS/SaaS/FaaS), deployment model with justification, monthly cost from the provider's pricing calculator | §3, §4, §10, §12 | ☐ not started |
+| 7 Report | Architecture diagram, service model (IaaS/PaaS/SaaS/FaaS), deployment model with justification, monthly cost from the provider's pricing calculator | §3, §4, §10, §12 | ✅ draft written ([report/REPORT.md](report/REPORT.md)) · ☐ cloud screenshots + calculator |
 
 ### Deliverables checklist
 
-- **A. Report (8–12 pages):** ☐ cover (title, names, IDs) ☐ problem + target users ☐ architecture diagram (front end, back end, services, network) ☐ service + deployment model with justification ☐ security, scaling and monitoring design **with evidence** ☐ monthly cost + how to reduce it ☐ challenges and lessons learned ☐ each member's contribution
+- **A. Report (8–12 pages)**, draft in [report/REPORT.md](report/REPORT.md): ◐ cover (names + IDs missing) ✅ problem + target users ✅ architecture diagram ([report/architecture.svg](report/architecture.svg)) ✅ service + deployment model with justification ◐ security, scaling and monitoring design (written; cloud evidence on cloud day) ◐ monthly cost + how to reduce it (estimate; Pricing Calculator on cloud day) ✅ challenges and lessons learned ◐ each member's contribution (to confirm) ✅ testing and QA, with all 43 issues and when each was fixed
 - **B. Live demo (10 min + 5 min Q&A):** ☐ app from public URL ☐ architecture + cloud console ☐ load test, monitoring dashboard and an alert ☐ pipeline/IaC in action ☐ every member answers at least one question
 - **C. Source code:** ✅ Git repository link (private for now) ✅ README explaining how to deploy
 
