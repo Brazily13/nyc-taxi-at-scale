@@ -28,6 +28,12 @@ def get_spark(app_name: str, master: str | None = None) -> SparkSession:
         # Some TLC files store timestamps in nanoseconds, which Spark 3.5 can't read
         # natively. Read them as longs and convert in normalize().
         .config("spark.sql.legacy.parquet.nanosAsLong", "true")
+        # Each input file holds exactly one (service, year, month), so a write task only
+        # ever has one output partition. Stream rows to that partition's file instead of
+        # letting Spark sort the whole task first: older Uber/Lyft files are a single
+        # 20M-row row group (one task), and sorting that ran out of memory.
+        .config("spark.sql.optimizer.plannedWrite.enabled", "false")
+        .config("spark.sql.maxConcurrentOutputFileWriters", "4")
         .getOrCreate()
     )
 

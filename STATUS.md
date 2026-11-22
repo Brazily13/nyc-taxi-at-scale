@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-22 02:55 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-22 05:12 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** ⏳ **Downloading Uber/Lyft 2019-02 → 2023-12** (41 of 92 Uber/Lyft months on disk at 03:00; 5 parallel streams at ~3.4 MB/s (27 Mbit/s, the connection's limit), ~24 GB left, **ETA about 05:00**; logs `report/logs/dl_fhvhv_*.log`). Then `scripts/finish_data_and_rebuild.sh` (already running, log `report/logs/finish_and_rebuild.log`) retries any missing/failed month, checks every file and reruns the full pipeline. **If the laptop slept or anything stopped, just run `scripts/finish_data_and_rebuild.sh` again**: it is safe to re-run and skips finished files: until now Uber/Lyft only had 2024+, so COVID-era Uber showed nothing. When it finishes: check all files (`PAR1` footer), run `scripts/run_local_pipeline.sh 2019-2026 yellow,green,fhvhv`, restart `scripts/dev.sh`, check the Overview market-share chart now starts 2019-02, commit `data/results/`. Meanwhile done: QA + security review ([report](report/QA_SECURITY_REVIEW.md)), UI redesign, filter-aware KPIs, "no data" notices, self-hosted Plotly; 38 tests pass.
+> **Where we stopped exactly:** ⏳ **Full Spark rebuild running on all 278 monthly files (~2.02 billion rows)**, log `report/logs/finish_and_rebuild.log`. All downloads finished at 05:10 and every file passed the `PAR1` check (Yellow 93 + Green 93 + Uber/Lyft 92 months = 44 GB). The first rebuild crashed out of memory (older Uber/Lyft files are one 20M-row block, and Spark sorted each block before writing); fixed in `jobs/tlc_common.py` (stream rows to their month's folder, no sort) and `scripts/run_local_pipeline.sh` now stops with an error instead of reporting "done" on a failed step. **If anything stopped, run `scripts/finish_data_and_rebuild.sh` again** (safe to re-run). When it finishes: check `report/validation_local.txt` (expect raw_counts PASS for 278 months), restart `scripts/dev.sh`, check Uber/Lyft through COVID on the dashboard, commit `data/results/`. Meanwhile done: QA + security review ([report](report/QA_SECURITY_REVIEW.md)), UI redesign, filter-aware KPIs, "no data" notices, self-hosted Plotly; 38 tests pass.
 
 ## Done ✅
 
@@ -22,12 +22,11 @@
 | CI/CD | `ci.yml` green on GitHub; `deploy.yml` + `pipeline.yml` ready (skip until GCP vars exist) | GitHub Actions |
 | GitHub | Repo [Brazily13/nyc-taxi-at-scale](https://github.com/Brazily13/nyc-taxi-at-scale) (**private**); `gh` CLI installed and logged in | `gh repo view` |
 | Full local run | 1,026,191,174 rows from 219 monthly files processed in **474 s** on a laptop (clean 338 s, aggregate 136 s); 978,888,410 valid (4.61% rejected); validation 7 pass / 0 fail / 1 warning (green-taxi months with >5% rejects, to explain in the report) | `report/validation_local.txt`, `data/results/` |
-| Data | Yellow + Green 2019-01 → 2026-09 (93 months each) + Uber/Lyft 2024-01 → 2026-09 (33 months), 21 GB; Oct–Dec 2026 not published yet | `data/raw/` (not in git) |
+| Data | **All of it:** Yellow + Green 2019-01 → 2026-09 (93 months each) + Uber/Lyft 2019-02 → 2026-09 (92 months; NYC publishes them from Feb 2019) = 278 files, 44 GB, every file checked complete; Oct–Dec 2026 not published yet | `data/raw/` (not in git) |
 
 ## In progress ⏳
 
-- Uber/Lyft download 2019-02 → 2023-12 (3 parallel streams; logs in `report/logs/dl_fhvhv_*.log`)
-- `scripts/finish_data_and_rebuild.sh`: waits for the downloads, retries failures, verifies files, reruns the pipeline
+- Full Spark rebuild on all 278 files (`scripts/finish_data_and_rebuild.sh`, log `report/logs/finish_and_rebuild.log`)
 
 ## Not committed yet 📝
 
@@ -90,3 +89,5 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-22 02:50 | CI install switched to uv (8.5 min → ~1 min); Uber/Lyft download parallelised (1.5 → 2.3 MB/s); data limitation noted: NYC publishes Uber/Lyft (HVFHV) records only from Feb 2019 |
 | 2026-11-22 02:53 | Audit of all background tasks: every failed one was already re-run or replaced, except the auto-rebuild waiter, which would have waited forever (its own command line matched its process search). Replaced by `scripts/finish_data_and_rebuild.sh` (retries failed downloads, verifies files, rebuilds) |
 | 2026-11-22 03:00 | Connection improved: 2.3 → 3.4 MB/s. Added 2 more streams (2020, 2022), but the total stayed at 3.4 MB/s (the connection is the limit). ETA about 05:00 |
+| 2026-11-22 05:10 | All 278 files downloaded and verified (44 GB). First rebuild crashed out of memory after 30 s: older Uber/Lyft files are a single 20M-row block and Spark sorted each one before writing. The pipeline script hid the failure (printed "done", exit 0) |
+| 2026-11-22 05:12 | Fixed: Spark streams each file straight to its month folder (no sort; also applies on Dataproc); pipeline script now stops with an error on a failed step. Rebuild re-run |

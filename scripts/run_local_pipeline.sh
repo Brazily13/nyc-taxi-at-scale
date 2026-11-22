@@ -13,11 +13,20 @@ PY=.venv/bin/python
 mkdir -p report/logs
 
 S=$(date +%s)
-$PY jobs/clean.py --raw data/raw --out data --years "$YEARS" --services "$SERVICES" --master "local[*]" \
-  2>&1 | tee report/logs/local_clean.log | grep -E "^\[clean\]|Error|Exception" || true
+# A failed step stops the script (non-zero exit) instead of carrying on with stale results.
+step() {  # step <name> <log> <command...>
+  local name=$1 log=$2; shift 2
+  if ! "$@" > "$log" 2>&1; then
+    echo "!! $name FAILED, see $log:"; grep -E "Error|Exception" "$log" | grep -v "^\s*at " | head -5
+    exit 1
+  fi
+  grep -E "^\[$name\]" "$log" || true
+}
+step clean report/logs/local_clean.log \
+  $PY jobs/clean.py --raw data/raw --out data --years "$YEARS" --services "$SERVICES" --master "local[*]"
 M=$(date +%s)
-$PY jobs/aggregate.py --curated data/curated/trips --zones data/raw/taxi_zone_lookup.csv --out data \
-  --master "local[*]" 2>&1 | tee report/logs/local_aggregate.log | grep -E "^\[aggregate\] done|Error|Exception" || true
+step aggregate report/logs/local_aggregate.log \
+  $PY jobs/aggregate.py --curated data/curated/trips --zones data/raw/taxi_zone_lookup.csv --out data --master "local[*]"
 E=$(date +%s)
 echo "local timings: clean $((M - S))s, aggregate $((E - M))s" | tee report/logs/local_timing.txt
 
