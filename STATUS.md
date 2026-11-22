@@ -82,9 +82,9 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-22 01:45 | Fixed `ingest/download_tlc.sh` (retries until the Parquet `PAR1` footer is present); checked all 219 files (only that one bad); re-downloaded it; full Spark run restarted |
 | 2026-11-22 01:50 | Full run done: 1.03B rows in 474 s; all validation checks pass; findings recorded |
 | 2026-11-22 02:00 | Dashboard fixes: Uber colour readable in dark mode; market share starts at first month with all services; front-end files always revalidated (no stale JS after deploys) |
-| 2026-11-22 02:30 | QA pass: fresh clone, login flows, all tabs/years/filters, phone layout; found fare-per-mile outliers (fixed: ratio of sums), chart overflow, cramped header |
-| 2026-11-22 03:00 | UI redesign: new login page (NYC night theme, checker-cab band, animated taxi) and dashboard layout |
-| 2026-11-22 03:15 | User report "all years show the same data": KPIs were all-time totals. Fixed with `/api/summary`; year shaded on timelines; titles show scope |
-| 2026-11-22 03:30 | Security review: 10 findings fixed (account enumeration, Starlette CVEs, deploy IAM, WIF main-only, SRI, …); 8 new security tests |
-| 2026-11-22 03:45 | User spotted Uber/Lyft empty during COVID: data scope was 2024+ only. Started download of 2019-02 → 2023-12; app now says "no data for … (available …)"; Plotly self-hosted (SRI attempt blocked a truncated hash, which confirmed enforcement) |
+| 2026-11-22 02:05 | QA pass: fresh clone, login flows, all tabs/years/filters, phone layout; found fare-per-mile outliers (fixed: ratio of sums), chart overflow, cramped header |
+| 2026-11-22 02:15 | UI redesign: new login page (NYC night theme, checker-cab band, animated taxi) and dashboard layout |
+| 2026-11-22 02:20 | User report "all years show the same data": KPIs were all-time totals. Fixed with `/api/summary`; year shaded on timelines; titles show scope |
+| 2026-11-22 02:30 | Security review: 10 findings fixed (account enumeration, Starlette CVEs, deploy IAM, WIF main-only, SRI, …); 8 new security tests |
+| 2026-11-22 02:35 | User spotted Uber/Lyft empty during COVID: data scope was 2024+ only. Started download of 2019-02 → 2023-12; app now says "no data for … (available …)"; Plotly self-hosted (SRI attempt blocked a truncated hash, which confirmed enforcement) |
 | 2026-11-22 02:50 | CI install switched to uv (8.5 min → ~1 min); Uber/Lyft download parallelised (1.5 → 2.3 MB/s); data limitation noted: NYC publishes Uber/Lyft (HVFHV) records only from Feb 2019 |
