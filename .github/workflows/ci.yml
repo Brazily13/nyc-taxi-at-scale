@@ -16,13 +16,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
-      - run: pip install -r requirements-dev.txt
+      # uv resolves + installs in seconds (pip's resolver took ~7.5 min here)
+      - name: Install dependencies (uv)
+        run: |
+          python -m pip install --quiet uv
+          uv pip install --system -r requirements-dev.txt
       - run: pytest -q
 
   terraform:
