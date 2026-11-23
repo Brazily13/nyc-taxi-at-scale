@@ -1,8 +1,8 @@
 # Project status
 
-**Last updated:** 2026-11-23 14:55 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-23 14:57 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** ⏳ **Cloud day started: the Google Cloud free-trial sign-up is not finished yet.** The new billing account exists and is marked *Free trial account*, but it has **no payment method** ("Set a primary payment method", status *Needs attention*) and **no $300 credit** under Billing → Credits; no project exists yet. **Next:** the project lead adds a card on that billing account's *How you pay* page (**Fix** button), then we confirm the $300 credit appears under Billing → Credits, then bootstrap. Reports are drafted ([report/REPORT.md](report/REPORT.md), [report/QA_REPORT.md](report/QA_REPORT.md)); team names/IDs and the **[TODO cloud day]** parts are still placeholders. The local app is stopped (start it with `scripts/dev.sh`).
+> **Where we stopped exactly:** ⏳ **Cloud day started: the Google Cloud free-trial sign-up is not finished yet.** The new billing account exists and is marked *Free trial account*, and a card is now saved as its primary payment method, but it is **still flagged *Needs attention*** ("past due or does not have valid payment information") and has **no $300 credit** under Billing → Credits; no project exists yet. **Next:** wait ~15 min and recheck; check Google Payments for a card-verification step; if still no credit, contact Cloud Billing support (free) or start the trial on a Google account that has never had one. Then bootstrap. Reports are drafted ([report/REPORT.md](report/REPORT.md), [report/QA_REPORT.md](report/QA_REPORT.md)); team names/IDs and the **[TODO cloud day]** parts are still placeholders. The local app is stopped (start it with `scripts/dev.sh`).
 
 ## Done ✅
 
@@ -61,7 +61,7 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 1. Commit + push; confirm CI green ✅
 2. **QA (teammates):** run the app locally, try every tab and filter, try logging in with wrong passwords, report bugs
 3. ✅ Report draft + separate QA report written. Still to do: team names + IDs, export both to PDF/Word
-4. **Cloud day:** create GCP account (⏳ sign-up started 23 Nov; payment method still missing, no credit yet) → bootstrap → `terraform apply` → upload data → run pipeline workflow → deploy workflow → live URL → cloud load test + alert email → screenshots → Pricing Calculator
+4. **Cloud day:** create GCP account (⏳ sign-up started 23 Nov; card added, but account still *Needs attention* and no credit yet) → bootstrap → `terraform apply` → upload data → run pipeline workflow → deploy workflow → live URL → cloud load test + alert email → screenshots → Pricing Calculator
 5. Report final + 2 timed demo rehearsals
 
 ## Before submission checklist
@@ -101,3 +101,4 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-22 12:15 | Final audit while writing the QA section: load-test figures reverted to 2,436 requests / p95 13 ms (the CSV used at 12:03 was written ~1 s before the run ended; the HTML report is final); five wrong log times corrected; QA review counts fixed (10 fixed + 1 accepted; 38 tests); re-tested login messages, `/openapi.json` (404) and server header (gone); `hashicorp/setup-terraform` v3 → v4 (last Node 20 warning) |
 | 2026-11-22 13:12 | QA moved out of the main report into its own [QA report](report/QA_REPORT.md); main report §9 is now a one-table summary, bringing it to ~9–10 pages |
 | 2026-11-23 14:55 | Cloud day started. Checked the console after the free-trial sign-up: the new billing account is a *Free trial account* but has no payment method and no $300 credit, so the sign-up didn't finish. Next: add a card via the **Fix** button, then confirm the credit. (The local dev server left running since 05:25 on 22 Nov was stopped.) |
+| 2026-11-23 14:57 | Card added on the billing account (shows as primary). Rechecked: status still *Needs attention*, payment-issue banner still shown, no welcome credit yet. Waiting for Google to update before deciding on support or another account |
