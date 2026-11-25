@@ -1,17 +1,20 @@
 # NYC Taxi at Scale
 
-**Big-data analytics on Google Cloud: Spark on Dataproc → BigQuery → a secure, auto-scaling web dashboard.**
+**Big-data analytics on AWS: Spark on AWS Glue → Athena → a secure, auto-scaling web dashboard.**
 
-PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green taxis, Uber/Lyft; about two billion rows, 2019 to today) on an ephemeral Dataproc cluster. The pipeline validates every row and loads the results into BigQuery. A login-protected dashboard serves them through a FastAPI backend on Cloud Run (serverless, auto-scaling) and a static front end on Firebase Hosting (CDN). Terraform defines all the infrastructure; GitHub Actions tests and deploys it; Cloud Monitoring watches it.
+PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green taxis, Uber/Lyft; about two billion rows, 2019 to today) as serverless AWS Glue jobs. The pipeline validates every row and publishes the results as Athena tables. A login-protected dashboard serves them through a FastAPI backend on AWS Lambda behind API Gateway (serverless, auto-scaling) and a static front end on CloudFront (CDN). Amazon Cognito handles login. Terraform defines all the infrastructure; GitHub Actions tests and deploys it; CloudWatch watches it.
+
+> The project was first built for Google Cloud. Google denied the free-trial sign-up, so on 25 Nov 2026 it moved to an AWS account on the **free plan** ($100 credits, home Region **eu-north-1**). That plan blocks Amazon EMR (so Spark runs on Glue) and IAM OIDC providers (so CI uses one least-privilege IAM user key). Details in [STATUS.md](STATUS.md).
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the requirements and rubric mapping, the report outline and the demo script, and **[STATUS.md](STATUS.md) for current progress and exactly where we stopped**.
 
 ```
-TLC open data ─► Cloud Storage (raw, CMEK) ─► Dataproc / PySpark ─► Cloud Storage (curated, results)
-                                                                         │ bq load
-Browser ─HTTPS─► Firebase Hosting (CDN) ─/api/**─► Cloud Run (FastAPI) ─► BigQuery (CMEK)
-   └─ login ─► Firebase Auth ── ID token verified on every API call
-Cloud Monitoring: dashboard + alerts      GitHub Actions + Terraform: CI/CD + IaC
+TLC open data ─(ingest workflow)─► S3 raw/ (KMS) ─► AWS Glue / PySpark ─► S3 curated/, results/
+                                                                              │ tools/load_athena.py
+Browser ─HTTPS─► CloudFront ─► S3 site (private, OAC)                         ▼
+   │                 └─/api/*─► API Gateway (Cognito JWT check) ─► Lambda (FastAPI) ─► Athena + Glue Data Catalog
+   └─ login ─► Amazon Cognito ── ID token checked again on every API call
+CloudWatch dashboard + alarms ─► SNS ─► email      GitHub Actions + Terraform: CI/CD + IaC      AWS Budgets $20
 ```
 
 ## Repository layout
@@ -19,26 +22,26 @@ Cloud Monitoring: dashboard + alerts      GitHub Actions + Terraform: CI/CD + Ia
 | Path | What |
 |---|---|
 | `jobs/` | PySpark jobs: `clean.py` (schema normalization + data-quality tagging), `aggregate.py` (10 result tables), Spark-vs-MapReduce (`mr_compare.py`, `mapreduce/`) |
-| `api/` | FastAPI backend + `Dockerfile` (Cloud Run) |
-| `web/` | Static front end (`public/`), Firebase Hosting config, Auth emulator |
-| `infra/terraform/` | All GCP infrastructure: KMS, bucket, BigQuery, VPC, IAM, Workload Identity Federation, Cloud Run, Firebase, monitoring, alerts, budget |
-| `infra/*.sh` | Dataproc pipeline, scaling experiment, MapReduce comparison |
-| `.github/workflows/` | `ci.yml` (tests, Terraform validate, image build), `deploy.yml` (Cloud Run + Hosting + smoke test), `pipeline.yml` (Dataproc → BigQuery) |
-| `validation/` | Independent raw counts, result checks, BigQuery cross-check SQL |
+| `api/` | FastAPI backend; `lambda_handler.py` runs it on AWS Lambda (Mangum) |
+| `web/public/` | Static front end; `auth.js` signs in with Amazon Cognito (no SDK) |
+| `infra/terraform/` | All AWS infrastructure: KMS, S3, Glue jobs, Athena, Cognito, Lambda, API Gateway, CloudFront, IAM, CloudWatch, SNS, EventBridge, Budgets |
+| `infra/*.sh` | AWS bootstrap, Glue pipeline, scaling experiment, MapReduce comparison (local) |
+| `.github/workflows/` | `ci.yml` (tests, Terraform validate, Lambda package), `deploy.yml` (Lambda + S3/CloudFront + smoke test), `pipeline.yml` (Glue → Athena → validation), `ingest.yml` (TLC → S3) |
+| `validation/` | Independent raw counts, result checks, Athena cross-check SQL |
 | `loadtest/` | Locust load test |
-| `tests/` | 28 pytest tests (Spark pipeline + API) |
+| `tests/` | 48 pytest tests (Spark pipeline, API, Cognito token checks, Athena backend, Lambda handler) |
+| `scripts/` | Local app (`dev.sh`), local pipeline, load test, Lambda package build |
 | `data/results/` | Result CSVs from the latest run (small; committed) |
 
 ---
 
 ## 1. Run everything locally
 
-**Prerequisites:** Python 3.11 (via [uv](https://docs.astral.sh/uv/)), Java 17, Node 20+.
+**Prerequisites:** Python 3.11 (via [uv](https://docs.astral.sh/uv/)), Java 17. For AWS: the [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 
 ```bash
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements-dev.txt
-(cd web && npm install)
 ```
 
 Java 17: if `java -version` fails, unpack a [Temurin 17](https://adoptium.net/) JDK into `.tools/`. The scripts and tests find it there automatically.
@@ -64,7 +67,7 @@ scripts/run_local_pipeline.sh            # → data/results/*.csv + validation r
 scripts/dev.sh                           # http://localhost:8000  (click "Create account")
 ```
 
-Locally, accounts live in the Firebase Auth **emulator**: no Google account needed. Emulator UI: http://localhost:4000.
+Locally, accounts live in a **Cognito stand-in** ([moto](https://github.com/getmoto/moto)) on port 9229: no AWS account needed. New accounts ask for the emailed 6-digit code; the stand-in sends no email and accepts any code. To keep your own login across restarts, put `email password` lines in `.dev-users` (git-ignored); `dev.sh` adds them on every start. Stop the app with Ctrl-C.
 
 **1d. Load test** (with `scripts/dev.sh` running in another terminal):
 
@@ -74,69 +77,66 @@ scripts/loadtest.sh http://127.0.0.1:8000 100 2   # → report/loadtest/*.html
 
 ---
 
-## 2. Deploy to Google Cloud
+## 2. Deploy to AWS
 
-### One-time bootstrap (about 15 min, the only manual steps)
+### One-time setup (about 20 min, the only manual steps)
 
-1. Create a GCP project (free trial) and link billing.
-2. Install the [gcloud CLI](https://cloud.google.com/sdk/docs/install), then run:
+1. Sign in to the AWS account and give the CLI credentials for it (for example `aws login`). Check the project's home Region in AWS Settings → Project → Additional info (here: `eu-north-1`).
+2. Create the Terraform state bucket and lock table:
    ```bash
-   gcloud auth login && gcloud auth application-default login
-   gcloud config set project PROJECT_ID
-   gcloud storage buckets create gs://PROJECT_ID-tfstate --location=us-central1
+   infra/bootstrap_aws.sh                 # writes infra/terraform/backend.hcl (git-ignored)
    ```
 3. Run Terraform:
    ```bash
    cd infra/terraform
-   cp prod.tfvars.example prod.tfvars       # fill in project, bucket, email, GitHub repo
-   ../../.tools/bin/terraform init -backend-config="bucket=PROJECT_ID-tfstate"   # or plain `terraform`
+   cp prod.tfvars.example prod.tfvars       # fill in the alert email and GitHub repo
+   ../../.tools/bin/terraform init -backend-config=backend.hcl     # or plain `terraform`
    ../../.tools/bin/terraform apply -var-file=prod.tfvars
    ../../.tools/bin/terraform output github_variables
    ```
-4. In GitHub: **Settings → Secrets and variables → Actions → Variables**, add every key printed by the last command. No secrets are needed: GitHub authenticates to GCP through Workload Identity Federation.
-5. Create `config.env` from `config.env.example` using the same values.
+4. Confirm the subscription email AWS sends to the alert address (alarms reach you only after that).
+5. Create the CI user's access key (the free plan blocks GitHub's keyless OIDC login, so CI uses this one least-privilege key; creating it with the CLI keeps it out of the Terraform state):
+   ```bash
+   aws iam create-access-key --user-name nyc-taxi-ci
+   ```
+   In GitHub, **Settings → Secrets and variables → Actions**: add `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` as **secrets**, and every key printed by `terraform output github_variables` as **variables**. Delete the key after the demo (`aws iam delete-access-key`).
+6. Create `config.env` from `config.env.example` using the same values (for running the scripts from your laptop).
 
 ### Load data and deploy (automated)
 
-```bash
-# raw data → Cloud Storage (best run in Cloud Shell: fast network, nothing passes through your laptop)
-source config.env
-for s in yellow green; do ingest/download_tlc.sh gs://$BUCKET/raw $s "$YELLOW_GREEN_YEARS"; done
-ingest/download_tlc.sh gs://$BUCKET/raw fhvhv "$FHVHV_YEARS"
-```
+- **Actions → "Ingest TLC data to S3" → Run workflow** downloads the TLC files straight into `s3://<data bucket>/raw/` (about 44 GB; months already there are skipped) and counts the raw rows.
+- **Actions → "Data pipeline (AWS Glue)" → Run workflow** runs the Spark jobs on Glue (clean, then aggregate), publishes the results as Athena tables and validates them.
+- **Push to `main`** (or Actions → Deploy → Run workflow) builds the Lambda package, deploys it, publishes the front end to S3 + CloudFront, then smoke-tests the live URL.
 
-- **GitHub → Actions → "Data pipeline (Dataproc)" → Run workflow** creates the cluster, runs Spark, deletes the cluster, loads BigQuery and validates the results.
-- **Push to `main`** (or Actions → Deploy → Run workflow) builds the image, deploys to Cloud Run and Firebase Hosting, then smoke-tests the live URL.
-
-The app is live at `https://PROJECT_ID-taxi.web.app`.
+The app is live at the `APP_URL` variable (`https://<id>.cloudfront.net`).
 
 ### Experiments (for the report)
 
 ```bash
-infra/scaling_experiment.sh 2023-2024 2   # Dataproc 4/6/8 vCPU → report/benchmarks.csv
-infra/run_mapreduce.sh yellow 2023        # Spark vs Hadoop MapReduce → report/mr_benchmarks.csv
-FIREBASE_API_KEY=<web api key> scripts/loadtest.sh https://PROJECT_ID-taxi.web.app 200 4
+infra/scaling_experiment.sh 2023-2024 2              # Glue 2/5/10 workers → report/benchmarks.csv
+infra/run_mapreduce.sh yellow 2023                   # Spark vs MapReduce (local) → report/mr_benchmarks.csv
+scripts/loadtest.sh https://<id>.cloudfront.net 200 4  # Lambda auto-scaling under load
 ```
 
 ---
 
 ## Security summary
 
-- **Authentication:** Firebase Auth / Identity Platform. Every `/api/*` route except `/api/health` verifies the user's ID token and returns **401** without one.
-- **In transit:** HTTPS only (managed TLS on Firebase Hosting and Cloud Run), HSTS, CSP, `X-Frame-Options: DENY`.
-- **At rest:** customer-managed Cloud KMS key (90-day rotation) on the bucket and the BigQuery dataset.
-- **Least privilege:** `sa-dataproc` (its bucket only), `sa-api` (read-only results dataset), `sa-deployer` (deploy + pipeline only); keyless CI via Workload Identity Federation limited to this repository; bucket public access prevention; Dataproc VMs without public IPs; SSH only through IAP. The container runs as a non-root user.
+- **Authentication:** Amazon Cognito (email + password, email-code verification, 8-character minimum). API Gateway checks the Cognito ID token before Lambda runs, and the API checks it again (signature, issuer, audience, expiry, token type). Every `/api/*` route except `/api/health` returns **401** without a valid token.
+- **In transit:** HTTPS only (CloudFront redirects HTTP; API Gateway and Cognito are HTTPS-only; S3 bucket policies deny non-HTTPS requests), HSTS, CSP, `X-Frame-Options: DENY`.
+- **At rest:** customer-managed AWS KMS key (yearly rotation) on the data bucket, Athena query results, Glue job output and logs, CloudWatch log groups and the SNS topic.
+- **Least privilege:** the Glue role reads raw data and writes curated/results only; the API's Lambda role can read only the result tables (not `raw/` or `curated/`); the CI user can deploy code and run the pipeline but can't change IAM, KMS or Terraform-managed settings. Both buckets block public access; the site bucket is readable only by this CloudFront distribution. API Gateway throttles at 100 requests/s.
 
 ## Validation summary
 
 | Check | Where |
 |---|---|
-| Unit + end-to-end tests (schema drift, nanosecond timestamps, each quality rule, API auth) | `tests/` |
+| Unit + end-to-end tests (schema drift, nanosecond timestamps, each quality rule, API auth with real signed tokens) | `tests/` |
 | Row accounting: total = valid + Σ rejected, every month | `validation/check_results.py` |
 | Raw counts from Parquet metadata (no Spark) = Spark totals | `validation/raw_counts.py` |
-| Second engine (BigQuery SQL), MapReduce = Spark | `validation/bigquery_checks.sql`, `infra/run_mapreduce.sh` |
+| Second engine (Athena SQL), MapReduce = Spark | `validation/athena_checks.sql`, `infra/run_mapreduce.sh` |
 | Sanity: COVID drop, rush hours, airports, Manhattan | `validation/check_results.py` |
 
 ## Cost safety
 
-Dataproc clusters are ephemeral (deleted after each run, `--max-idle` as a backstop), Cloud Run scales to zero, and a budget alert fires at $10/$18/$20. Tear everything down with `terraform destroy -var-file=prod.tfvars`.
+The free plan can't be charged: usage comes out of the $100 credits. On top of that, Glue only bills while a job runs (180-minute timeout per job), Lambda and API Gateway cost nothing when idle, Athena refuses any query that would scan more than 25 GB, and AWS Budgets emails at 50%, 90% and 100% of $20 (credits excluded, so real usage shows). Tear everything down with `terraform destroy -var-file=prod.tfvars`.
