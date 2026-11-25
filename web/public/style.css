@@ -122,6 +122,8 @@ button { cursor: pointer; }
 .form-error { min-height: 22px; margin: 12px 0 0; color: var(--error); font-size: 14px; font-weight: 500; }
 .form-error:not(:empty) { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.link-btn { margin: 6px 0 0; padding: 4px 0; border: 0; background: none; color: var(--text); font-size: 14px;
+  font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .env-note { margin: 18px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 13px; }
 .env-note:empty { display: none; }
 .secure-note { margin-top: 18px; color: var(--muted); font-size: 13px; text-align: center; }

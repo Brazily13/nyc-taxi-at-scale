@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scaling experiment: same data, three cluster sizes, REPEATS runs each.
+# Scaling experiment on AWS Glue: same data, three worker counts (2, 5, 10), REPEATS runs each.
 #   infra/scaling_experiment.sh [years] [repeats]
 # Results accumulate in report/benchmarks.csv (median per config goes in the report).
 set -euo pipefail

@@ -1,0 +1,44 @@
+name: Ingest TLC data to S3
+
+# Manual button: downloads the NYC TLC monthly Parquet files straight into s3://$DATA_BUCKET/raw/
+# (cloud to cloud, so nothing goes through a laptop). Months already in S3 are skipped, and every
+# file is checked for a complete Parquet footer before upload.
+on:
+  workflow_dispatch:
+    inputs:
+      services:
+        description: "Services (space separated)"
+        default: "yellow green fhvhv"
+      years:
+        description: "Years (space separated)"
+        default: "2019 2020 2021 2022 2023 2024 2025 2026"
+
+permissions:
+  contents: read
+
+jobs:
+  ingest:
+    if: vars.DATA_BUCKET != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Download to S3
+        run: |
+          for s in ${{ inputs.services }}; do
+            ingest/download_tlc.sh "s3://${{ vars.DATA_BUCKET }}/raw" "$s" "${{ inputs.years }}"
+          done
+      - name: Independent raw row counts (from Parquet metadata)
+        run: |
+          pip install --quiet pyarrow
+          python validation/raw_counts.py "s3://${{ vars.DATA_BUCKET }}/raw" > raw_counts.csv
+          wc -l raw_counts.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-counts
+          path: raw_counts.csv

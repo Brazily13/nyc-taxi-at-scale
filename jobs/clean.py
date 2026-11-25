@@ -4,7 +4,7 @@ Every input row is kept; rows failing a quality rule get a dq_reason (null = val
 This makes the row accounting check possible: total = valid + sum(rejected).
 
 Local:    python jobs/clean.py --raw data/raw --out data/local_out --years 2023
-Dataproc: submitted by infra/workflow.yaml with gs:// paths
+AWS Glue: job nyc-taxi-clean (infra/terraform/pipeline.tf) with s3:// paths; started by infra/run_pipeline.sh
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--services", default=",".join(tc.SERVICES))
     ap.add_argument("--years", default="2019-2026", help="e.g. 2019-2025 or 2023,2024")
     ap.add_argument("--master", default=None, help="only for local runs, e.g. local[*]")
-    a = ap.parse_args()
+    a, _ = ap.parse_known_args()   # Glue adds its own arguments (--JOB_ID, --TempDir, ...)
 
     spark = tc.get_spark("tlc-clean", a.master)
     t0 = time.time()

@@ -1,69 +1,74 @@
 name: Deploy
 
-# Builds the API image, deploys it to Cloud Run, deploys the front end to Firebase Hosting,
-# then smoke-tests the live URL. Skipped until the GCP variables exist in the repo settings.
+# Builds the API package, deploys it to AWS Lambda, publishes the front end to S3 + CloudFront,
+# then smoke-tests the live URL. Skipped until the AWS variables exist in the repo settings.
 on:
   push:
     branches: [main]
-    paths: ["api/**", "web/**", ".github/workflows/deploy.yml"]
+    paths: ["api/**", "web/**", "scripts/build_lambda.sh", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write # keyless auth to GCP (Workload Identity Federation)
 
 concurrency:
   group: deploy
   cancel-in-progress: false
 
 env:
-  PROJECT: ${{ vars.GCP_PROJECT_ID }}
-  REGION: ${{ vars.GCP_REGION }}
-  SERVICE: nyc-taxi-api
+  AWS_REGION: ${{ vars.AWS_REGION }}
 
 jobs:
   deploy:
-    if: vars.GCP_PROJECT_ID != ''
+    if: vars.DATA_BUCKET != ''
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - uses: actions/checkout@v5
 
-      - id: auth
-        uses: google-github-actions/auth@v2
+      # The free plan blocks IAM OIDC providers, so this uses the least-privilege CI user's key
+      # (encrypted GitHub secrets; see infra/terraform/iam.tf for exactly what it may do).
+      - uses: aws-actions/configure-aws-credentials@v5
         with:
-          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
-          service_account: ${{ vars.DEPLOYER_SA }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
 
-      - uses: google-github-actions/setup-gcloud@v2
-
-      - name: Build and push API image
-        run: |
-          IMAGE="$REGION-docker.pkg.dev/$PROJECT/nyc-taxi/api:${GITHUB_SHA::12}"
-          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
-          docker build -f api/Dockerfile -t "$IMAGE" .
-          docker push "$IMAGE"
-          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-
-      - name: Deploy to Cloud Run
-        run: gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --quiet
-
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v6
         with:
-          node-version: 20
+          python-version: "3.12"
 
-      - name: Deploy front end to Firebase Hosting
-        working-directory: web
+      - name: Build and deploy the API to Lambda
         run: |
-          npm install --no-audit --no-fund
-          npx firebase target:apply hosting app "${{ vars.HOSTING_SITE }}" --project "$PROJECT"
-          npx firebase deploy --only hosting:app --project "$PROJECT" --non-interactive
+          scripts/build_lambda.sh
+          KEY="code/lambda/api-${GITHUB_SHA::12}.zip"
+          aws s3 cp --only-show-errors build/api.zip "s3://${{ vars.DATA_BUCKET }}/$KEY"
+          aws lambda update-function-code --function-name "${{ vars.LAMBDA_FUNCTION }}" \
+            --s3-bucket "${{ vars.DATA_BUCKET }}" --s3-key "$KEY" --query LastUpdateStatus --output text
+          aws lambda wait function-updated-v2 --function-name "${{ vars.LAMBDA_FUNCTION }}"
+
+      - name: Publish the front end (S3 + CloudFront)
+        run: |
+          cat > web/public/config.json <<JSON
+          {"region": "${{ vars.AWS_REGION }}", "userPoolId": "${{ vars.COGNITO_USER_POOL_ID }}", "clientId": "${{ vars.COGNITO_CLIENT_ID }}"}
+          JSON
+          aws s3 sync web/public "s3://${{ vars.WEB_BUCKET }}" --delete --only-show-errors \
+            --cache-control "no-cache"
+          aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_ID }}" --paths "/*" \
+            --query Invalidation.Id --output text
 
       - name: Smoke test the live site
         run: |
-          URL="https://${{ vars.HOSTING_SITE }}.web.app"
-          sleep 10
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/")" = 200
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/health")" = 200
+          URL="${{ vars.APP_URL }}"
+          code() { curl -s -o /dev/null -w '%{http_code}' "$1"; }
+          for i in $(seq 1 30); do [ "$(code "$URL/api/health")" = 200 ] && break; sleep 5; done
+          test "$(code "$URL/")" = 200
+          test "$(code "$URL/config.json")" = 200
+          test "$(code "$URL/api/health")" = 200
           # Security: data endpoints must refuse requests without a login token
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/meta")" = 401
+          test "$(code "$URL/api/meta")" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer forged.token.here' "$URL/api/meta")" = 401
+          # and the site must send its security headers
+          curl -sI "$URL/" | grep -qi '^strict-transport-security:'
+          curl -sI "$URL/" | grep -qi '^content-security-policy:'
           echo "Live at $URL"

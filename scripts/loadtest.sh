@@ -2,15 +2,25 @@
 # Headless load test with an HTML report (charts of users, requests/s and latency over time).
 #   scripts/loadtest.sh [host] [users] [minutes]
 #   local : scripts/loadtest.sh                                  (needs scripts/dev.sh running)
-#   cloud : FIREBASE_API_KEY=<web api key> scripts/loadtest.sh https://<site>.web.app 200 4
+#   cloud : scripts/loadtest.sh https://<id>.cloudfront.net 200 4
+#           (needs AWS credentials once, to create the confirmed load-test account in Cognito)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 HOST="${1:-http://127.0.0.1:8000}"
 USERS="${2:-100}"
 MINUTES="${3:-2}"
-if [[ "$HOST" == http://127.0.0.1* || "$HOST" == http://localhost* ]]; then
-  export FIREBASE_AUTH_URL="${FIREBASE_AUTH_URL:-http://127.0.0.1:9099/identitytoolkit.googleapis.com}"
-  export FIREBASE_API_KEY="${FIREBASE_API_KEY:-demo-key}"
+export LOADTEST_EMAIL="${LOADTEST_EMAIL:-loadtest@example.com}"
+export LOADTEST_PASSWORD="${LOADTEST_PASSWORD:-loadtest-password-123}"
+if [[ "$HOST" == https://* ]]; then
+  # Cloud: make sure the test account exists and is confirmed (admin calls skip the email code).
+  POOL="$(curl -s "$HOST/config.json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["userPoolId"])')"
+  REGION="${POOL%%_*}"
+  if ! aws cognito-idp admin-get-user --region "$REGION" --user-pool-id "$POOL" --username "$LOADTEST_EMAIL" >/dev/null 2>&1; then
+    aws cognito-idp admin-create-user --region "$REGION" --user-pool-id "$POOL" --username "$LOADTEST_EMAIL" \
+      --message-action SUPPRESS --user-attributes Name=email,Value="$LOADTEST_EMAIL" Name=email_verified,Value=true >/dev/null
+  fi
+  aws cognito-idp admin-set-user-password --region "$REGION" --user-pool-id "$POOL" --username "$LOADTEST_EMAIL" \
+    --password "$LOADTEST_PASSWORD" --permanent
 fi
 STAMP="$(date +%Y%m%d-%H%M%S)"
 mkdir -p report/loadtest

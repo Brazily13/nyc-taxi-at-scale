@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
-# Run the whole app locally: Firebase Auth emulator + API + web front end.
+# Run the whole app locally: Cognito stand-in (moto) + API + web front end.
 #   scripts/dev.sh            -> open http://localhost:8000
 # Results come from data/results/*.csv (made by scripts/run_local_pipeline.sh).
+# Local logins: put "email password" lines in .dev-users (git-ignored); they are added on every start.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
-export JAVA_HOME="${JAVA_HOME:-$(ls -d "$ROOT"/.tools/jdk-17*/Contents/Home 2>/dev/null | tail -1)}"
-export PATH="$JAVA_HOME/bin:$PATH"
+COGNITO_PORT="${COGNITO_PORT:-9229}"
+mkdir -p report/logs
 
-[[ -d web/node_modules ]] || (cd web && npm install --no-audit --no-fund)
+echo "== starting local Cognito stand-in on :$COGNITO_PORT"
+.venv/bin/moto_server -H 127.0.0.1 -p "$COGNITO_PORT" > "$ROOT/report/logs/cognito-local.log" 2>&1 &
+COG=$!
+trap 'kill $COG 2>/dev/null || true' EXIT
+for _ in $(seq 1 30); do curl -s "127.0.0.1:$COGNITO_PORT/moto-api/" >/dev/null && break; sleep 0.5; done
 
-echo "== starting Firebase Auth emulator on :9099 (UI on :4000)"
-(cd web && npx firebase emulators:start --only auth --project demo-nyc-taxi > "$ROOT/report/logs/emulator.log" 2>&1) &
-EMU=$!
-trap 'kill $EMU 2>/dev/null; pkill -f "firebase emulators:start" 2>/dev/null || true' EXIT
-for _ in $(seq 1 60); do curl -s 127.0.0.1:9099 >/dev/null && break; sleep 1; done
+eval "$(.venv/bin/python scripts/local_cognito.py "http://127.0.0.1:$COGNITO_PORT")"
 
-echo "== API + web on http://localhost:8000"
-export DATA_BACKEND=csv DATA_DIR="$ROOT/data/results" SERVE_WEB=1 \
-       FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIREBASE_PROJECT_ID=demo-nyc-taxi
+echo "== API + web on http://localhost:${PORT:-8000}"
+export DATA_BACKEND=csv DATA_DIR="$ROOT/data/results" SERVE_WEB=1
 .venv/bin/uvicorn api.main:app --host 127.0.0.1 --port "${PORT:-8000}" --workers "${WORKERS:-1}" --no-server-header

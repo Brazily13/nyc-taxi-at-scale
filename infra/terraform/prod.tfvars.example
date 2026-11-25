@@ -1,8 +1,6 @@
 # Copy to prod.tfvars (git-ignored) and fill in.
-project_id         = "your-project-id"
-region             = "us-central1"
-data_bucket        = "your-project-id-tlc-data"
-alert_email        = "team-alerts@example.com"
-github_repo        = "your-github-user/nyc-taxi-at-scale"
-billing_account_id = "" # e.g. 0123AB-4567CD-89EF01 to create the $20 budget alert
-api_min_instances  = 0  # set to 1 on demo day
+region      = "eu-north-1" # the project's home Region (AWS Settings -> Project -> Additional info)
+alert_email = "team-alerts@example.com"
+github_repo = "your-github-user/nyc-taxi-at-scale"
+budget_usd  = 20
+# glue_workers = 10           # default Spark workers per job (G.1X = 4 vCPU each)

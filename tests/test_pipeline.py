@@ -104,7 +104,7 @@ def pipeline_out(spark, tmp_path_factory):
 # ---------------------------------------------------------------- unit tests
 
 def test_parse_source_path():
-    assert tc.parse_source_path("gs://b/raw/yellow/yellow_tripdata_2023-01.parquet") == ("yellow", 2023, 1)
+    assert tc.parse_source_path("s3://b/raw/yellow/yellow_tripdata_2023-01.parquet") == ("yellow", 2023, 1)
     assert tc.parse_source_path("/x/fhvhv/fhvhv_tripdata_2025-12.parquet") == ("fhvhv", 2025, 12)
     assert tc.parse_source_path("/x/fhv/fhv_tripdata_2023-01.parquet") is None
     assert tc.parse_source_path("/x/taxi_zone_lookup.csv") is None

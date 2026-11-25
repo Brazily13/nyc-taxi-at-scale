@@ -21,16 +21,18 @@ config.env
 *.tfvars
 !*.tfvars.example
 infra/terraform/.terraform/
+infra/terraform/.build/
+infra/terraform/backend.hcl
 *.tfstate
 *.tfstate.*
 .terraform.lock.hcl.bak
 
-# web
-web/node_modules/
-web/.firebase/
-web/.firebaserc
-*-debug.log
-firebase-debug*.log
+# web: config.json is generated (scripts/dev.sh locally, deploy.yml in production)
+web/public/config.json
+build/
+
+# local logins for scripts/dev.sh ("email password" per line)
+.dev-users
 
 # misc
 report/logs/

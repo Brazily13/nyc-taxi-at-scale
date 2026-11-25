@@ -1,13 +1,8 @@
 // NYC Taxi at Scale: front end.
-// Local (localhost): Firebase Auth EMULATOR, no Google account needed.
-// Production (Firebase Hosting): config comes from the reserved /__/firebase/init.json URL.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
-  getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword,
-  createUserWithEmailAndPassword, signOut,
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+// Login: Amazon Cognito (auth.js). Locally, scripts/dev.sh runs a Cognito stand-in, so no AWS
+// account is needed. Data: the API under /api/* (Lambda behind API Gateway and CloudFront).
+import * as auth from "./auth.js";
 
-const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const $ = (id) => document.getElementById(id);
 // Escape anything inserted with innerHTML (defence in depth against XSS).
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,47 +22,54 @@ const PAGES = {
   money: ["Money", "Fares by borough, price per mile and tipping."],
   congestion: ["Congestion", "Traffic speeds before and after congestion pricing."],
   quality: ["Data quality", "How many records each validation rule rejected."],
-  performance: ["Cloud performance", "Spark on Dataproc: runtime and cost vs cluster size."],
+  performance: ["Cloud performance", "Spark on AWS Glue: runtime and cost vs number of workers."],
 };
 
 // ------------------------------------------------------------------ auth
-async function firebaseConfig() {
-  if (LOCAL) return { apiKey: "demo-key", authDomain: "demo-nyc-taxi.firebaseapp.com", projectId: "demo-nyc-taxi" };
-  const r = await fetch("/__/firebase/init.json");
-  return r.json();
-}
-const app = initializeApp(await firebaseConfig());
-const auth = getAuth(app);
-if (LOCAL) {
-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
-  $("env-note").textContent = "Local mode: accounts live in the Firebase Auth emulator on this computer.";
-}
+const cfg = await auth.init();
+if (cfg.local) $("env-note").textContent = "Local mode: accounts live in a Cognito stand-in on this computer.";
 
 // Security: never reveal whether an email is registered (prevents account enumeration).
-const friendly = (e) => ({
-  "auth/invalid-credential": "Incorrect email or password.",
-  "auth/user-not-found": "Incorrect email or password.",
-  "auth/wrong-password": "Incorrect email or password.",
-  "auth/invalid-login-credentials": "Incorrect email or password.",
-  "auth/email-already-in-use": "Could not create that account. Try signing in instead.",
-  "auth/weak-password": "Password must be at least 6 characters.",
-  "auth/invalid-email": "Please enter a valid email address.",
-  "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
-  "auth/network-request-failed": "Network problem. Check your connection and try again.",
-}[e.code] || "Something went wrong. Please try again.");
+const PW_MIN = 8;
+const friendly = (e) => {
+  if (e instanceof TypeError) return "Network problem. Check your connection and try again.";
+  return ({
+    NotAuthorizedException: "Incorrect email or password.",
+    UserNotFoundException: "Incorrect email or password.",
+    UsernameExistsException: "Could not create that account. Try signing in instead.",
+    InvalidPasswordException: `Password must be at least ${PW_MIN} characters.`,
+    InvalidParameterException: "Please check the email address and password.",
+    CodeMismatchException: "That code isn't right. Check the email and try again.",
+    ExpiredCodeException: "That code has expired. Send a new one.",
+    LimitExceededException: "Too many attempts. Please wait a moment and try again.",
+    TooManyRequestsException: "Too many attempts. Please wait a moment and try again.",
+    TooManyFailedAttemptsException: "Too many attempts. Please wait a moment and try again.",
+  })[e.code] || "Something went wrong. Please try again.";
+};
 
 let mode = "signin";
+let pendingPassword = "";   // kept in memory only, to sign in right after the email code is confirmed
 function setMode(m) {
   mode = m;
+  const confirm = m === "confirm";
   $("mode-signin").classList.toggle("active", m === "signin");
   $("mode-signup").classList.toggle("active", m === "signup");
   $("mode-signin").setAttribute("aria-selected", m === "signin");
   $("mode-signup").setAttribute("aria-selected", m === "signup");
-  $("auth-heading").textContent = m === "signin" ? "Welcome back" : "Create your account";
-  $("auth-sub").textContent = m === "signin" ? "Sign in to explore the dashboard." : "It takes ten seconds. No credit card, ever.";
-  document.querySelector("#submit-btn .btn-label").textContent = m === "signin" ? "Sign in" : "Create account";
+  $("auth-heading").textContent = { signin: "Welcome back", signup: "Create your account", confirm: "Check your email" }[m];
+  $("auth-sub").textContent = {
+    signin: "Sign in to explore the dashboard.",
+    signup: "It takes ten seconds. No credit card, ever.",
+    confirm: `We sent a 6-digit code to ${$("email").value.trim()}. Enter it to finish.`,
+  }[m];
+  document.querySelector("#submit-btn .btn-label").textContent = { signin: "Sign in", signup: "Create account", confirm: "Confirm email" }[m];
   $("password").autocomplete = m === "signin" ? "current-password" : "new-password";
+  $("password-field").classList.toggle("hidden", confirm);
+  $("code-field").classList.toggle("hidden", !confirm);
+  $("resend-btn").classList.toggle("hidden", !confirm);
+  $("email").readOnly = confirm;
   $("login-error").textContent = "";
+  if (confirm) $("code").focus();
 }
 $("mode-signin").onclick = () => setMode("signin");
 $("mode-signup").onclick = () => setMode("signup");
@@ -77,50 +79,66 @@ $("pw-toggle").onclick = () => {
   $("pw-toggle").textContent = show ? "Hide" : "Show";
   $("pw-toggle").setAttribute("aria-label", show ? "Hide password" : "Show password");
 };
+$("resend-btn").onclick = async () => {
+  try { await auth.resendCode($("email").value.trim()); $("login-error").textContent = "A new code is on its way."; }
+  catch (e) { $("login-error").textContent = friendly(e); }
+};
 
 $("login-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const email = $("email").value.trim(), pw = $("password").value;
   $("email").removeAttribute("aria-invalid"); $("password").removeAttribute("aria-invalid");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    $("email").setAttribute("aria-invalid", "true");
-    $("login-error").textContent = "Please enter a valid email address."; return;
-  }
-  if (pw.length < 6) {
-    $("password").setAttribute("aria-invalid", "true");
-    $("login-error").textContent = "Password must be at least 6 characters."; return;
+  if (mode !== "confirm") {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      $("email").setAttribute("aria-invalid", "true");
+      $("login-error").textContent = "Please enter a valid email address."; return;
+    }
+    if (pw.length < PW_MIN) {
+      $("password").setAttribute("aria-invalid", "true");
+      $("login-error").textContent = `Password must be at least ${PW_MIN} characters.`; return;
+    }
   }
   const btn = $("submit-btn");
   btn.disabled = true; btn.classList.add("loading"); $("login-error").textContent = "";
   try {
-    if (mode === "signin") await signInWithEmailAndPassword(auth, email, pw);
-    else await createUserWithEmailAndPassword(auth, email, pw);
+    if (mode === "signin") {
+      await auth.signIn(email, pw);
+    } else if (mode === "signup") {
+      if (await auth.signUp(email, pw)) await auth.signIn(email, pw);
+      else { pendingPassword = pw; setMode("confirm"); }
+    } else {
+      await auth.confirmSignUp(email, $("code").value.trim());
+      await auth.signIn(email, pendingPassword);
+      pendingPassword = "";
+    }
   } catch (e) {
-    $("login-error").textContent = friendly(e);
+    if (e.code === "UserNotConfirmedException") { pendingPassword = pw; setMode("confirm"); }
+    else $("login-error").textContent = friendly(e);
   } finally {
     btn.disabled = false; btn.classList.remove("loading");
   }
 });
-$("signout-btn").addEventListener("click", () => signOut(auth));
+$("signout-btn").addEventListener("click", () => auth.signOut());
 
-onAuthStateChanged(auth, async (user) => {
+async function onAuthChange(user) {
   $("login-view").classList.toggle("hidden", !!user);
   $("app-view").classList.toggle("hidden", !user);
   if (user) {
     $("user-email").textContent = user.email;
     $("avatar").textContent = (user.email || "?")[0].toUpperCase();
-    $("password").value = "";
+    $("password").value = ""; $("code").value = "";
     await start();
   } else {
     setMode("signin");
   }
-});
+}
+auth.onChange(onAuthChange);
 
 // ------------------------------------------------------------------ API
 async function api(path) {
-  const token = await auth.currentUser.getIdToken();
+  const token = await auth.idToken();
   const r = await fetch(path, { headers: { Authorization: `Bearer ${token}` } });
-  if (r.status === 401) { await signOut(auth); throw new Error("Your session expired. Please sign in again."); }
+  if (r.status === 401) { await auth.signOut(); throw new Error("Your session expired. Please sign in again."); }
   if (!r.ok) throw new Error(`Could not load data (HTTP ${r.status}). Please try again.`);
   return r.json();
 }
@@ -349,8 +367,8 @@ const RENDER = {
     const ok = benchmarks.filter((b) => b.all_jobs_done);
     if (!ok.length) {
       ["c-bench-time", "c-bench-cost"].forEach((id) => {
-        $(id).closest(".card").querySelector(".card-title").textContent = id === "c-bench-time" ? "Job time vs cluster size" : "Cost per run";
-        $(id).innerHTML = `<div class="empty">⏳ Appears after the Dataproc scaling experiment runs on Google Cloud.</div>`;
+        $(id).closest(".card").querySelector(".card-title").textContent = id === "c-bench-time" ? "Job time vs Spark workers" : "Cost per run";
+        $(id).innerHTML = `<div class="empty">⏳ Appears after the Glue scaling experiment runs on AWS.</div>`;
       });
       $("perf-table").innerHTML = `<div class="empty">No benchmark runs yet.</div>`;
       return;
@@ -359,7 +377,7 @@ const RENDER = {
       const med = (k) => r.map((d) => d[k]).sort((a, b) => a - b)[Math.floor((r.length - 1) / 2)];
       return { vcpus: r[0].vcpus, clean: med("clean_s"), agg: med("aggregate_s"), cost: med("est_cost_usd") };
     }).sort((a, b) => a.vcpus - b.vcpus);
-    plot("c-bench-time", "Job time (seconds, median) vs cluster size", [
+    plot("c-bench-time", "Job time (seconds, median) vs Spark workers (vCPU)", [
       { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.clean), name: "clean", type: "bar", marker: { color: "#4C6EF5" } },
       { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.agg), name: "aggregate", type: "bar", marker: { color: "#F5B301" } }],
       layout({ barmode: "stack" }));
@@ -371,3 +389,6 @@ const RENDER = {
       `<tr>${cols.map((c) => `<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</table>`;
   },
 };
+
+// Restore a session from this tab (if any) once everything above is defined.
+onAuthChange(auth.currentUser());

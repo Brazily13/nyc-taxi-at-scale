@@ -1,33 +1,83 @@
 """Security regression tests for the API.
 
-Unlike test_api.py, token verification is NOT mocked here: the real firebase-admin check runs
-(no emulator), exactly as on Cloud Run. Uses the committed result CSVs in data/results/.
+Unlike test_api.py, token verification is NOT mocked here: the real Cognito check runs (PyJWT,
+RS256, issuer, audience, expiry, token_use). The "Cognito" signing key is generated per test run
+and its public half is served as a JWKS document by a tiny local HTTP server, so the API fetches
+keys exactly as it does from Cognito, and tokens signed with it are what Cognito would issue.
+Uses the committed result CSVs in data/results/.
 """
 import base64
+import http.server
 import importlib
+import io
 import itertools
 import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
+import jwt
+import pandas as pd
 import pytest
+from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "data" / "results"
 pytestmark = pytest.mark.skipif(not (RESULTS / "dq_summary.csv").exists(), reason="no committed results")
 
+REGION, POOL, CLIENT = "eu-north-1", "eu-north-1_TestPool1", "testclient123"
+ISSUER = f"https://cognito-idp.{REGION}.amazonaws.com/{POOL}"
+POOL_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+ATTACKER_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+def _jwk(key, kid):
+    d = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(key.public_key()))
+    return {**d, "kid": kid, "alg": "RS256", "use": "sig"}
+
+
+def token(key=POOL_KEY, kid="pool-key", **overrides):
+    now = int(time.time())
+    claims = {"iss": ISSUER, "aud": CLIENT, "sub": "user-1", "email": "tester@example.com",
+              "token_use": "id", "iat": now, "exp": now + 3600, "auth_time": now, **overrides}
+    claims = {k: v for k, v in claims.items() if v is not None}
+    return jwt.encode(claims, key, algorithm="RS256", headers={"kid": kid})
+
 
 @pytest.fixture(scope="module")
-def main_module():
+def jwks_url():
+    body = json.dumps({"keys": [_jwk(POOL_KEY, "pool-key")]}).encode()
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_port}/{POOL}/.well-known/jwks.json"
+    server.shutdown()
+
+
+@pytest.fixture(scope="module")
+def main_module(jwks_url):
     mp = pytest.MonkeyPatch()
     mp.setenv("DATA_BACKEND", "csv")
     mp.setenv("DATA_DIR", str(RESULTS))
-    mp.setenv("FIREBASE_PROJECT_ID", "demo-nyc-taxi")
-    mp.delenv("FIREBASE_AUTH_EMULATOR_HOST", raising=False)
+    mp.setenv("COGNITO_REGION", REGION)
+    mp.setenv("COGNITO_USER_POOL_ID", POOL)
+    mp.setenv("COGNITO_CLIENT_ID", CLIENT)
+    mp.setenv("COGNITO_JWKS_URL", jwks_url)           # local server instead of Cognito's https URL
+    mp.delenv("SERVE_WEB", raising=False)
     sys.modules.pop("api.main", None)
     m = importlib.import_module("api.main")
     yield m
@@ -40,26 +90,43 @@ def client(main_module):
     return TestClient(main_module.app)
 
 
+def _status(client, tok):
+    return client.get("/api/meta", headers={"Authorization": f"Bearer {tok}"}).status_code
+
+
 def _b64(d):
     return base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")
+
+
+def test_valid_cognito_id_token_is_accepted(client):
+    assert _status(client, token()) == 200
+    me = client.get("/api/me", headers={"Authorization": f"Bearer {token()}"}).json()
+    assert me == {"uid": "user-1", "email": "tester@example.com"}
 
 
 def test_forged_unsigned_token_is_rejected(client):
     """An attacker-made 'alg: none' token with valid-looking claims must not get in."""
     now = int(time.time())
-    forged = _b64({"alg": "none", "typ": "JWT"}) + "." + _b64({
-        "iss": "https://securetoken.google.com/demo-nyc-taxi", "aud": "demo-nyc-taxi", "sub": "attacker",
-        "user_id": "attacker", "iat": now, "exp": now + 3600, "auth_time": now}) + "."
-    assert client.get("/api/meta", headers={"Authorization": f"Bearer {forged}"}).status_code == 401
+    forged = _b64({"alg": "none", "typ": "JWT", "kid": "pool-key"}) + "." + _b64({
+        "iss": ISSUER, "aud": CLIENT, "sub": "attacker", "token_use": "id",
+        "iat": now, "exp": now + 3600}) + "."
+    assert _status(client, forged) == 401
 
 
 def test_token_signed_with_wrong_key_is_rejected(client):
-    now = int(time.time())
-    fake = _b64({"alg": "RS256", "kid": "not-a-google-key", "typ": "JWT"}) + "." + _b64({
-        "iss": "https://securetoken.google.com/demo-nyc-taxi", "aud": "demo-nyc-taxi", "sub": "x",
-        "iat": now, "exp": now + 3600, "auth_time": now}) + "." + _b64({"sig": "nope"})
-    r = client.get("/api/meta", headers={"Authorization": f"Bearer {fake}"})
-    assert r.status_code == 401
+    assert _status(client, token(key=ATTACKER_KEY)) == 401                  # attacker key, pool's kid
+    assert _status(client, token(key=ATTACKER_KEY, kid="attacker")) == 401  # unknown kid
+
+
+@pytest.mark.parametrize("claims", [
+    {"exp": int(time.time()) - 120},                       # expired
+    {"aud": "some-other-app"},                             # issued to another app client
+    {"iss": "https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_OtherPool"},  # another user pool
+    {"token_use": "access"},                               # access token instead of ID token
+    {"sub": None},                                         # missing subject
+])
+def test_tokens_with_wrong_claims_are_rejected(client, claims):
+    assert _status(client, token(**claims)) == 401
 
 
 def test_no_api_schema_or_docs_published(client):
@@ -103,8 +170,9 @@ def test_every_endpoint_every_filter_never_errors(main_module, client):
         main_module.app.dependency_overrides.clear()
 
 
-def test_api_refuses_to_start_with_emulator_in_production():
-    env = {**os.environ, "DATA_BACKEND": "bigquery", "FIREBASE_AUTH_EMULATOR_HOST": "127.0.0.1:9099"}
+@pytest.mark.parametrize("var", ["COGNITO_JWKS_URL", "COGNITO_LOCAL_ENDPOINT", "SERVE_WEB"])
+def test_api_refuses_to_start_with_local_overrides_in_production(var):
+    env = {**os.environ, "DATA_BACKEND": "athena", var: "1"}
     r = subprocess.run([sys.executable, "-c", "import api.main"], cwd=ROOT, env=env,
                        capture_output=True, text=True)
     assert r.returncode != 0
@@ -119,3 +187,74 @@ def test_error_responses_do_not_leak_internals(main_module, client):
         assert "Traceback" not in r.text and str(ROOT) not in r.text
     finally:
         main_module.app.dependency_overrides.clear()
+
+
+# ---------------------------------------------------------------- AWS integration (no network)
+class _FakeAthena:
+    """Throttles the first call, then 'runs' each query and points at a result file in S3."""
+    class exceptions:
+        class TooManyRequestsException(Exception):
+            pass
+
+    def __init__(self):
+        self.calls, self.queries = 0, {}
+
+    def start_query_execution(self, QueryString, QueryExecutionContext, WorkGroup):
+        self.calls += 1
+        if self.calls == 1:
+            raise self.exceptions.TooManyRequestsException()
+        assert WorkGroup == "tlc" and QueryExecutionContext == {"Database": "tlc"}
+        qid = f"q{self.calls}"
+        self.queries[qid] = QueryString
+        return {"QueryExecutionId": qid}
+
+    def get_query_execution(self, QueryExecutionId):
+        sql = self.queries[QueryExecutionId]
+        if '"benchmarks"' in sql:
+            return {"QueryExecution": {"Status": {"State": "FAILED",
+                    "StateChangeReason": "TABLE_NOT_FOUND: line 1:15: Table 'awsdatacatalog.tlc.benchmarks' does not exist"}}}
+        return {"QueryExecution": {"Status": {"State": "SUCCEEDED"},
+                "ResultConfiguration": {"OutputLocation": f"s3://bucket/athena-results/{QueryExecutionId}.csv"}}}
+
+
+class _FakeS3:
+    def get_object(self, Bucket, Key):
+        assert Bucket == "bucket" and Key.startswith("athena-results/")
+        # Athena quotes every value in its result CSV; pandas must still get numbers back.
+        return {"Body": io.BytesIO(b'"service","year","trips"\n"yellow","2024","10"\n"green","2024","5"\n')}
+
+
+def test_athena_backend_retries_throttling_and_reads_results(monkeypatch):
+    monkeypatch.setenv("DATA_BACKEND", "csv")
+    sys.modules.pop("api.main", None)
+    m = importlib.import_module("api.main")
+    fake = _FakeAthena()
+    monkeypatch.setattr(m, "DATA_BACKEND", "athena")
+    monkeypatch.setattr(m, "_aws", {"athena": fake, "s3": _FakeS3()})
+    monkeypatch.setattr(m.time, "sleep", lambda s: None)
+    df = m._load("hour_dow")
+    assert fake.calls == 2                                   # throttled once, then retried
+    assert df.trips.tolist() == [10, 5] and df.year.dtype.kind == "i"
+    assert m._load("benchmarks").empty                       # table not loaded yet -> empty, not an error
+    sys.modules.pop("api.main", None)
+
+
+def test_lambda_handler_serves_api_gateway_events(monkeypatch):
+    """The exact event shape API Gateway (HTTP API, payload v2) sends to Lambda."""
+    monkeypatch.setenv("DATA_BACKEND", "csv")
+    for mod in ("api.main", "api.lambda_handler"):
+        sys.modules.pop(mod, None)
+    h = importlib.import_module("api.lambda_handler").handler
+    def event(path):
+        return {"version": "2.0", "routeKey": f"GET {path}", "rawPath": path, "rawQueryString": "",
+                "headers": {"host": "example.execute-api.eu-north-1.amazonaws.com"},
+                "requestContext": {"http": {"method": "GET", "path": path, "protocol": "HTTP/1.1",
+                                            "sourceIp": "203.0.113.1", "userAgent": "pytest"},
+                                   "requestId": "r1", "stage": "$default"},
+                "isBase64Encoded": False}
+    ok = h(event("/api/health"), None)
+    assert ok["statusCode"] == 200 and json.loads(ok["body"])["status"] == "ok"
+    assert ok["headers"]["strict-transport-security"].startswith("max-age=")
+    assert h(event("/api/meta"), None)["statusCode"] == 401
+    for mod in ("api.main", "api.lambda_handler"):
+        sys.modules.pop(mod, None)

@@ -1,54 +1,40 @@
-# NYC Taxi at Scale: all Google Cloud infrastructure.
+# NYC Taxi at Scale: all AWS infrastructure.
 #
+#   infra/bootstrap_aws.sh                      # once: state bucket + lock table, writes backend.hcl
 #   cd infra/terraform
-#   terraform init -backend-config="bucket=<PROJECT_ID>-tfstate"
+#   terraform init -backend-config=backend.hcl
 #   terraform apply -var-file=prod.tfvars
 #
-# See README "Deploy to Google Cloud" for the one-time bootstrap.
+# The account uses AWS's free plan ("Sign up for AWS (new)"), whose service control policies allow
+# regional resources only in the project's home Region (eu-north-1 for Egypt). Global services
+# (CloudFront, IAM, Budgets) are reached through us-east-1. See README "Deploy to AWS".
 
 terraform {
   required_version = ">= 1.6"
   required_providers {
-    google      = { source = "hashicorp/google", version = "~> 6.14" }
-    google-beta = { source = "hashicorp/google-beta", version = "~> 6.14" }
+    aws     = { source = "hashicorp/aws", version = "~> 6.0" }
+    archive = { source = "hashicorp/archive", version = "~> 2.7" }
   }
-  backend "gcs" {
-    prefix = "terraform/state"
+  backend "s3" {
+    key     = "terraform/state.tfstate"
+    encrypt = true
   }
 }
 
-provider "google" {
-  project               = var.project_id
-  region                = var.region
-  user_project_override = true
-  billing_project       = var.project_id
+provider "aws" {
+  region = var.region
+  default_tags {
+    tags = { project = "nyc-taxi-at-scale", managed-by = "terraform" }
+  }
 }
 
-provider "google-beta" {
-  project               = var.project_id
-  region                = var.region
-  user_project_override = true
-  billing_project       = var.project_id
-}
-
-data "google_project" "this" {}
+data "aws_caller_identity" "me" {}
+data "aws_partition" "this" {}
 
 locals {
-  hosting_site = "${var.project_id}-taxi"
-  app_domain   = "${local.hosting_site}.web.app"
-  dataset_ref  = "${var.project_id}.${google_bigquery_dataset.tlc.dataset_id}"
-}
-
-# ------------------------------------------------------------------ APIs
-resource "google_project_service" "apis" {
-  for_each = toset([
-    "artifactregistry.googleapis.com", "bigquery.googleapis.com", "billingbudgets.googleapis.com",
-    "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com",
-    "dataproc.googleapis.com", "firebase.googleapis.com", "firebasehosting.googleapis.com",
-    "iam.googleapis.com", "iamcredentials.googleapis.com", "identitytoolkit.googleapis.com",
-    "logging.googleapis.com", "monitoring.googleapis.com", "run.googleapis.com",
-    "serviceusage.googleapis.com", "storage.googleapis.com", "sts.googleapis.com",
-  ])
-  service            = each.value
-  disable_on_destroy = false
+  account_id = data.aws_caller_identity.me.account_id
+  name       = "nyc-taxi"
+  # Bucket names are global: add the account ID so they never clash with anyone else's.
+  data_bucket = "${local.name}-data-${local.account_id}"
+  web_bucket  = "${local.name}-web-${local.account_id}"
 }

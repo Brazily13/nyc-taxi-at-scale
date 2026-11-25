@@ -1,224 +1,223 @@
-resource "google_monitoring_notification_channel" "email" {
-  display_name = "Team email"
-  type         = "email"
-  labels       = { email_address = var.alert_email }
-  depends_on   = [google_project_service.apis]
+# ------------------------------------------------------------------ alert channel: encrypted SNS topic -> team email
+resource "aws_sns_topic" "alerts" {
+  name              = "${local.name}-alerts"
+  kms_master_key_id = aws_kms_key.data.arn
+}
+
+data "aws_iam_policy_document" "alerts" {
+  statement {
+    sid       = "AlarmsAndEventsMayPublish"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.alerts.arn]
+    principals {
+      type        = "Service"
+      identifiers = ["cloudwatch.amazonaws.com", "events.amazonaws.com"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = [local.account_id]
+    }
+  }
+}
+
+resource "aws_sns_topic_policy" "alerts" {
+  arn    = aws_sns_topic.alerts.arn
+  policy = data.aws_iam_policy_document.alerts.json
+}
+
+# AWS emails a confirmation link once; alerts arrive only after it is clicked.
+resource "aws_sns_topic_subscription" "email" {
+  topic_arn = aws_sns_topic.alerts.arn
+  protocol  = "email"
+  endpoint  = var.alert_email
 }
 
 locals {
-  run_filter = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${google_cloud_run_v2_service.api.name}\""
-  channels   = [google_monitoring_notification_channel.email.id]
+  api_dims    = { ApiId = aws_apigatewayv2_api.api.id, Stage = "$default" }
+  lambda_dims = { FunctionName = aws_lambda_function.api.function_name }
+  alarm_to    = [aws_sns_topic.alerts.arn]
 }
 
-# ------------------------------------------------------------------ uptime check on the public URL
-resource "google_monitoring_uptime_check_config" "health" {
-  display_name = "Dashboard API health"
-  timeout      = "10s"
-  period       = "60s"
-  http_check {
-    path         = "/api/health"
-    port         = 443
-    use_ssl      = true
-    validate_ssl = true
-  }
-  monitored_resource {
-    type   = "uptime_url"
-    labels = { project_id = var.project_id, host = local.app_domain }
-  }
+# ------------------------------------------------------------------ alarms
+resource "aws_cloudwatch_metric_alarm" "traffic_spike" {
+  alarm_name          = "${local.name}-traffic-spike"
+  alarm_description   = "More than ${var.traffic_alert_per_minute} API requests per minute. Expected during load tests; otherwise check for abuse."
+  namespace           = "AWS/ApiGateway"
+  metric_name         = "Count"
+  dimensions          = local.api_dims
+  statistic           = "Sum"
+  period              = 60
+  evaluation_periods  = 1
+  threshold           = var.traffic_alert_per_minute
+  comparison_operator = "GreaterThanThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = local.alarm_to
+  ok_actions          = local.alarm_to
 }
 
-# ------------------------------------------------------------------ alert policies
-resource "google_monitoring_alert_policy" "traffic_spike" {
-  display_name          = "Traffic spike on dashboard API"
-  combiner              = "OR"
-  notification_channels = local.channels
-  documentation {
-    content = "Request rate above ${var.traffic_alert_rps}/s for 1 minute. Expected during load tests; otherwise check for abuse."
+resource "aws_cloudwatch_metric_alarm" "latency" {
+  alarm_name          = "${local.name}-high-latency-p95"
+  alarm_description   = "API p95 latency above 1.5 s for 2 minutes."
+  namespace           = "AWS/ApiGateway"
+  metric_name         = "Latency"
+  dimensions          = local.api_dims
+  extended_statistic  = "p95"
+  period              = 60
+  evaluation_periods  = 2
+  threshold           = 1500
+  comparison_operator = "GreaterThanThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = local.alarm_to
+}
+
+resource "aws_cloudwatch_metric_alarm" "server_errors" {
+  alarm_name          = "${local.name}-server-errors"
+  alarm_description   = "API answered with 5xx errors in 2 consecutive minutes."
+  namespace           = "AWS/ApiGateway"
+  metric_name         = "5xx"
+  dimensions          = local.api_dims
+  statistic           = "Sum"
+  period              = 60
+  evaluation_periods  = 2
+  threshold           = 5
+  comparison_operator = "GreaterThanThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = local.alarm_to
+}
+
+resource "aws_cloudwatch_metric_alarm" "lambda_throttles" {
+  alarm_name          = "${local.name}-lambda-throttled"
+  alarm_description   = "Lambda hit its concurrency limit: requests were rejected (raise the account quota)."
+  namespace           = "AWS/Lambda"
+  metric_name         = "Throttles"
+  dimensions          = local.lambda_dims
+  statistic           = "Sum"
+  period              = 60
+  evaluation_periods  = 1
+  threshold           = 0
+  comparison_operator = "GreaterThanThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = local.alarm_to
+}
+
+resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
+  alarm_name          = "${local.name}-lambda-errors"
+  alarm_description   = "The API function crashed or timed out."
+  namespace           = "AWS/Lambda"
+  metric_name         = "Errors"
+  dimensions          = local.lambda_dims
+  statistic           = "Sum"
+  period              = 300
+  evaluation_periods  = 1
+  threshold           = 0
+  comparison_operator = "GreaterThanThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = local.alarm_to
+}
+
+# ------------------------------------------------------------------ budget ($20, real usage before credits)
+resource "aws_budgets_budget" "monthly" {
+  name         = "${local.name}-monthly"
+  budget_type  = "COST"
+  limit_amount = tostring(var.budget_usd)
+  limit_unit   = "USD"
+  time_unit    = "MONTHLY"
+
+  cost_types {
+    include_credit = false # the free-plan credits would hide real usage
+    include_refund = false
   }
-  conditions {
-    display_name = "Request rate > ${var.traffic_alert_rps}/s"
-    condition_threshold {
-      filter          = "${local.run_filter} AND metric.type = \"run.googleapis.com/request_count\""
-      comparison      = "COMPARISON_GT"
-      threshold_value = var.traffic_alert_rps
-      duration        = "60s"
-      aggregations {
-        alignment_period     = "60s"
-        per_series_aligner   = "ALIGN_RATE"
-        cross_series_reducer = "REDUCE_SUM"
-      }
+
+  dynamic "notification" {
+    for_each = [50, 90, 100]
+    content {
+      comparison_operator        = "GREATER_THAN"
+      threshold                  = notification.value
+      threshold_type             = "PERCENTAGE"
+      notification_type          = "ACTUAL"
+      subscriber_email_addresses = [var.alert_email]
     }
   }
-  alert_strategy {
-    auto_close = "1800s"
-  }
-}
-
-resource "google_monitoring_alert_policy" "latency" {
-  display_name          = "High API latency (p95)"
-  combiner              = "OR"
-  notification_channels = local.channels
-  conditions {
-    display_name = "p95 latency > 1.5 s for 2 min"
-    condition_threshold {
-      filter          = "${local.run_filter} AND metric.type = \"run.googleapis.com/request_latencies\""
-      comparison      = "COMPARISON_GT"
-      threshold_value = 1500
-      duration        = "120s"
-      aggregations {
-        alignment_period     = "60s"
-        per_series_aligner   = "ALIGN_PERCENTILE_95"
-        cross_series_reducer = "REDUCE_MAX"
-      }
-    }
-  }
-}
-
-resource "google_monitoring_alert_policy" "errors" {
-  display_name          = "API server errors (5xx)"
-  combiner              = "OR"
-  notification_channels = local.channels
-  conditions {
-    display_name = "5xx rate > 0.1/s for 2 min"
-    condition_threshold {
-      filter          = "${local.run_filter} AND metric.type = \"run.googleapis.com/request_count\" AND metric.labels.response_code_class = \"5xx\""
-      comparison      = "COMPARISON_GT"
-      threshold_value = 0.1
-      duration        = "120s"
-      aggregations {
-        alignment_period     = "60s"
-        per_series_aligner   = "ALIGN_RATE"
-        cross_series_reducer = "REDUCE_SUM"
-      }
-    }
-  }
-}
-
-resource "google_monitoring_alert_policy" "uptime" {
-  display_name          = "Dashboard is down"
-  combiner              = "OR"
-  notification_channels = local.channels
-  conditions {
-    display_name = "Uptime check failing"
-    condition_threshold {
-      filter          = "metric.type = \"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.labels.check_id = \"${google_monitoring_uptime_check_config.health.uptime_check_id}\" AND resource.type = \"uptime_url\""
-      comparison      = "COMPARISON_GT"
-      threshold_value = 1
-      duration        = "300s"
-      aggregations {
-        alignment_period     = "1200s"
-        per_series_aligner   = "ALIGN_NEXT_OLDER"
-        cross_series_reducer = "REDUCE_COUNT_FALSE"
-        group_by_fields      = ["resource.label.*"]
-      }
-    }
-  }
-}
-
-resource "google_monitoring_alert_policy" "pipeline_failed" {
-  display_name          = "Spark pipeline job failed"
-  combiner              = "OR"
-  notification_channels = local.channels
-  conditions {
-    display_name = "Dataproc failed jobs > 0"
-    condition_threshold {
-      filter          = "resource.type = \"cloud_dataproc_cluster\" AND metric.type = \"dataproc.googleapis.com/cluster/job/failed_count\""
-      comparison      = "COMPARISON_GT"
-      threshold_value = 0
-      duration        = "0s"
-      aggregations {
-        alignment_period     = "300s"
-        per_series_aligner   = "ALIGN_SUM"
-        cross_series_reducer = "REDUCE_SUM"
-      }
-    }
-  }
-}
-
-resource "google_billing_budget" "budget" {
-  count           = var.billing_account_id == "" ? 0 : 1
-  billing_account = var.billing_account_id
-  display_name    = "NYC taxi project budget"
-  budget_filter {
-    projects = ["projects/${data.google_project.this.number}"]
-  }
-  amount {
-    specified_amount {
-      currency_code = "USD"
-      units         = tostring(var.budget_usd)
-    }
-  }
-  threshold_rules { threshold_percent = 0.5 }
-  threshold_rules { threshold_percent = 0.9 }
-  threshold_rules { threshold_percent = 1.0 }
-  all_updates_rule {
-    monitoring_notification_channels = local.channels
-    disable_default_iam_recipients   = false
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 100
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "FORECASTED"
+    subscriber_email_addresses = [var.alert_email]
   }
 }
 
 # ------------------------------------------------------------------ operations dashboard
 locals {
-  svc = google_cloud_run_v2_service.api.name
-  # helper: one time-series chart tile
-  tile = {
-    for k, v in {
-      requests  = { title = "Requests per second", metric = "run.googleapis.com/request_count", aligner = "ALIGN_RATE", reducer = "REDUCE_SUM", group = ["metric.label.response_code_class"] }
-      latency   = { title = "Latency p95 (ms)", metric = "run.googleapis.com/request_latencies", aligner = "ALIGN_PERCENTILE_95", reducer = "REDUCE_MAX", group = [] }
-      instances = { title = "Container instances (auto-scaling)", metric = "run.googleapis.com/container/instance_count", aligner = "ALIGN_MAX", reducer = "REDUCE_SUM", group = ["metric.label.state"] }
-      cpu       = { title = "CPU utilisation p95", metric = "run.googleapis.com/container/cpu/utilizations", aligner = "ALIGN_PERCENTILE_95", reducer = "REDUCE_MAX", group = [] }
-      memory    = { title = "Memory utilisation p95", metric = "run.googleapis.com/container/memory/utilizations", aligner = "ALIGN_PERCENTILE_95", reducer = "REDUCE_MAX", group = [] }
-      } : k => {
-      title = v.title
-      xyChart = {
-        dataSets = [{
-          plotType = "LINE"
-          timeSeriesQuery = {
-            timeSeriesFilter = {
-              filter = "resource.type=\"cloud_run_revision\" resource.labels.service_name=\"${local.svc}\" metric.type=\"${v.metric}\""
-              aggregation = {
-                alignmentPeriod    = "60s"
-                perSeriesAligner   = v.aligner
-                crossSeriesReducer = v.reducer
-                groupByFields      = v.group
-              }
-            }
-          }
-        }]
-      }
+  api_id = aws_apigatewayv2_api.api.id
+  fn     = aws_lambda_function.api.function_name
+  metric_widget = {
+    requests = {
+      title = "API requests per minute (by result)"
+      metrics = [["AWS/ApiGateway", "Count", "ApiId", local.api_id, "Stage", "$default", { stat = "Sum", label = "all" }],
+        [".", "4xx", ".", ".", ".", ".", { stat = "Sum", label = "4xx (e.g. no login)" }],
+      [".", "5xx", ".", ".", ".", ".", { stat = "Sum", label = "5xx" }]]
+    }
+    latency = {
+      title = "API latency (ms)"
+      metrics = [["AWS/ApiGateway", "Latency", "ApiId", local.api_id, "Stage", "$default", { stat = "p50", label = "p50" }],
+        ["...", { stat = "p95", label = "p95" }],
+      ["...", { stat = "p99", label = "p99" }]]
+    }
+    concurrency = {
+      title = "Lambda instances running at once (auto-scaling)"
+      metrics = [["AWS/Lambda", "ConcurrentExecutions", "FunctionName", local.fn, { stat = "Maximum", label = "concurrent executions" }],
+      [".", "Throttles", ".", ".", { stat = "Sum", label = "throttled" }]]
+    }
+    duration = {
+      title = "Lambda duration (ms) and cold starts"
+      metrics = [["AWS/Lambda", "Duration", "FunctionName", local.fn, { stat = "p95", label = "p95 duration" }],
+      [".", "Invocations", ".", ".", { stat = "Sum", label = "invocations", yAxis = "right" }]]
+    }
+    glue = {
+      title   = "Spark pipeline (Glue): run time and workers"
+      metrics = [for j in aws_glue_job.job : ["Glue", "glue.driver.aggregate.elapsedTime", "JobName", j.name, "JobRunId", "ALL", "Type", "count", { stat = "Maximum", label = "${j.name} elapsed (ms)" }]]
+    }
+    athena = {
+      title   = "Athena: data scanned per query (bytes)"
+      metrics = [["AWS/Athena", "ProcessedBytes", "WorkGroup", aws_athena_workgroup.tlc.name, "QueryState", "SUCCEEDED", "QueryType", "DML", { stat = "Sum" }]]
     }
   }
 }
 
-resource "google_monitoring_dashboard" "ops" {
-  dashboard_json = jsonencode({
-    displayName = "NYC Taxi: Operations"
-    mosaicLayout = {
-      columns = 12
-      tiles = [
-        { xPos = 0, yPos = 0, width = 6, height = 4, widget = local.tile.requests },
-        { xPos = 6, yPos = 0, width = 6, height = 4, widget = local.tile.instances },
-        { xPos = 0, yPos = 4, width = 6, height = 4, widget = local.tile.latency },
-        { xPos = 6, yPos = 4, width = 3, height = 4, widget = local.tile.cpu },
-        { xPos = 9, yPos = 4, width = 3, height = 4, widget = local.tile.memory },
-        {
-          xPos = 0, yPos = 8, width = 6, height = 4,
-          widget = {
-            title = "Dataproc jobs failed"
-            xyChart = { dataSets = [{ plotType = "STACKED_BAR", timeSeriesQuery = { timeSeriesFilter = {
-              filter      = "resource.type=\"cloud_dataproc_cluster\" metric.type=\"dataproc.googleapis.com/cluster/job/failed_count\""
-              aggregation = { alignmentPeriod = "300s", perSeriesAligner = "ALIGN_SUM", crossSeriesReducer = "REDUCE_SUM" }
-            } } }] }
-          }
-        },
-        {
-          xPos = 6, yPos = 8, width = 6, height = 4,
-          widget = {
-            title      = "Alerts"
-            alertChart = { name = google_monitoring_alert_policy.traffic_spike.name }
-          }
-        },
-      ]
-    }
+resource "aws_cloudwatch_dashboard" "ops" {
+  dashboard_name = "${local.name}-operations"
+  dashboard_body = jsonencode({
+    widgets = concat(
+      [for i, k in ["requests", "concurrency", "latency", "duration", "glue", "athena"] : {
+        type   = "metric"
+        x      = (i % 2) * 12
+        y      = floor(i / 2) * 6
+        width  = 12
+        height = 6
+        properties = {
+          title   = local.metric_widget[k].title
+          metrics = local.metric_widget[k].metrics
+          region  = var.region
+          period  = 60
+          view    = "timeSeries"
+          stacked = false
+        }
+      }],
+      [{
+        type   = "alarm"
+        x      = 0
+        y      = 18
+        width  = 24
+        height = 3
+        properties = {
+          title = "Alarms"
+          alarms = [aws_cloudwatch_metric_alarm.traffic_spike.arn, aws_cloudwatch_metric_alarm.latency.arn,
+            aws_cloudwatch_metric_alarm.server_errors.arn, aws_cloudwatch_metric_alarm.lambda_throttles.arn,
+          aws_cloudwatch_metric_alarm.lambda_errors.arn]
+        }
+      }]
+    )
   })
 }

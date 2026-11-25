@@ -1,7 +1,7 @@
 """Independent raw row counts, read from Parquet file METADATA (no Spark involved).
 
   python validation/raw_counts.py data/raw  > report/raw_counts.csv
-  python validation/raw_counts.py gs://MY_BUCKET/raw > report/raw_counts.csv   (needs gcloud auth)
+  python validation/raw_counts.py s3://MY_BUCKET/raw > report/raw_counts.csv    (needs AWS credentials)
 
 check_results.py compares these numbers with Spark's dq_summary.total_rows: they must match exactly.
 """

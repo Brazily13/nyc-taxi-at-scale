@@ -42,14 +42,27 @@ jobs:
       - run: terraform init -backend=false -input=false
       - run: terraform validate
 
-  container:
-    name: Build API image
+  lambda-package:
+    name: Build Lambda package
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -f api/Dockerfile -t nyc-taxi-api:ci .
-      - name: Container starts and answers /api/health
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build the exact zip that deploy.yml uploads
+        run: scripts/build_lambda.sh
+      - name: Package answers an API Gateway event for /api/health
         run: |
-          docker run -d --name api -p 8080:8080 -e DATA_BACKEND=csv -e DATA_DIR=/tmp nyc-taxi-api:ci
-          for i in $(seq 1 20); do curl -sf localhost:8080/api/health && exit 0; sleep 1; done
-          docker logs api; exit 1
+          cd build/lambda
+          python - <<'PY'
+          import json
+          from api.lambda_handler import handler
+          ev = {"version": "2.0", "routeKey": "GET /api/health", "rawPath": "/api/health", "rawQueryString": "",
+                "headers": {"host": "ci"}, "isBase64Encoded": False,
+                "requestContext": {"http": {"method": "GET", "path": "/api/health", "protocol": "HTTP/1.1",
+                                            "sourceIp": "127.0.0.1", "userAgent": "ci"}, "requestId": "ci", "stage": "$default"}}
+          r = handler(ev, None)
+          assert r["statusCode"] == 200, r
+          print(json.loads(r["body"]))
+          PY

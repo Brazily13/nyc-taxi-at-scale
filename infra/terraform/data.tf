@@ -1,83 +1,181 @@
-# ------------------------------------------------------------------ encryption at rest (CMEK)
-resource "google_kms_key_ring" "tlc" {
-  name       = "tlc-keyring"
-  location   = var.region
-  depends_on = [google_project_service.apis]
+# ------------------------------------------------------------------ encryption at rest (customer-managed KMS key)
+data "aws_iam_policy_document" "kms" {
+  # The account (and so IAM policies) controls the key; nobody outside the account can use it.
+  statement {
+    sid       = "AccountAdmin"
+    actions   = ["kms:*"]
+    resources = ["*"]
+    principals {
+      type        = "AWS"
+      identifiers = ["arn:${data.aws_partition.this.partition}:iam::${local.account_id}:root"]
+    }
+  }
+  # CloudWatch Logs encrypts our log groups (API, Lambda, Glue) with this key.
+  statement {
+    sid       = "CloudWatchLogs"
+    actions   = ["kms:Encrypt*", "kms:Decrypt*", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:Describe*"]
+    resources = ["*"]
+    principals {
+      type        = "Service"
+      identifiers = ["logs.${var.region}.amazonaws.com"]
+    }
+    condition {
+      test     = "ArnLike"
+      variable = "kms:EncryptionContext:aws:logs:arn"
+      values   = ["arn:${data.aws_partition.this.partition}:logs:${var.region}:${local.account_id}:*"]
+    }
+  }
+  # CloudWatch alarms and EventBridge publish to the encrypted SNS alert topic.
+  statement {
+    sid       = "AlarmsPublishToEncryptedTopic"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey*"]
+    resources = ["*"]
+    principals {
+      type        = "Service"
+      identifiers = ["cloudwatch.amazonaws.com", "events.amazonaws.com"]
+    }
+  }
 }
 
-resource "google_kms_crypto_key" "data" {
-  name            = "tlc-data-key"
-  key_ring        = google_kms_key_ring.tlc.id
-  rotation_period = "7776000s" # 90 days
+resource "aws_kms_key" "data" {
+  description             = "NYC taxi: data lake, query results, logs and alerts"
+  enable_key_rotation     = true # yearly automatic rotation
+  deletion_window_in_days = 7
+  policy                  = data.aws_iam_policy_document.kms.json
 }
 
-data "google_storage_project_service_account" "gcs" {
-  depends_on = [google_project_service.apis]
-}
-
-data "google_bigquery_default_service_account" "bq" {
-  depends_on = [google_project_service.apis]
-}
-
-# Only the Google storage/BigQuery service agents may use the key.
-resource "google_kms_crypto_key_iam_member" "gcs_uses_key" {
-  crypto_key_id = google_kms_crypto_key.data.id
-  role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member        = "serviceAccount:${data.google_storage_project_service_account.gcs.email_address}"
-}
-
-resource "google_kms_crypto_key_iam_member" "bq_uses_key" {
-  crypto_key_id = google_kms_crypto_key.data.id
-  role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member        = "serviceAccount:${data.google_bigquery_default_service_account.bq.email}"
+resource "aws_kms_alias" "data" {
+  name          = "alias/${local.name}-data"
+  target_key_id = aws_kms_key.data.key_id
 }
 
 # ------------------------------------------------------------------ data lake bucket
-resource "google_storage_bucket" "data" {
-  name                        = var.data_bucket
-  location                    = var.region
-  uniform_bucket_level_access = true
-  public_access_prevention    = "enforced"
-  force_destroy               = true # student project: easy cleanup
-
-  encryption {
-    default_kms_key_name = google_kms_crypto_key.data.id
-  }
-
-  # Cost: raw files are rarely read after processing -> cheaper storage class after 30 days.
-  lifecycle_rule {
-    condition {
-      age            = 30
-      matches_prefix = ["raw/"]
-    }
-    action {
-      type          = "SetStorageClass"
-      storage_class = "NEARLINE"
-    }
-  }
-  lifecycle_rule {
-    condition {
-      age            = 14
-      matches_prefix = ["mr/", "tmp/"]
-    }
-    action {
-      type = "Delete"
-    }
-  }
-
-  depends_on = [google_kms_crypto_key_iam_member.gcs_uses_key]
+# raw/ (TLC Parquet) -> curated/ (cleaned, partitioned) -> results/ (10 CSV tables)
+# code/ (Spark jobs), tables/ (Athena copies of results), athena-results/, tmp/
+resource "aws_s3_bucket" "data" {
+  bucket        = local.data_bucket
+  force_destroy = true # student project: easy cleanup
 }
 
-# ------------------------------------------------------------------ BigQuery (managed database for the app)
-resource "google_bigquery_dataset" "tlc" {
-  dataset_id                 = "tlc"
-  location                   = var.region
-  description                = "NYC taxi result tables loaded from the Spark pipeline"
-  delete_contents_on_destroy = true
+resource "aws_s3_bucket_public_access_block" "data" {
+  bucket                  = aws_s3_bucket.data.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
 
-  default_encryption_configuration {
-    kms_key_name = google_kms_crypto_key.data.id
+resource "aws_s3_bucket_ownership_controls" "data" {
+  bucket = aws_s3_bucket.data.id
+  rule {
+    object_ownership = "BucketOwnerEnforced" # no ACLs at all: IAM decides
   }
+}
 
-  depends_on = [google_kms_crypto_key_iam_member.bq_uses_key]
+resource "aws_s3_bucket_server_side_encryption_configuration" "data" {
+  bucket = aws_s3_bucket.data.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.data.arn
+    }
+    bucket_key_enabled = true # fewer KMS calls = lower cost
+  }
+}
+
+# Encryption in transit: refuse any request that isn't HTTPS.
+data "aws_iam_policy_document" "data_bucket" {
+  statement {
+    sid       = "DenyInsecureTransport"
+    effect    = "Deny"
+    actions   = ["s3:*"]
+    resources = [aws_s3_bucket.data.arn, "${aws_s3_bucket.data.arn}/*"]
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_s3_bucket_policy" "data" {
+  bucket     = aws_s3_bucket.data.id
+  policy     = data.aws_iam_policy_document.data_bucket.json
+  depends_on = [aws_s3_bucket_public_access_block.data]
+}
+
+# Cost: raw files are rarely read after processing; temporary output is deleted.
+resource "aws_s3_bucket_lifecycle_configuration" "data" {
+  bucket = aws_s3_bucket.data.id
+  rule {
+    id     = "raw-to-infrequent-access"
+    status = "Enabled"
+    filter {
+      prefix = "raw/"
+    }
+    transition {
+      days          = 30
+      storage_class = "STANDARD_IA"
+    }
+  }
+  rule {
+    id     = "expire-temporary"
+    status = "Enabled"
+    filter {
+      prefix = "tmp/"
+    }
+    expiration {
+      days = 7
+    }
+  }
+  rule {
+    id     = "expire-query-results"
+    status = "Enabled"
+    filter {
+      prefix = "athena-results/"
+    }
+    expiration {
+      days = 7
+    }
+  }
+  rule {
+    id     = "abort-incomplete-uploads"
+    status = "Enabled"
+    filter {}
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 2
+    }
+  }
+}
+
+# ------------------------------------------------------------------ query layer: Glue Data Catalog + Athena
+# The tables themselves are (re)created by the pipeline (tools/load_athena.py), because their
+# columns come from the Spark output.
+resource "aws_glue_catalog_database" "tlc" {
+  name        = "tlc"
+  description = "NYC taxi result tables (CSV) and curated trips (Parquet)"
+}
+
+resource "aws_athena_workgroup" "tlc" {
+  name          = "tlc"
+  force_destroy = true
+  configuration {
+    enforce_workgroup_configuration    = true
+    publish_cloudwatch_metrics_enabled = true
+    bytes_scanned_cutoff_per_query     = var.athena_scan_limit_gb * 1024 * 1024 * 1024
+    engine_version {
+      selected_engine_version = "Athena engine version 3"
+    }
+    result_configuration {
+      output_location = "s3://${aws_s3_bucket.data.bucket}/athena-results/"
+      encryption_configuration {
+        encryption_option = "SSE_KMS"
+        kms_key_arn       = aws_kms_key.data.arn
+      }
+    }
+  }
 }

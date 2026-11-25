@@ -1,6 +1,6 @@
 """Shared logic for the NYC TLC pipeline.
 
-Used by clean.py and aggregate.py (on Dataproc and locally) and by the tests.
+Used by clean.py and aggregate.py (on AWS Glue and locally) and by the tests.
 Keeping it in one module means the code under test is exactly the code that runs on the cluster.
 """
 from __future__ import annotations
@@ -61,7 +61,7 @@ def _hadoop_fs(spark: SparkSession, uri: str):
 
 
 def list_source_files(spark: SparkSession, raw_base: str, services, years) -> list[tuple[str, str, int, int]]:
-    """List raw monthly files as (path, service, year, month). Works for local paths and gs://."""
+    """List raw monthly files as (path, service, year, month). Works for local paths and s3://."""
     years = set(years)
     found = []
     for service in services:
@@ -343,7 +343,7 @@ SORT_KEYS = {
 
 
 def write_single_csv(spark: SparkSession, df: DataFrame, dest: str) -> None:
-    """Write `df` as ONE csv file at exactly `dest` (e.g. gs://b/results/monthly_trips.csv)."""
+    """Write `df` as ONE csv file at exactly `dest` (e.g. s3://b/results/monthly_trips.csv)."""
     tmp = dest + "._tmp"
     # coalesce (not repartition) keeps the sort order the caller applied.
     df.coalesce(1).write.mode("overwrite").option("header", True).csv(tmp)

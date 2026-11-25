@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--service", default="yellow")
     ap.add_argument("--year", type=int, default=2023)
     ap.add_argument("--master", default=None)
-    a = ap.parse_args()
+    a, _ = ap.parse_known_args()
     spark = tc.get_spark(f"tlc-mr-{a.mode}", a.master)
     t0 = time.time()
     if a.mode == "export":

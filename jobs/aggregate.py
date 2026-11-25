@@ -4,6 +4,7 @@ Output: <out>/results/<table>.csv. These files feed the dashboard and the valida
 
 Local:    python jobs/aggregate.py --curated data/local_out/curated/trips \
               --zones data/raw/taxi_zone_lookup.csv --out data/local_out
+AWS Glue: job nyc-taxi-aggregate (infra/terraform/pipeline.tf), run after clean by infra/run_pipeline.sh
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ def main():
     ap.add_argument("--zones", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--master", default=None)
-    a = ap.parse_args()
+    a, _ = ap.parse_known_args()   # Glue adds its own arguments (--JOB_ID, --TempDir, ...)
 
     spark = tc.get_spark("tlc-aggregate", a.master)
     t0 = time.time()

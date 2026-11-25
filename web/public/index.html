@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NYC Taxi at Scale</title>
-  <meta name="description" content="Validated insights from two billion NYC taxi and rideshare trips, processed with Spark on Google Cloud.">
+  <meta name="description" content="Validated insights from two billion NYC taxi and rideshare trips, processed with Spark on AWS.">
   <meta name="theme-color" content="#0b1020">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚕</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
       <div class="hero-content">
         <div class="logo"><span class="logo-mark">🚕</span><span>NYC Taxi at Scale</span></div>
         <h1 id="login-title">Two billion New York rides,<br><span class="hl">one dashboard.</span></h1>
-        <p class="hero-sub">Every yellow cab, green cab, Uber and Lyft trip since 2019, cleaned and validated with Apache Spark on Google Cloud, then turned into answers.</p>
+        <p class="hero-sub">Every yellow cab, green cab, Uber and Lyft trip since 2019, cleaned and validated with Apache Spark on AWS, then turned into answers.</p>
         <ul class="hero-stats">
           <li><strong>2B+</strong><span>trips processed</span></li>
           <li><strong>2019–2026</strong><span>monthly records</span></li>
@@ -69,18 +69,23 @@
             <span>Email</span>
             <input id="email" type="email" required autocomplete="username" placeholder="you@example.com">
           </label>
-          <label class="field">
+          <label class="field" id="password-field">
             <span>Password</span>
             <div class="pw-wrap">
-              <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+              <input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
               <button type="button" id="pw-toggle" class="pw-toggle" aria-label="Show password">Show</button>
             </div>
           </label>
+          <label class="field hidden" id="code-field">
+            <span>Verification code</span>
+            <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="6-digit code from the email">
+          </label>
           <button type="submit" class="btn-primary" id="submit-btn"><span class="btn-label">Sign in</span><span class="spinner" aria-hidden="true"></span></button>
           <p id="login-error" class="form-error" role="alert"></p>
+          <button type="button" id="resend-btn" class="link-btn hidden">Send a new code</button>
         </form>
         <p id="env-note" class="env-note"></p>
-        <p class="secure-note">🔒 Encrypted connection · Firebase Authentication</p>
+        <p class="secure-note">🔒 Encrypted connection · Amazon Cognito</p>
       </div>
     </div>
   </section>
@@ -171,7 +176,7 @@
       </main>
     </div>
     <footer class="footer">
-      Data: NYC Taxi &amp; Limousine Commission trip records · Processed with Apache Spark on Google Cloud Dataproc
+      Data: NYC Taxi &amp; Limousine Commission trip records · Processed with Apache Spark on AWS Glue
     </footer>
   </div>
 

@@ -1,9 +1,9 @@
-# Production API image. Pinned to the exact versions the test suite runs against;
+# Production API (AWS Lambda, Python 3.12). Pinned to the exact versions the test suite runs against;
 # re-check with: .venv/bin/pip-audit -r api/requirements.txt
+# boto3 is pinned too (instead of using the copy inside the Lambda runtime) so tests and production match.
 fastapi==0.165.0
 starlette==1.10.0
-uvicorn[standard]==0.54.0
-firebase-admin==7.8.0
-google-cloud-bigquery==3.47.0
+mangum==0.22.0
+PyJWT[crypto]==2.15.1
+boto3==1.44.11
 pandas==3.1.1
-db-dtypes==1.9.0

@@ -1,13 +1,17 @@
 """NYC Taxi at Scale: dashboard API (FastAPI).
 
-Runs locally (results from CSV files) and on Cloud Run (results from BigQuery).
+Runs locally (results from CSV files) and on AWS Lambda behind API Gateway (results from Athena).
 
 Environment
-  DATA_BACKEND          csv (default) | bigquery
+  DATA_BACKEND          csv (default) | athena
   DATA_DIR              folder with <table>.csv            (csv backend; default: ../data/results)
-  BQ_DATASET            e.g. my-project.tlc                (bigquery backend)
-  FIREBASE_PROJECT_ID   Firebase / Identity Platform project (default: demo-nyc-taxi for the local emulator)
-  FIREBASE_AUTH_EMULATOR_HOST  set locally (e.g. 127.0.0.1:9099) so tokens come from the emulator
+  ATHENA_DATABASE       Glue Data Catalog database, e.g. tlc   (athena backend)
+  ATHENA_WORKGROUP      Athena workgroup (holds the encrypted result location and the scan limit)
+  COGNITO_REGION        Region of the Cognito user pool (default eu-north-1)
+  COGNITO_USER_POOL_ID  e.g. eu-north-1_AbCdEf123
+  COGNITO_CLIENT_ID     the web app client; tokens must be issued to it
+  COGNITO_JWKS_URL      local/tests only: where to fetch signing keys instead of Cognito
+  COGNITO_LOCAL_ENDPOINT  local only: the local Cognito (moto) that /__cognito forwards to
   SERVE_WEB             1 = also serve ../web as the front end (local dev only)
   CACHE_TTL_SECONDS     how long result tables stay in memory (default 300)
 """
@@ -23,13 +27,18 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_BACKEND = os.getenv("DATA_BACKEND", "csv")
 DATA_DIR = Path(os.getenv("DATA_DIR", ROOT / "data" / "results"))
-BQ_DATASET = os.getenv("BQ_DATASET", "")
-FIREBASE_PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "demo-nyc-taxi")
+ATHENA_DATABASE = os.getenv("ATHENA_DATABASE", "tlc")
+ATHENA_WORKGROUP = os.getenv("ATHENA_WORKGROUP", "tlc")
+COGNITO_REGION = os.getenv("COGNITO_REGION", "eu-north-1")
+COGNITO_USER_POOL_ID = os.getenv("COGNITO_USER_POOL_ID", "")
+COGNITO_CLIENT_ID = os.getenv("COGNITO_CLIENT_ID", "")
+COGNITO_ISSUER = f"https://cognito-idp.{COGNITO_REGION}.amazonaws.com/{COGNITO_USER_POOL_ID}"
+COGNITO_JWKS_URL = os.getenv("COGNITO_JWKS_URL") or f"{COGNITO_ISSUER}/.well-known/jwks.json"
 CACHE_TTL = int(os.getenv("CACHE_TTL_SECONDS", "300"))
 
 TABLES = {"dq_summary", "monthly_trips", "hour_dow", "zone_pickups", "zone_month_counts", "borough_stats",
@@ -38,17 +47,20 @@ REJECT_REASONS = ["missing_timestamp", "pickup_outside_file_month", "bad_duratio
                   "bad_distance", "bad_speed", "negative_fare", "bad_zone"]
 ALLOWED_SERVICES = {"yellow", "green", "fhvhv"}
 
-# Safety guard: the Auth emulator disables token signature checks. It must never be active
-# when serving real data (BigQuery backend = production), so refuse to start in that case.
-if DATA_BACKEND == "bigquery" and os.getenv("FIREBASE_AUTH_EMULATOR_HOST"):
-    raise RuntimeError("FIREBASE_AUTH_EMULATOR_HOST must not be set in production")
+# Safety guard: the local overrides (signing keys from a file or the local Cognito, a proxy to it)
+# must never be active when serving real data (Athena backend = production), so refuse to start.
+if DATA_BACKEND == "athena":
+    for _var in ("COGNITO_JWKS_URL", "COGNITO_LOCAL_ENDPOINT", "SERVE_WEB"):
+        if os.getenv(_var):
+            raise RuntimeError(f"{_var} must not be set in production")
 
-# ---------------------------------------------------------------- logging (JSON -> Cloud Logging)
+# ---------------------------------------------------------------- logging (JSON -> CloudWatch Logs)
 log = logging.getLogger("api")
 _h = logging.StreamHandler(sys.stdout)
 _h.setFormatter(logging.Formatter("%(message)s"))
 log.addHandler(_h)
 log.setLevel(logging.INFO)
+log.propagate = False
 
 # No interactive docs and no published schema: nothing to help an attacker map the API.
 app = FastAPI(title="NYC Taxi at Scale API", docs_url=None, redoc_url=None, openapi_url=None)
@@ -66,43 +78,52 @@ async def security_and_logging(request: Request, call_next):
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     if not request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-cache"   # always revalidate, so new deploys show at once
-        # Same policy Firebase Hosting sends in production (web/firebase.json), plus the local emulator.
+        # Same policy CloudFront sends in production (infra/terraform/app.tf). Locally the login
+        # calls go to this server (/__cognito), so 'self' covers them.
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self' https://www.gstatic.com; "
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; "
-            "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com "
-            "http://127.0.0.1:9099; frame-ancestors 'none'")
+            "default-src 'self'; script-src 'self'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+            "img-src 'self' data: blob:; "
+            f"connect-src 'self' https://cognito-idp.{COGNITO_REGION}.amazonaws.com; frame-ancestors 'none'")
     if request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "private, max-age=60"
-        log.info(json.dumps({"severity": "INFO", "message": "request", "path": request.url.path,
+        log.info(json.dumps({"level": "INFO", "message": "request", "path": request.url.path,
                              "status": response.status_code, "latency_ms": round(ms, 1)}))
     return response
 
 
-# ---------------------------------------------------------------- authentication
-_firebase_ready = False
-_firebase_lock = threading.Lock()
+# ---------------------------------------------------------------- authentication (Amazon Cognito)
+_jwks = None
+_jwks_lock = threading.Lock()
 
 
-def _verify_firebase_token(token: str) -> dict:
-    global _firebase_ready
-    import firebase_admin
-    from firebase_admin import auth
-    with _firebase_lock:
-        if not _firebase_ready:
-            firebase_admin.initialize_app(options={"projectId": FIREBASE_PROJECT_ID})
-            _firebase_ready = True
-    return auth.verify_id_token(token)
+def _verify_token(token: str) -> dict:
+    """Check a Cognito ID token: RS256 signature from the pool's keys, issuer, audience (our web
+    client), expiry, and that it is an ID token (not an access token)."""
+    global _jwks
+    import jwt
+    if not (COGNITO_USER_POOL_ID and COGNITO_CLIENT_ID):
+        raise ValueError("authentication is not configured")
+    with _jwks_lock:
+        if _jwks is None:
+            _jwks = jwt.PyJWKClient(COGNITO_JWKS_URL, lifespan=3600, timeout=5)
+    key = _jwks.get_signing_key_from_jwt(token)
+    claims = jwt.decode(token, key.key, algorithms=["RS256"], audience=COGNITO_CLIENT_ID,
+                        issuer=COGNITO_ISSUER, leeway=30,
+                        options={"require": ["exp", "iat", "iss", "aud", "sub"]})
+    if claims.get("token_use") != "id":
+        raise ValueError("not an ID token")
+    return {"uid": claims["sub"], "email": claims.get("email")}
 
 
 def current_user(request: Request) -> dict:
-    """Every data endpoint depends on this: no valid Firebase ID token -> 401."""
+    """Every data endpoint depends on this: no valid Cognito ID token -> 401."""
     header = request.headers.get("Authorization", "")
     if not header.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Login required",
                             headers={"WWW-Authenticate": "Bearer"})
     try:
-        return _verify_firebase_token(header.removeprefix("Bearer ").strip())
+        return _verify_token(header.removeprefix("Bearer ").strip())
     except Exception:
         raise HTTPException(status_code=401, detail="Invalid or expired token",
                             headers={"WWW-Authenticate": "Bearer"})
@@ -111,18 +132,52 @@ def current_user(request: Request) -> dict:
 # ---------------------------------------------------------------- data access (cached)
 _cache: dict[str, tuple[float, pd.DataFrame]] = {}
 _cache_lock = threading.Lock()
+_aws: dict = {}
+
+
+def _client(name: str):
+    if name not in _aws:          # one client per service, reused across Lambda invocations
+        import boto3
+        _aws[name] = boto3.client(name)
+    return _aws[name]
+
+
+def _athena_table(name: str) -> pd.DataFrame:
+    """SELECT * through Athena, then read Athena's (KMS-encrypted) result file from S3."""
+    athena = _client("athena")
+    for attempt in range(6):      # Athena limits concurrent queries per account: back off and retry
+        try:
+            qid = athena.start_query_execution(
+                QueryString=f'SELECT * FROM "{name}"',   # name is from the TABLES allow-list
+                QueryExecutionContext={"Database": ATHENA_DATABASE},
+                WorkGroup=ATHENA_WORKGROUP)["QueryExecutionId"]
+            break
+        except athena.exceptions.TooManyRequestsException:
+            time.sleep(min(0.4 * 2 ** attempt, 5))
+    else:
+        raise RuntimeError("Athena is busy")
+    deadline = time.time() + 20
+    while True:
+        q = athena.get_query_execution(QueryExecutionId=qid)["QueryExecution"]
+        state = q["Status"]["State"]
+        if state == "SUCCEEDED":
+            break
+        if state in ("FAILED", "CANCELLED"):
+            reason = q["Status"].get("StateChangeReason", "")
+            if "does not exist" in reason or "TABLE_NOT_FOUND" in reason:
+                return pd.DataFrame()                   # table not loaded yet
+            raise RuntimeError(f"Athena query {state}: {reason}")
+        if time.time() > deadline:
+            athena.stop_query_execution(QueryExecutionId=qid)
+            raise TimeoutError("Athena query took too long")
+        time.sleep(0.2)
+    bucket, key = q["ResultConfiguration"]["OutputLocation"].removeprefix("s3://").split("/", 1)
+    return pd.read_csv(_client("s3").get_object(Bucket=bucket, Key=key)["Body"])
 
 
 def _load(name: str) -> pd.DataFrame:
-    if DATA_BACKEND == "bigquery":
-        from google.cloud import bigquery
-        client = bigquery.Client()
-        try:
-            return client.query(f"SELECT * FROM `{BQ_DATASET}.{name}`").to_dataframe(create_bqstorage_client=False)
-        except Exception as e:  # table not loaded yet
-            if "Not found" in str(e):
-                return pd.DataFrame()
-            raise
+    if DATA_BACKEND == "athena":
+        return _athena_table(name)
     path = DATA_DIR / f"{name}.csv"
     if not path.exists():
         path = ROOT / "report" / f"{name}.csv"      # benchmark files live in report/
@@ -291,7 +346,7 @@ def performance(user: dict = Depends(current_user)):
 
 @app.exception_handler(Exception)
 async def unhandled(request: Request, exc: Exception):
-    log.error(json.dumps({"severity": "ERROR", "message": "unhandled", "path": request.url.path,
+    log.error(json.dumps({"level": "ERROR", "message": "unhandled", "path": request.url.path,
                           "error": repr(exc)}))
     return JSONResponse(status_code=500, content={"detail": "Internal error"})
 
@@ -299,4 +354,19 @@ async def unhandled(request: Request, exc: Exception):
 # ---------------------------------------------------------------- local dev: serve the front end too
 if os.getenv("SERVE_WEB") == "1":
     from fastapi.staticfiles import StaticFiles
+
+    _local_cognito = os.getenv("COGNITO_LOCAL_ENDPOINT")
+    if _local_cognito:
+        # The local Cognito (moto) has no CORS support, so the page sends its login calls here
+        # (same origin) and this forwards them. Never enabled in production (see the guard above).
+        @app.post("/__cognito")
+        async def local_cognito(request: Request):
+            import httpx
+            async with httpx.AsyncClient(timeout=10) as c:
+                r = await c.post(_local_cognito, content=await request.body(), headers={
+                    "Content-Type": "application/x-amz-json-1.1",
+                    "X-Amz-Target": request.headers.get("x-amz-target", "")})
+            return Response(content=r.content, status_code=r.status_code,
+                            media_type="application/x-amz-json-1.1")
+
     app.mount("/", StaticFiles(directory=ROOT / "web" / "public", html=True), name="web")

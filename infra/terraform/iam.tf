@@ -1,133 +1,94 @@
-# ------------------------------------------------------------------ least-privilege service accounts
-# One identity per component. Roles are granted on the specific bucket/dataset wherever GCP allows it.
+# ------------------------------------------------------------------ CI/CD identity (GitHub Actions)
+# The free plan's service control policy denies iam:*Provider*, so GitHub's keyless OIDC login is
+# not possible on this account. Instead GitHub Actions uses ONE IAM user whose access key is stored
+# as an encrypted GitHub secret. It can deploy code and run the pipeline, nothing else: it cannot
+# change IAM, KMS, networking or any Terraform-managed setting (Terraform is applied by the project
+# lead). Create the key with the CLI (README), so it never appears in Terraform state; rotate or
+# delete it after the demo.
 
-resource "google_service_account" "dataproc" {
-  account_id   = "sa-dataproc"
-  display_name = "Dataproc cluster VMs (Spark jobs)"
-  depends_on   = [google_project_service.apis]
+resource "aws_iam_user" "ci" {
+  name = "${local.name}-ci"
+  path = "/ci/"
 }
 
-resource "google_service_account" "api" {
-  account_id   = "sa-api"
-  display_name = "Cloud Run dashboard API (read-only results)"
-  depends_on   = [google_project_service.apis]
-}
-
-resource "google_service_account" "deployer" {
-  account_id   = "sa-deployer"
-  display_name = "GitHub Actions deployer (keyless via Workload Identity Federation)"
-  depends_on   = [google_project_service.apis]
-}
-
-# --- Dataproc VMs: run Spark, read/write ONLY our bucket.
-resource "google_project_iam_member" "dataproc_worker" {
-  project = var.project_id
-  role    = "roles/dataproc.worker"
-  member  = "serviceAccount:${google_service_account.dataproc.email}"
-}
-
-resource "google_storage_bucket_iam_member" "dataproc_bucket" {
-  bucket = google_storage_bucket.data.name
-  role   = "roles/storage.objectAdmin"
-  member = "serviceAccount:${google_service_account.dataproc.email}"
-}
-
-# --- API: read ONLY the results dataset. No access to the bucket at all.
-resource "google_bigquery_dataset_iam_member" "api_reads_results" {
-  dataset_id = google_bigquery_dataset.tlc.dataset_id
-  role       = "roles/bigquery.dataViewer"
-  member     = "serviceAccount:${google_service_account.api.email}"
-}
-
-resource "google_project_iam_member" "api_runs_queries" {
-  project = var.project_id
-  role    = "roles/bigquery.jobUser"
-  member  = "serviceAccount:${google_service_account.api.email}"
-}
-
-# --- Deployer (CI/CD): deploy the app and run the data pipeline, nothing more.
 locals {
-  deployer_project_roles = [
-    "roles/firebasehosting.admin",             # deploy the static site
-    "roles/dataproc.editor",                   # run the pipeline workflow
-    "roles/bigquery.jobUser",                  # load results into BigQuery
-    "roles/serviceusage.serviceUsageConsumer", # required by firebase-tools
+  glue_job_arns = [for j in aws_glue_job.job : j.arn]
+  catalog_arns = [
+    "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:catalog",
+    "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:database/${aws_glue_catalog_database.tlc.name}",
+    "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:table/${aws_glue_catalog_database.tlc.name}/*",
   ]
 }
 
-resource "google_project_iam_member" "deployer" {
-  for_each = toset(local.deployer_project_roles)
-  project  = var.project_id
-  role     = each.value
-  member   = "serviceAccount:${google_service_account.deployer.email}"
-}
-
-# Deploy new revisions of THIS service only (not every Cloud Run service in the project).
-resource "google_cloud_run_v2_service_iam_member" "deployer_deploys_api" {
-  name     = google_cloud_run_v2_service.api.name
-  location = google_cloud_run_v2_service.api.location
-  role     = "roles/run.developer"
-  member   = "serviceAccount:${google_service_account.deployer.email}"
-}
-
-resource "google_artifact_registry_repository_iam_member" "deployer_push" {
-  location   = google_artifact_registry_repository.images.location
-  repository = google_artifact_registry_repository.images.name
-  role       = "roles/artifactregistry.writer"
-  member     = "serviceAccount:${google_service_account.deployer.email}"
-}
-
-resource "google_storage_bucket_iam_member" "deployer_bucket" {
-  bucket = google_storage_bucket.data.name
-  role   = "roles/storage.objectAdmin"
-  member = "serviceAccount:${google_service_account.deployer.email}"
-}
-
-resource "google_bigquery_dataset_iam_member" "deployer_loads_results" {
-  dataset_id = google_bigquery_dataset.tlc.dataset_id
-  role       = "roles/bigquery.dataEditor"
-  member     = "serviceAccount:${google_service_account.deployer.email}"
-}
-
-# The deployer may act as the API and Dataproc identities (to attach them), and no others.
-resource "google_service_account_iam_member" "deployer_acts_as_api" {
-  service_account_id = google_service_account.api.name
-  role               = "roles/iam.serviceAccountUser"
-  member             = "serviceAccount:${google_service_account.deployer.email}"
-}
-
-resource "google_service_account_iam_member" "deployer_acts_as_dataproc" {
-  service_account_id = google_service_account.dataproc.name
-  role               = "roles/iam.serviceAccountUser"
-  member             = "serviceAccount:${google_service_account.deployer.email}"
-}
-
-# ------------------------------------------------------------------ keyless GitHub -> GCP (no JSON keys anywhere)
-resource "google_iam_workload_identity_pool" "github" {
-  workload_identity_pool_id = "github"
-  display_name              = "GitHub Actions"
-  depends_on                = [google_project_service.apis]
-}
-
-resource "google_iam_workload_identity_pool_provider" "github" {
-  workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
-  workload_identity_pool_provider_id = "github-oidc"
-  display_name                       = "GitHub OIDC"
-  attribute_mapping = {
-    "google.subject"       = "assertion.sub"
-    "attribute.repository" = "assertion.repository"
-    "attribute.ref"        = "assertion.ref"
+data "aws_iam_policy_document" "ci" {
+  # --- deploy.yml: new API code + front end
+  statement {
+    sid       = "UpdateApiCodeOnly"
+    actions   = ["lambda:UpdateFunctionCode", "lambda:GetFunction", "lambda:GetFunctionConfiguration"]
+    resources = [aws_lambda_function.api.arn]
   }
-  # Only workflows from OUR repository's main branch can obtain credentials
-  # (a pushed feature branch or a pull request cannot deploy).
-  attribute_condition = "assertion.repository == '${var.github_repo}' && assertion.ref == 'refs/heads/main'"
-  oidc {
-    issuer_uri = "https://token.actions.githubusercontent.com"
+  statement {
+    sid       = "PublishSite"
+    actions   = ["s3:ListBucket", "s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
+    resources = [aws_s3_bucket.web.arn, "${aws_s3_bucket.web.arn}/*"]
+  }
+  statement {
+    sid       = "RefreshCdn"
+    actions   = ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"]
+    resources = [aws_cloudfront_distribution.site.arn]
+  }
+  # --- ingest.yml + pipeline.yml: data lake (the CI user can't delete raw or curated data)
+  statement {
+    sid       = "ListDataLake"
+    actions   = ["s3:ListBucket", "s3:GetBucketLocation"]
+    resources = [aws_s3_bucket.data.arn]
+  }
+  statement {
+    sid     = "WriteInputsAndCode"
+    actions = ["s3:PutObject", "s3:GetObject"]
+    resources = [
+      "${aws_s3_bucket.data.arn}/raw/*",
+      "${aws_s3_bucket.data.arn}/code/*",
+    ]
+  }
+  statement {
+    sid       = "ReadResultsAndCuratedForValidation"
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.data.arn}/results/*", "${aws_s3_bucket.data.arn}/curated/*"]
+  }
+  statement {
+    sid     = "PublishTablesAndQuery"
+    actions = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload"]
+    resources = [
+      "${aws_s3_bucket.data.arn}/tables/*",
+      "${aws_s3_bucket.data.arn}/athena-results/*",
+    ]
+  }
+  statement {
+    sid       = "UseDataKey"
+    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey*", "kms:DescribeKey"]
+    resources = [aws_kms_key.data.arn]
+  }
+  statement {
+    sid       = "RunPipelineJobs"
+    actions   = ["glue:StartJobRun", "glue:GetJobRun", "glue:GetJobRuns", "glue:GetJob", "glue:BatchStopJobRun"]
+    resources = local.glue_job_arns
+  }
+  statement {
+    sid = "ManageResultTables"
+    actions = ["glue:GetDatabase", "glue:GetTable", "glue:GetTables", "glue:CreateTable", "glue:UpdateTable",
+    "glue:DeleteTable", "glue:GetPartition", "glue:GetPartitions", "glue:BatchCreatePartition", "glue:CreatePartition"]
+    resources = local.catalog_arns
+  }
+  statement {
+    sid       = "RunValidationQueries"
+    actions   = ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults", "athena:StopQueryExecution"]
+    resources = [aws_athena_workgroup.tlc.arn]
   }
 }
 
-resource "google_service_account_iam_member" "github_impersonates_deployer" {
-  service_account_id = google_service_account.deployer.name
-  role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_repo}"
+resource "aws_iam_user_policy" "ci" {
+  name   = "deploy-and-run-pipeline"
+  user   = aws_iam_user.ci.name
+  policy = data.aws_iam_policy_document.ci.json
 }

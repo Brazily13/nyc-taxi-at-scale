@@ -1,65 +1,62 @@
-variable "project_id" {
-  description = "GCP project ID"
-  type        = string
-}
-
 variable "region" {
-  description = "Region for all regional resources"
+  description = "Home Region of the AWS project (the free plan only allows this one for regional resources)"
   type        = string
-  default     = "us-central1"
-}
-
-variable "data_bucket" {
-  description = "Globally unique name of the data-lake bucket (raw/, curated/, results/, code/)"
-  type        = string
+  default     = "eu-north-1"
 }
 
 variable "alert_email" {
-  description = "Email address that receives monitoring alerts"
+  description = "Email address that receives monitoring alerts and budget warnings (confirm the SNS email once)"
   type        = string
 }
 
 variable "github_repo" {
-  description = "GitHub repository allowed to deploy, as owner/name"
+  description = "GitHub repository that deploys, as owner/name (used in names and tags only)"
   type        = string
 }
 
-variable "api_image" {
-  description = "Initial container image; CI replaces it on every deploy"
+variable "glue_worker_type" {
+  description = "Glue worker size: G.1X = 4 vCPU / 16 GB (1 DPU), G.2X = 8 vCPU / 32 GB (2 DPU)"
   type        = string
-  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+  default     = "G.1X"
 }
 
-variable "api_min_instances" {
-  description = "0 = scale to zero (cheapest). Set to 1 on demo day to avoid cold starts."
-  type        = number
-  default     = 0
-}
-
-variable "api_max_instances" {
-  type    = number
-  default = 10
-}
-
-variable "api_concurrency" {
-  description = "Max concurrent requests per Cloud Run instance; lower = scales out sooner"
-  type        = number
-  default     = 20
-}
-
-variable "traffic_alert_rps" {
-  description = "Requests/second that trigger the 'traffic spike' alert (fires during the load test)"
+variable "glue_workers" {
+  description = "Default number of Glue workers per job (the pipeline can override it per run)"
   type        = number
   default     = 10
 }
 
-variable "billing_account_id" {
-  description = "Billing account ID (XXXXXX-XXXXXX-XXXXXX) for the budget alert; empty = skip budget"
-  type        = string
-  default     = ""
+variable "api_memory_mb" {
+  description = "Lambda memory; CPU grows with memory, so 1024 MB keeps pandas responses fast"
+  type        = number
+  default     = 1024
+}
+
+variable "api_throttle_rps" {
+  description = "API Gateway steady-state limit (requests/second); protects the bill from abuse"
+  type        = number
+  default     = 100
+}
+
+variable "api_throttle_burst" {
+  type    = number
+  default = 200
+}
+
+variable "traffic_alert_per_minute" {
+  description = "Requests per minute that trigger the 'traffic spike' alarm (fires during the load test)"
+  type        = number
+  default     = 600
 }
 
 variable "budget_usd" {
-  type    = number
-  default = 20
+  description = "Monthly budget; emails at 50%, 90% and 100% (credits excluded, so real usage is tracked)"
+  type        = number
+  default     = 20
+}
+
+variable "athena_scan_limit_gb" {
+  description = "Athena refuses any single query that would scan more than this (cost guard)"
+  type        = number
+  default     = 25
 }

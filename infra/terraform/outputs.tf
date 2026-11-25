@@ -1,53 +1,46 @@
 output "app_url" {
-  value = "https://${local.app_domain}"
+  value = "https://${aws_cloudfront_distribution.site.domain_name}"
 }
 
 output "api_url" {
-  value = google_cloud_run_v2_service.api.uri
+  description = "API Gateway endpoint (the site reaches it as /api/* through CloudFront)"
+  value       = aws_apigatewayv2_api.api.api_endpoint
 }
 
-output "hosting_site" {
-  value = google_firebase_hosting_site.site.site_id
+output "data_bucket" {
+  value = aws_s3_bucket.data.bucket
 }
 
-output "bucket" {
-  value = google_storage_bucket.data.name
+output "web_bucket" {
+  value = aws_s3_bucket.web.bucket
 }
 
-output "bq_dataset" {
-  value = local.dataset_ref
+output "cognito_user_pool_id" {
+  value = aws_cognito_user_pool.users.id
 }
 
-output "image_repo" {
-  value = "${var.region}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.images.repository_id}"
+output "cognito_client_id" {
+  value = aws_cognito_user_pool_client.web.id
 }
 
-output "dataproc_service_account" {
-  value = google_service_account.dataproc.email
-}
-
-output "dataproc_subnet" {
-  value = google_compute_subnetwork.dataproc.self_link
-}
-
-output "deployer_service_account" {
-  value = google_service_account.deployer.email
-}
-
-output "workload_identity_provider" {
-  value = google_iam_workload_identity_pool_provider.github.name
+output "ci_user" {
+  description = "Create its access key with: aws iam create-access-key --user-name <this>"
+  value       = aws_iam_user.ci.name
 }
 
 output "github_variables" {
   description = "Paste these into GitHub: Settings -> Secrets and variables -> Actions -> Variables"
   value = {
-    GCP_PROJECT_ID  = var.project_id
-    GCP_REGION      = var.region
-    GCP_BUCKET      = google_storage_bucket.data.name
-    WIF_PROVIDER    = google_iam_workload_identity_pool_provider.github.name
-    DEPLOYER_SA     = google_service_account.deployer.email
-    DATAPROC_SA     = google_service_account.dataproc.email
-    DATAPROC_SUBNET = google_compute_subnetwork.dataproc.self_link
-    HOSTING_SITE    = google_firebase_hosting_site.site.site_id
+    AWS_REGION           = var.region
+    DATA_BUCKET          = aws_s3_bucket.data.bucket
+    WEB_BUCKET           = aws_s3_bucket.web.bucket
+    CLOUDFRONT_ID        = aws_cloudfront_distribution.site.id
+    APP_URL              = "https://${aws_cloudfront_distribution.site.domain_name}"
+    LAMBDA_FUNCTION      = aws_lambda_function.api.function_name
+    COGNITO_USER_POOL_ID = aws_cognito_user_pool.users.id
+    COGNITO_CLIENT_ID    = aws_cognito_user_pool_client.web.id
+    GLUE_CLEAN_JOB       = aws_glue_job.job["clean"].name
+    GLUE_AGGREGATE_JOB   = aws_glue_job.job["aggregate"].name
+    ATHENA_WORKGROUP     = aws_athena_workgroup.tlc.name
   }
 }

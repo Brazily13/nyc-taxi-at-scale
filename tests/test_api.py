@@ -43,12 +43,12 @@ def client(tmp_path_factory, monkeypatch_module):
     monkeypatch_module.setenv("DATA_DIR", str(d))
     sys.modules.pop("api.main", None)
     main = importlib.import_module("api.main")
-    # Tests don't talk to Firebase: accept the token "good", reject everything else.
+    # Tests don't talk to Cognito: accept the token "good", reject everything else.
     def fake_verify(token):
         if token != "good":
             raise ValueError("bad token")
         return {"uid": "u1", "email": "tester@example.com"}
-    monkeypatch_module.setattr(main, "_verify_firebase_token", fake_verify)
+    monkeypatch_module.setattr(main, "_verify_token", fake_verify)
     return TestClient(main.app)
 
 
