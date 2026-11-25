@@ -22,7 +22,7 @@ jobs:
   deploy:
     if: vars.DATA_BUCKET != ''
     runs-on: ubuntu-latest
-    environment: production
+    environment: production # the AWS key lives here, usable from main only
     steps:
       - uses: actions/checkout@v5
 

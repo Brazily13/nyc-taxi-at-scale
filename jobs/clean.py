@@ -36,7 +36,7 @@ def run(spark, raw_base: str, out_base: str, services, years) -> int:
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(allow_abbrev=False)   # Glue passes extra --options; never prefix-match them
     ap.add_argument("--raw", required=True, help="base path holding <service>/<service>_tripdata_YYYY-MM.parquet")
     ap.add_argument("--out", required=True, help="base output path (curated/ is created under it)")
     ap.add_argument("--services", default=",".join(tc.SERVICES))

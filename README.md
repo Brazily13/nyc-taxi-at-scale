@@ -29,7 +29,7 @@ CloudWatch dashboard + alarms ─► SNS ─► email      GitHub Actions + Terr
 | `.github/workflows/` | `ci.yml` (tests, Terraform validate, Lambda package), `deploy.yml` (Lambda + S3/CloudFront + smoke test), `pipeline.yml` (Glue → Athena → validation), `ingest.yml` (TLC → S3) |
 | `validation/` | Independent raw counts, result checks, Athena cross-check SQL |
 | `loadtest/` | Locust load test |
-| `tests/` | 48 pytest tests (Spark pipeline, API, Cognito token checks, Athena backend, Lambda handler) |
+| `tests/` | 51 pytest tests (Spark pipeline, API, Cognito token checks, Athena backend, Lambda handler) |
 | `scripts/` | Local app (`dev.sh`), local pipeline, load test, Lambda package build |
 | `data/results/` | Result CSVs from the latest run (small; committed) |
 
@@ -99,7 +99,7 @@ scripts/loadtest.sh http://127.0.0.1:8000 100 2   # → report/loadtest/*.html
    ```bash
    aws iam create-access-key --user-name nyc-taxi-ci
    ```
-   In GitHub, **Settings → Secrets and variables → Actions**: add `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` as **secrets**, and every key printed by `terraform output github_variables` as **variables**. Delete the key after the demo (`aws iam delete-access-key`).
+   In GitHub, **Settings → Environments → New environment `production`**: under *Deployment branches* allow only `main`, then add `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` as **environment secrets** (so a workflow on any other branch can't use the key). Under **Settings → Secrets and variables → Actions → Variables**, add every key printed by `terraform output github_variables`. Delete the key after the demo (`aws iam delete-access-key`).
 6. Create `config.env` from `config.env.example` using the same values (for running the scripts from your laptop).
 
 ### Load data and deploy (automated)
@@ -125,7 +125,7 @@ scripts/loadtest.sh https://<id>.cloudfront.net 200 4  # Lambda auto-scaling und
 - **Authentication:** Amazon Cognito (email + password, email-code verification, 8-character minimum). API Gateway checks the Cognito ID token before Lambda runs, and the API checks it again (signature, issuer, audience, expiry, token type). Every `/api/*` route except `/api/health` returns **401** without a valid token.
 - **In transit:** HTTPS only (CloudFront redirects HTTP; API Gateway and Cognito are HTTPS-only; S3 bucket policies deny non-HTTPS requests), HSTS, CSP, `X-Frame-Options: DENY`.
 - **At rest:** customer-managed AWS KMS key (yearly rotation) on the data bucket, Athena query results, Glue job output and logs, CloudWatch log groups and the SNS topic.
-- **Least privilege:** the Glue role reads raw data and writes curated/results only; the API's Lambda role can read only the published result tables in S3 (not `raw/` or `curated/`; it reads them directly because the account allows only 20 concurrent Athena queries); the CI user can deploy code and run the pipeline but can't change IAM, KMS or Terraform-managed settings. Both buckets block public access; the site bucket is readable only by this CloudFront distribution. API Gateway throttles at 100 requests/s.
+- **Least privilege:** the Glue role reads raw data and writes curated/results only; the API's Lambda role can read only the published result tables in S3 (not `raw/` or `curated/`; it reads them directly because the account allows only 20 concurrent Athena queries); the CI user can deploy code and run the pipeline but can't change IAM, KMS or Terraform-managed settings. Both buckets block public access; the site bucket is readable only by this CloudFront distribution. API Gateway throttles the API at 300 requests/s (burst 600).
 
 ## Validation summary
 

@@ -21,6 +21,7 @@ jobs:
   pipeline:
     if: vars.DATA_BUCKET != ''
     runs-on: ubuntu-latest
+    environment: production # the AWS key lives here, usable from main only
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v5

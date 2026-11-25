@@ -3,16 +3,17 @@
 #   scripts/loadtest.sh [host] [users] [minutes]
 #   local : scripts/loadtest.sh                                  (needs scripts/dev.sh running)
 #   cloud : scripts/loadtest.sh https://<id>.cloudfront.net 200 4
-#           (needs AWS credentials once, to create the confirmed load-test account in Cognito)
+#           (needs AWS credentials: it creates a temporary load-test account in Cognito and deletes it after)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 HOST="${1:-http://127.0.0.1:8000}"
 USERS="${2:-100}"
 MINUTES="${3:-2}"
 export LOADTEST_EMAIL="${LOADTEST_EMAIL:-loadtest@example.com}"
-export LOADTEST_PASSWORD="${LOADTEST_PASSWORD:-loadtest-password-123}"
 if [[ "$HOST" == https://* ]]; then
-  # Cloud: make sure the test account exists and is confirmed (admin calls skip the email code).
+  # Cloud: a confirmed test account with a RANDOM password for this run only (the repo is public,
+  # so a fixed password would let anyone in). The account is deleted when the test ends.
+  export LOADTEST_PASSWORD="${LOADTEST_PASSWORD:-$(openssl rand -base64 24)}"
   POOL="$(curl -s "$HOST/config.json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["userPoolId"])')"
   REGION="${POOL%%_*}"
   if ! aws cognito-idp admin-get-user --region "$REGION" --user-pool-id "$POOL" --username "$LOADTEST_EMAIL" >/dev/null 2>&1; then
@@ -21,6 +22,9 @@ if [[ "$HOST" == https://* ]]; then
   fi
   aws cognito-idp admin-set-user-password --region "$REGION" --user-pool-id "$POOL" --username "$LOADTEST_EMAIL" \
     --password "$LOADTEST_PASSWORD" --permanent
+  trap 'aws cognito-idp admin-delete-user --region "$REGION" --user-pool-id "$POOL" --username "$LOADTEST_EMAIL" && echo "load-test account deleted"' EXIT
+else
+  export LOADTEST_PASSWORD="${LOADTEST_PASSWORD:-loadtest-password-123}"   # local stand-in only
 fi
 STAMP="$(date +%Y%m%d-%H%M%S)"
 mkdir -p report/loadtest

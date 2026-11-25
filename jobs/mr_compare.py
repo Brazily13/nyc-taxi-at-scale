@@ -32,7 +32,7 @@ def count(spark, src: str, dest: str) -> None:
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(allow_abbrev=False)   # Glue passes extra --options; never prefix-match them
     ap.add_argument("mode", choices=["export", "count"])
     ap.add_argument("--src", required=True)
     ap.add_argument("--dest", required=True)

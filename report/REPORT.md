@@ -1,4 +1,4 @@
-# NYC Taxi at Scale: big-data analytics on Google Cloud
+# NYC Taxi at Scale: big-data analytics on AWS
 
 **Cloud Computing, end-of-year project report**
 
@@ -6,11 +6,11 @@
 |---|---|
 | Team | [Member 1 name, student ID] (project lead) · [Member 2 name, student ID] · [Member 3 name, student ID] |
 | Course / instructor | [course code] · [instructor] |
-| Live app | [TODO cloud day: `https://<project>.web.app`] |
+| Live app | [TODO cloud day: `https://<id>.cloudfront.net`] |
 | Source code | https://github.com/Brazily13/nyc-taxi-at-scale |
 | Date | [submission date] |
 
-> **Draft status (22 Nov 2026).** Everything that runs locally is final, including all numbers in sections 4 and 9. Items marked **[TODO cloud day]** are filled in after deploying to Google Cloud: screenshots, the live URL, cloud load-test graphs and the Pricing Calculator export.
+> **Draft status (25 Nov 2026).** Built first for Google Cloud, the project moved to AWS on 25 Nov after Google denied our free-trial sign-up (section 11); nothing was ever deployed on Google Cloud. Everything that runs locally is final, including all numbers in sections 4 and 9. Items marked **[TODO cloud day]** are filled in after deploying to AWS: screenshots, the live URL, measured cloud numbers and the AWS Pricing Calculator export.
 
 ---
 
@@ -22,7 +22,7 @@ New York City publishes a record of every taxi and ride-hailing trip: about **tw
 - **Messy schemas:** column names and types change between years, some files store timestamps in nanoseconds, and Uber/Lyft files use a different layout from taxi files.
 - **Bad rows:** about 4% of trips have impossible values (negative fares, zero distance, six-hour trips, unknown zones). Analyses that don't remove them quietly give wrong answers.
 
-**Our solution** is a cloud pipeline. Apache Spark on a managed cluster cleans and validates every row, aggregates the results into small tables, and a login-protected web dashboard presents them.
+**Our solution** is a cloud pipeline on AWS. Apache Spark, running as serverless AWS Glue jobs, cleans and validates every row and aggregates the results into small tables. A login-protected web dashboard presents them.
 
 **Target users**
 
@@ -38,33 +38,36 @@ New York City publishes a record of every taxi and ride-hailing trip: about **tw
 
 ![Architecture diagram](architecture.svg)
 
-*Figure 1: Architecture. Everything inside the blue boundary is created by Terraform. Solid arrows carry requests or data; dashed arrows are control (deployments, monitoring) or encryption.*
+*Figure 1: Architecture. Everything inside the dark boundary is created by Terraform (only the Terraform state bucket and the CI access key are made by hand, section 8). Solid arrows carry requests or data; dashed arrows are control (deployments, monitoring, alerts) or encryption.*
 
 **Data flow**
 
-1. **Ingest:** `ingest/download_tlc.sh` copies the monthly Parquet files from the city's public site into the bucket's `raw/` folder. It runs in Cloud Shell, so the 45 GB never pass through a laptop. Every file is checked for a complete Parquet footer and re-downloaded if truncated (QA report, issue 13).
-2. **Process (big data):** a GitHub Actions workflow creates an **ephemeral Dataproc cluster** (1 main + 3 workers, 8 vCPU) inside a private subnet. It runs two PySpark jobs, then deletes the cluster:
+1. **Ingest:** the `ingest.yml` workflow copies the monthly Parquet files from the city's site straight into the bucket's `raw/` folder, so the 45 GB never pass through a laptop. Files already there are skipped; truncated ones are downloaded again (QA report, issue 13).
+2. **Process (big data):** the `pipeline.yml` workflow runs two **AWS Glue** jobs on 2, 5 or 10 workers. There is no cluster to create or delete: Glue bills only while a job runs.
    - `clean.py` reads all 278 files, maps each to one unified schema, tags every row with the first quality rule it fails, and writes partitioned Parquet to `curated/`.
    - `aggregate.py` computes 10 result tables from the valid rows and writes them to `results/`.
-3. **Load:** the result tables are loaded into the BigQuery dataset `tlc`, and the validation checks run again.
-4. **Serve:** the browser loads the static site from **Firebase Hosting** (a global CDN). The user signs in with **Firebase Auth** and receives a signed ID token. Calls to `/api/**` are forwarded to the **Cloud Run** FastAPI service, which verifies the token on every call and reads BigQuery through a read-only service account.
-5. **Operate:** Cloud Monitoring collects metrics and logs from Cloud Run, Dataproc and BigQuery, shows them on a dashboard, and emails the team when an alert fires.
+3. **Publish:** `tools/load_athena.py` copies the result tables to `tables/` and registers them, and the curated Parquet, as **Athena** tables (Glue Data Catalog database `tlc`). The validation checks then run again.
+4. **Serve:** the browser loads the site from **CloudFront** (a CDN in front of a private S3 bucket) and signs in with **Amazon Cognito**. `/api/*` calls go through CloudFront to **API Gateway**, which checks the login token, then to **Lambda** (FastAPI), which checks it again and reads the result tables from S3 `tables/`, caching them for an hour (section 6 explains why not Athena).
+5. **Operate:** CloudWatch shows a dashboard and raises 5 alarms, EventBridge reports failed Glue jobs, and SNS emails the team; AWS Budgets watches the cost.
 
-**Network.** Only two things are public, and both are HTTPS only: Firebase Hosting and the Cloud Run URL. The bucket has *public access prevention* enforced and the BigQuery dataset has no public access; both are reached only by service accounts. Dataproc VMs have **no public IP addresses** and reach Google APIs through *Private Google Access*; SSH is possible only through Identity-Aware Proxy.
+**Network.** No servers and no VPC: every part is a managed service reached over HTTPS and controlled by IAM. Only CloudFront and the API Gateway endpoint are public (HTTPS only; data routes need a token). Both buckets block public access and refuse plain HTTP; only our CloudFront distribution can read the site bucket.
 
-**Cloud services used (9)**
+**AWS services used (13)**
 
 | Service | Role | Category |
 |---|---|---|
-| Dataproc | Managed Spark cluster for the big-data processing | Compute (batch) |
-| Cloud Storage | Data lake: `raw/` → `curated/` → `results/`, plus job code | Storage |
-| BigQuery | Managed analytical database the API reads from | Managed database |
-| Cloud Run | FastAPI back end, serverless and auto-scaling | Serverless compute |
-| Firebase Hosting | Static front end on a global CDN with managed TLS | CDN |
-| Firebase Auth / Identity Platform | Sign-up and sign-in, signed ID tokens | Security |
-| Cloud Monitoring + Logging | Dashboard, alert policies, uptime check, logs | Monitoring |
-| Artifact Registry | Container images for Cloud Run | DevOps |
-| Cloud KMS | Customer-managed encryption key for the bucket and BigQuery | Security |
+| AWS Glue | Serverless Spark jobs for the big-data processing | Compute (batch) |
+| Amazon S3 | Data lake (`raw/` → `curated/` → `results/` → `tables/`) and the private website bucket | Storage |
+| Amazon Athena + Glue Data Catalog | SQL over the data lake: second-engine validation, ad-hoc queries | Managed query service |
+| AWS Lambda | FastAPI back end, auto-scaling | Serverless compute |
+| Amazon API Gateway | HTTPS front door of the API: token check, throttling | Serverless API |
+| Amazon CloudFront | Global CDN for the site; routes `/api/*` to the API | CDN |
+| Amazon Cognito | Sign-up, sign-in, signed ID tokens | Security |
+| Amazon CloudWatch | Dashboard, alarms, logs | Monitoring |
+| Amazon SNS + EventBridge | Alert emails; Glue failure events | Monitoring |
+| AWS KMS | Customer-managed encryption key | Security |
+| AWS IAM | Least-privilege roles and the CI user | Security |
+| AWS Budgets | Monthly budget alerts | Cost |
 
 ---
 
@@ -74,22 +77,23 @@ New York City publishes a record of every taxi and ride-hailing trip: about **tw
 
 | Component | Model | Why |
 |---|---|---|
-| Dataproc | **PaaS** | Google runs Hadoop and Spark; we only choose the cluster size. Running Spark on raw VMs (IaaS) would mean installing, configuring and patching Hadoop ourselves. A cluster starts in about 90 seconds, is billed per second and is deleted after each run. |
-| Cloud Run | **Serverless container platform (FaaS-style)** | Dashboard traffic is spiky and often zero. Cloud Run scales to zero (no cost when idle) and adds instances automatically under load, which is exactly the scalability requirement. Unlike pure FaaS (Cloud Functions), it runs our own container, so the same image runs locally, in CI and in production. |
-| BigQuery | **Serverless PaaS (database as a service)** | No database server to size or patch. Our result tables are small, so queries cost almost nothing, and SQL gives an independent way to re-check the Spark results. |
-| Cloud Storage | **IaaS (storage)** | The cheapest durable storage for raw Parquet. Dataproc and BigQuery read it directly. |
-| Firebase Auth, Firebase Hosting, Cloud Monitoring | **SaaS** | Authentication and monitoring are hard to build securely. Managed products are safer and free at our scale. |
+| AWS Glue | **Serverless PaaS for Spark** | AWS runs Spark; we give the script and the worker count, billed per second. Spark on EC2 (IaaS) would mean installing and patching Hadoop ourselves. EMR, closest to our first design, is not on the free plan; Glue runs the same PySpark code. |
+| AWS Lambda | **FaaS** | Traffic is spiky and often zero: Lambda runs only per request, scales out automatically and costs nothing when idle. The same FastAPI app runs locally and on Lambda. |
+| API Gateway | **Serverless PaaS** | Managed HTTPS front door: token check and throttling without a server. |
+| Athena + Data Catalog | **Serverless query service (DBaaS)** | No database server; we pay per data scanned; an independent SQL engine to re-check Spark. |
+| Amazon S3 | **Storage (IaaS-style)** | The cheapest durable storage; we manage its layout, encryption and lifecycle. |
+| Cognito, CloudFront, CloudWatch (+ SNS, Budgets) | **Managed, SaaS-style** | Configured, not built: login and monitoring are hard to build securely, and these are nearly free at our scale. |
 
-**Why not IaaS for everything** (VMs with self-hosted Spark and PostgreSQL)? It would mean more operational work, machines that cost money while idle, and manual scaling. For a small team with a short deadline and a fixed budget, managed and serverless services give much more reliability per hour of effort.
+**Why not IaaS for everything** (EC2 virtual machines with self-hosted Spark and PostgreSQL)? It would mean more operational work, machines that cost money while idle, and manual scaling. For a small team with a short deadline and a fixed budget, managed and serverless services give much more reliability per hour of effort. The free plan (no EMR) pushed us further this way.
 
 ### 3.2 Deployment model: public cloud
 
-We use the **public cloud** (Google Cloud), single region `us-central1`.
+We use the **public cloud** (AWS), single Region **eu-north-1 (Stockholm)**.
 
 - **No regulatory reason for anything else.** The data is public and contains no personal information, so a private or hybrid cloud would add cost without benefit.
 - **The workload is bursty.** It needs a lot of compute for under an hour per data refresh, then almost nothing. Public cloud elasticity and per-second billing fit this; owned hardware would sit idle.
-- **Cost.** The free-trial credit covers the whole project (section 10).
-- **Region.** `us-central1` is one of the cheapest regions, and the data is about a US city.
+- **Cost.** The free plan's $100 credits cover the whole project (section 10).
+- **Region: eu-north-1, forced by the free plan,** which allows regional resources only in the account's home Region. Our first design used `us-central1`, near New York, but nothing needs to be there: the data is public, Glue, S3 and Athena share one Region (no transfer between Regions), and CloudFront serves users from nearby edges. Section 10 uses Stockholm prices.
 - **Rejected options:** private cloud (no hardware and no need), hybrid (nothing on-premises to connect), multi-cloud (extra complexity with no benefit at this scale).
 
 ---
@@ -129,7 +133,7 @@ It then adds derived columns (duration, speed, hour, weekday). Every row is kept
 | Missing timestamp | 0 | 0% |
 | **Total rejected** | **85,875,977** | **4.24%** |
 
-Rejected rows by service: Uber/Lyft 4.10%, yellow taxi 4.91%, green taxi 5.37%. Because rejected rows are tagged rather than deleted, the pipeline can prove that no row was lost (section 4.3). The output is Parquet partitioned by service, year and month, so later jobs read only the months they need.
+Rejected rows by service: Uber/Lyft 4.10%, yellow taxi 4.91%, green taxi 5.37%. Because rejected rows are tagged rather than deleted, the pipeline can prove that no row was lost (section 4.3). The output is Parquet partitioned by service, year and month, so later jobs and Athena read only the months they need.
 
 **`aggregate.py` (job 2)** computes 10 result tables from the valid rows:
 
@@ -146,7 +150,16 @@ Rejected rows by service: Uber/Lyft 4.10%, yellow taxi 4.91%, green taxi 5.37%. 
 | `manhattan_trips` | Manhattan trips |
 | `dq_summary` | The data-quality report |
 
-**Spark vs MapReduce.** The same count is also implemented as a Hadoop Streaming MapReduce job (`jobs/mapreduce/`) and run on the same Dataproc cluster. The outputs must be identical, and we compare run times. [TODO cloud day: result table.]
+**On AWS Glue** both scripts run unchanged (Glue 5.0 has the same Spark 3.5 and Python 3.11 as our tests), except that they read arguments with `parse_known_args`, because Glue adds its own. Each run uses 2, 5 or 10 G.1X workers (4 vCPU, 16 GB each), with a 180-minute timeout.
+
+**Spark vs MapReduce.** The same count (trips per month per pickup zone, one service-year) also exists as a Hadoop Streaming job (`jobs/mapreduce/`). Hadoop on AWS needs EMR, which the free plan blocks, so this comparison runs locally (`infra/run_mapreduce.sh`) as `map | sort | reduce`, exactly Hadoop Streaming's contract. The output must equal Spark's; we compare run times. Result for yellow taxis, 2023 (36,495,388 valid trips, 10-core laptop, 25 Nov):
+
+| Engine | Time | Output |
+|---|---|---|
+| MapReduce (streaming mapper → sort → reducer, one process each) | 35 s | 3,017 month × zone counts |
+| Spark (local mode, 10 cores; the count itself took 7.9 s, the rest is start-up) | 9 s | identical: all 3,017 lines match |
+
+Spark is about 4× faster on the same input, mainly because it splits the work over all 10 cores and aggregates in memory, while the streaming pipeline runs the map and reduce steps in single processes and sorts every intermediate line. The identical output is a second correctness check on the counting logic (`report/mr_benchmarks.csv`, `report/mr/`).
 
 **Local run (the full dataset on a laptop).** Spark ran in local mode on a 10-core laptop with 24 GB of RAM:
 
@@ -156,7 +169,7 @@ Rejected rows by service: Uber/Lyft 4.10%, yellow taxi 4.91%, green taxi 5.37%. 
 | `aggregate.py` | 216 s |
 | **Total for 2,023,634,064 rows** | **13 minutes** |
 
-[TODO cloud day: the same run on Dataproc with 4, 6 and 8 vCPU (`infra/scaling_experiment.sh`), with a speed-up and cost-per-run chart.]
+[TODO cloud day: the full run on Glue with 10 workers, and the scaling experiment with 2, 5 and 10 workers (`infra/scaling_experiment.sh`), with a speed-up and cost-per-run chart.]
 
 ### 4.3 Validation
 
@@ -173,7 +186,7 @@ Rejected rows by service: Uber/Lyft 4.10%, yellow taxi 4.91%, green taxi 5.37%. 
 | Manhattan | Manhattan is the top pickup borough | ✅ |
 | Reject rate (warning) | Months with more than 5% rejects, to explain in the report | ⚠️ mostly green taxi and yellow 2025. These are real data problems (unknown zones), not pipeline errors. |
 
-A second engine re-checks the counts after loading (`validation/bigquery_checks.sql`). [TODO cloud day: output.] Re-running the pipeline produces byte-identical result files; this is tested in CI (`test_rerun_gives_identical_files`).
+A second engine, **Athena**, re-computes the monthly totals and valid rows straight from the curated Parquet (`validation/athena_checks.sql`, over `curated_trips`); they must equal `dq_summary` exactly. [TODO cloud day: output.] Re-running the pipeline produces byte-identical result files; this is tested in CI (`test_rerun_gives_identical_files`).
 
 ### 4.4 Findings (shown on the dashboard)
 
@@ -196,19 +209,24 @@ A second engine re-checks the counts after loading (`validation/bigquery_checks.
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
-| **Authentication** | Firebase Auth (email and password). The browser gets a signed ID token. FastAPI verifies the signature, issuer and expiry on **every** `/api/*` call; only `/api/health` (used by the uptime check) is public. | Automated tests: no token, garbage token, forged unsigned token (`alg: none`), token signed with an unknown key, emulator token, `Basic` auth → all **401**. [TODO cloud day: `curl -i https://<site>/api/meta` → 401 screenshot] |
-| **Encryption in transit** | HTTPS only on Firebase Hosting and Cloud Run (managed certificates), HSTS for one year, and TLS on all internal Google API calls. | [TODO cloud day: certificate details; `curl -I http://…` redirect] |
-| **Encryption at rest** | Google encrypts everything at rest by default (AES-256). We add our own **customer-managed key (CMEK)** in Cloud KMS for the bucket and the BigQuery dataset, rotated every 90 days. Only the Storage and BigQuery service agents may use the key. | [TODO cloud day: bucket and dataset pages showing the key] |
-| **Least privilege** | Three service accounts with resource-scoped roles: `sa-dataproc` (our bucket and dataset only), `sa-api` (read the results dataset only, no bucket access at all), `sa-deployer` (deploy *this* Cloud Run service only). No service-account keys exist: GitHub Actions authenticates through Workload Identity Federation, and only from the `main` branch of our repository. | Terraform `iam.tf`; [TODO cloud day: IAM page screenshot; "denied" test: `sa-api` reading the bucket → 403] |
-| **Hardening** | Content Security Policy (scripts only from our site and Firebase), `X-Frame-Options: DENY`, `nosniff`, strict referrer policy, no API schema published, no server banner, generic error messages, container runs as a non-root user. Login errors never reveal whether an email is registered. | Automated tests (QA report, section 2) |
+| **Authentication** | Amazon Cognito: email and password (8+ characters), emailed code for new accounts, 1-hour ID tokens. **Checked twice**: API Gateway's JWT authorizer (issuer, audience, expiry) before Lambda runs, then FastAPI (RS256 signature, issuer, audience, expiry, ID-token type). Only `/api/health` is public. | Tests with real signed tokens: forged, wrong key, expired, wrong client or pool, access token → **401** (section 9). [TODO cloud day: `curl -i https://<id>.cloudfront.net/api/meta` → 401; Cognito settings screenshot] |
+| **Encryption in transit** | HTTPS only: CloudFront redirects HTTP; TLS to API Gateway, Cognito and S3 (bucket policies refuse plain HTTP); HSTS for one year. | [TODO cloud day: certificate details; `curl -I http://…` redirect] |
+| **Encryption at rest** | Our own **customer-managed KMS key** (yearly rotation) on top of S3's default encryption: data bucket, Athena results, Glue output and logs, CloudWatch logs, SNS topic. | [TODO cloud day: KMS key page; bucket encryption settings] |
+| **Least privilege** | **Glue role:** read `raw/`, write `curated/` and `results/`. **API role:** read `tables/*` only, so it **cannot read `raw/` or `curated/`**. **CI user:** deploy this app, run the two Glue jobs, update tables; cannot delete raw or curated data or change IAM or KMS. Both buckets block public access. | `iam.tf`; [TODO cloud day: IAM screenshot; IAM policy simulator "denied" test (API role reading `raw/`); S3 Block Public Access screenshot] |
+| **CI key (trade-off)** | The free plan denies IAM identity providers, so GitHub's keyless login (our Google Cloud design) is impossible; CI uses one access key. Mitigations: least privilege; created with the CLI (never in Terraform state); stored as encrypted GitHub secrets; Terraform run by the project lead, not CI; deleted after the demo. | `iam.tf`; README §2 |
+| **Hardening** | CSP, `X-Frame-Options: DENY`, `nosniff`, strict referrer policy; no API schema; generic errors; login errors don't reveal registered emails; throttling at 300 requests/s (burst 600); API responses never cached by CloudFront; the API refuses to start in production with local-development settings. | Automated tests (QA report, section 2) |
 
-A full **security review** found 11 issues: 10 fixed and 1 accepted (a developer-only tool). Five design decisions were also accepted, each with a stated reason. Details are in the QA report (section 5) and `report/QA_SECURITY_REVIEW.md`.
+A full **security review** (22 Nov, Google Cloud version) found 11 issues: 10 fixed, and 1 (a developer-only Firebase tool) closed on 25 Nov when the tool was removed. Nine design decisions are accepted with reasons, four of them new with AWS (QA report, section 5; `report/QA_SECURITY_REVIEW.md`). The application fixes carried over; the cloud controls were rebuilt in Terraform.
 
 ---
 
 ## 6. Scalability
 
-**Web tier.** The Cloud Run API scales automatically: 0 instances when idle (no cost), up to 10 under load, with up to 20 concurrent requests per instance (1 vCPU, 512 MiB each). On demo day we keep one warm instance so there is no cold start.
+**Web tier.** Lambda runs one environment per concurrent request: none when idle (no cost), more under load, with nothing to configure. Each (1024 MB) keeps the result tables in memory for an hour. API Gateway throttles at 300 requests/s (bursts of 600; 200 load-test users send about 165/s), and CloudFront serves the static site from its caches. Cold starts (a 47 MB package, mostly pandas) are the trade-off; provisioned concurrency would remove them but costs money while idle. [TODO cloud day: measured cold-start and warm response times.]
+
+**Quotas.** The account's Service Quotas (eu-north-1) allow **400 concurrent Lambda executions** (AWS default 1,000), enough for a 200-user load test; an alarm fires on any throttling (section 7).
+
+**Why the API reads S3, not Athena.** The account allows only **20 active Athena queries at once**. Our first AWS version queried Athena from every new Lambda environment, so in a 200-user test a burst of cold starts would queue on that limit (slow first responses, possible errors), each query adding about 1–2 s. The tables are tiny (about 2 MB) and cached anyway, so the API now reads them as files from S3: faster, no such limit, and a narrower permission. Athena stays for validation and analysis; one Terraform variable (`api_data_backend`) switches the API back.
 
 **Load test.** `scripts/loadtest.sh` runs Locust: it signs in test users and calls the main API endpoints. The local baseline (50 users for 1 minute, 21 Nov 23:59) gave:
 
@@ -222,47 +240,51 @@ A full **security review** found 11 issues: 10 fixed and 1 accepted (a developer
 
 *Source: the Locust HTML report `report/loadtest/loadtest-20261121-235952.html`. The `_stats.csv` next to it was written about a second before the end of the run and shows slightly lower totals (QA report, issue 42).*
 
-[TODO cloud day: ramp to 200 users against the live URL; Cloud Monitoring chart of instance count rising with load while p95 latency stays low; Locust report.]
+After the move, the load test signs in through Cognito; a local 10-user, 15-second smoke run gave 143 requests and 0 failures (a login check, not a performance figure).
 
-**Batch tier.** Dataproc clusters are sized per run. The scaling experiment runs the same job on 4, 6 and 8 vCPU (the free-trial maximum) and reports speed-up and cost per run. [TODO cloud day: chart.] Spark scales with the number of input splits; Issue 39 in the QA report describes how the file layout of the 2019–2022 Uber/Lyft files limited parallelism and memory.
+[TODO cloud day: 200 users against the live URL; CloudWatch chart of Lambda concurrency rising while p95 latency stays low; Locust report.]
+
+**Batch tier.** Each Glue run uses 2, 5 or 10 workers (8, 20 or 40 vCPU); the scaling experiment compares speed-up and cost per run. [TODO cloud day: chart.] Spark scales with the number of input splits; Issue 39 in the QA report describes how the file layout of the 2019–2022 Uber/Lyft files limited parallelism and memory.
 
 ---
 
 ## 7. Monitoring and alerting
 
-All monitoring is defined in Terraform (`infra/terraform/monitoring.tf`):
+All monitoring is defined in Terraform (`infra/terraform/monitoring.tf`, plus the Glue failure rule in `pipeline.tf`):
 
-- **Dashboard "NYC Taxi: Operations":** Cloud Run requests per second split by response class (2xx/4xx/5xx), p95 latency, container instance count (auto-scaling), CPU and memory use; failed Dataproc jobs; open alerts.
-- **Uptime check:** "Dashboard API health" calls `/api/health` from several regions.
-- **Alert policies**, all emailed to the team:
+- **Dashboard `nyc-taxi-operations`:** API requests (all/4xx/5xx), API latency p50/p95/p99, Lambda concurrency and throttles (auto-scaling), Lambda duration, Glue run time, Athena data scanned, and alarm states.
+- **Alarms**, sent to an SNS topic (encrypted with our key) that emails the team:
 
-| Alert | Condition |
+| Alarm | Condition |
 |---|---|
-| Traffic spike on dashboard API | Request rate above the threshold. This one fires during the load test, which is how we demonstrate a working alert. |
+| Traffic spike | More than 600 API requests in a minute; fires during the load test, which demonstrates a working alert |
 | High API latency | p95 above 1.5 s for 2 minutes |
-| API server errors | 5xx above 0.1/s for 2 minutes |
-| Dashboard is down | Uptime check failing |
-| Spark pipeline job failed | Any failed Dataproc job |
-| Budget | 50%, 90% and 100% of $20 |
+| API server errors | More than 5 responses with a 5xx status per minute, 2 minutes in a row |
+| Lambda throttled | Any request rejected because the concurrency limit was reached |
+| Lambda errors | Any crash or timeout of the API function within 5 minutes |
 
-- **Logs:** the API writes one structured JSON log line per request (path, status code, latency) to Cloud Logging. Stack traces go only to the logs, never to the user.
+- **Spark job failed:** an EventBridge rule sends any Glue job that ends FAILED, TIMEOUT or ERROR to the same topic.
+- **Budget:** $20 a month, credits excluded (so real usage shows); emails at 50/90/100% of actual spend and at 100% forecast.
+- **No uptime check:** CloudWatch Synthetics is not in the free plan. The 5xx and Lambda-error alarms catch a broken API and every deploy tests the live URL, but a total outage with no traffic would go unnoticed.
+- **Logs:** one JSON line per API request (path, status, latency), API Gateway access logs and Glue job logs, all in CloudWatch Logs and encrypted with our key. Stack traces go only to the logs, never to the user.
 
-[TODO cloud day: dashboard screenshot during the load test; alert email screenshot.]
+[TODO cloud day: dashboard screenshot during the load test; alarm email screenshot.]
 
 ---
 
 ## 8. Automation
 
-Nothing is deployed by hand except a one-time bootstrap: create the project, link billing, create the Terraform state bucket (README).
+Nothing is deployed by hand except a one-time set-up by the project lead (README §2): `infra/bootstrap_aws.sh` (Terraform state bucket and lock table), `terraform apply`, confirming the alert email, and creating the CI key.
 
-- **Infrastructure as code:** Terraform (44 resources) creates the APIs, KMS key, bucket, BigQuery dataset, network, service accounts and IAM, Workload Identity Federation, Artifact Registry, Cloud Run, Firebase and Identity Platform, the monitoring dashboard, alerts, uptime check and budget.
+- **Infrastructure as code:** Terraform (53 resources) creates everything in Figure 1: KMS key, buckets, Glue jobs, Athena, Cognito, Lambda, API Gateway, CloudFront, IAM, monitoring and the budget. The project lead applies it, since the CI user cannot change IAM or KMS.
 - **CI/CD with GitHub Actions:**
 
 | Workflow | Trigger | Steps |
 |---|---|---|
-| `ci.yml` | Every push | 38 automated tests (Spark + API + security); `terraform fmt` and `validate`; builds the container image and checks it starts and answers `/api/health`. About 1 minute. |
-| `deploy.yml` | Push to `main` | Keyless sign-in → `terraform apply` → build and push the image → deploy Cloud Run → deploy Firebase Hosting → smoke test (`/api/health` 200, unauthenticated API call 401) |
-| `pipeline.yml` | Manual button | Upload job code → Dataproc workflow (create cluster → clean → aggregate → delete) → load BigQuery → validation checks |
+| `ci.yml` | Every push | 51 automated tests (Spark + API + security); `terraform fmt` and `validate`; builds the Lambda package and checks it answers `/api/health` |
+| `deploy.yml` | Push to `main` (`api/`, `web/`) | Build → upload to S3 → update Lambda → publish the site to S3 → refresh CloudFront → smoke test (pages 200; `/api/meta` 401 without and with a forged token; HSTS and CSP present) |
+| `pipeline.yml` | Manual button (S/M/L workers, years) | Upload job code → Glue `clean` → Glue `aggregate` → Athena tables → validation checks |
+| `ingest.yml` | Manual button | TLC site → S3 `raw/` (skips months already there, checks every file) → raw row counts |
 
 [TODO cloud day: screenshot of a green deploy run.]
 
@@ -270,60 +292,65 @@ Nothing is deployed by hand except a one-time bootstrap: create the project, lin
 
 ## 9. Testing and quality assurance
 
-Testing and QA are documented in full in a separate report, **[QA_REPORT.md](QA_REPORT.md)**. It covers the test approach, every automated test, the manual QA passes, the security review, and **all 43 problems found during the build**, each with when it was found, when it was fixed, the cause, the fix and how the fix was verified. In summary:
+Testing and QA are documented in full in a separate report, **[QA_REPORT.md](QA_REPORT.md)**. It covers the test approach, every automated test, the manual QA passes, the security review, and **all 56 problems found** (43 during the build, 13 during the move to AWS), each with when it was found, when it was fixed, the cause, the fix and how the fix was verified. In summary:
 
 | | |
 |---|---|
 | Test layers | Automated tests, data validation, manual QA passes (every tab × year × service filter, phone to desktop), security review, load test, CI gate |
-| Automated tests | **38**, all passing, on every push (15 of 15 CI runs green) |
+| Automated tests | **51**, all passing, on every push |
 | Data validation | **7 pass, 0 fail, 1 warning** (section 4.3) |
-| Security findings | **11**: 10 fixed, 1 accepted (section 5) |
-| Problems found and fixed | **43**: Data and Spark 8 · API and web UI 8 · Security 10 · CI/CD and infrastructure 4 · Tooling 8 · Documentation 5 |
-| Found by | the user 4 · automated checks 13 · our own QA passes, reviews and audits 26 |
-| Still open | cloud-day checks only (live 401, KMS, IAM, load test on Cloud Run) |
+| Security findings | **11**: 10 fixed; 1 (a developer tool) closed when Firebase was removed (section 5) |
+| Problems found and fixed | **56**: Data and Spark 8 · API and web UI 9 · Security 14 · CI/CD and infrastructure 6 · Tooling 10 · Documentation 5 · Cloud platform 4 (issues 44–56 come from the move to AWS) |
+| Found by | the user 4 · automated checks 15 · our own QA passes, reviews and audits 29 · cloud providers' checks and account rules 4 |
+| Still open | cloud-day checks only (live 401, KMS, IAM, load test on Lambda) |
 
-The three problems that taught us the most were the Spark out-of-memory crash hidden by a script that still said "done" (QA report, issue 39), "all the years show the same data" (issue 30), and Uber/Lyft showing zero during COVID (issue 34). Section 11 discusses them.
+**New tests for AWS.** Login tests sign real RS256 tokens with a per-run key, served the way Cognito serves its keys. A valid ID token passes; unsigned (`alg: none`), wrong-key, unknown-key, expired, wrong-client, wrong-pool, access and no-subject tokens get 401. Further tests cover the production start-up guard, the S3 and Athena backends, and the Lambda handler with real API Gateway events.
+
+The three problems that taught us the most were the Spark out-of-memory crash hidden by a script that still said "done" (QA report, issue 39), "all the years show the same data" (issue 30), and Uber/Lyft showing zero during COVID (issue 34). Section 11 discusses them and the move to AWS.
 
 ---
 
 ## 10. Cost
 
-### 10.1 What the project spends (free-trial credit)
+The account is on the AWS **free plan**: $100 in credits, no charges possible, free access until the credits or the free-plan period run out. All figures are **planning estimates at eu-north-1 prices**, not measured spend.
+
+### 10.1 What the project spends (free-plan credits)
 
 | Item | Estimate |
 |---|---|
-| Dataproc: 10–15 pipeline runs, scaling experiment, MapReduce comparison | ≈ $10–12 |
-| Cloud Storage: ~105 GB (45 GB raw + 59 GB curated) for ~3 months | ≈ $6–7 |
-| Cloud Run: load tests, plus demo day with one warm instance | ≈ $1–3 |
-| BigQuery, Firebase, Monitoring, Artifact Registry | ≈ $0 (free tiers) |
-| Cloud KMS (1 key) | ≈ $0.20 |
-| **Total** | **≈ $18–25 of the $300 credit** |
+| Glue: 2 full runs (10 × G.1X, about 30–45 min each, ~$0.44 per DPU-hour, per-second billing) | ≈ $4.4–6.6 |
+| Glue: scaling experiment (2, 5, 10 workers × 2 runs on 2 years) | ≈ $2–4 |
+| S3: ≈ 100 GB (45 GB raw + 58 GB curated) for about a month | ≈ $2.5 |
+| Athena: validation queries scanning a few GB ($5 per TB) | < $0.50 |
+| Lambda, API Gateway, CloudFront, Cognito, SNS, EventBridge | ≈ $0 (free tiers at demo traffic) |
+| KMS key ($1/month), 5 alarms, dashboard, Terraform lock table | ≈ $1.5 |
+| **Total** | **≈ $10–15 of the $100 credits** |
 
-### 10.2 Monthly running cost (Google Cloud Pricing Calculator)
+[TODO cloud day: replace with the real spend from AWS Billing after the runs.]
 
-Scenario: data refreshed once a month (one full Dataproc run of about 2 hours on 4 nodes), about 1,000 dashboard users a month, and an API that scales to zero.
+### 10.2 Monthly running cost (AWS Pricing Calculator)
+
+Scenario: data refreshed once a month (one full Glue run on 10 workers), about 1,000 dashboard users a month, and an API that scales to zero.
 
 | Service | Assumption | ≈ $/month (planning estimate) |
 |---|---|---|
-| Dataproc | 4 × n2-standard-2 × 2 h + Dataproc fee | ~1 |
-| Cloud Storage | 105 GB Standard | ~2.10 |
-| BigQuery | under 1 GB stored; queries within the free 1 TB | ~0 |
-| Cloud Run | ~50,000 requests, scale to zero | ~0 (≈ 15–20 with one always-warm instance) |
-| Firebase Hosting + Auth | free tier | 0 |
-| Monitoring, Logging | free allotment | 0 |
-| KMS + Artifact Registry | 1 key; under 1 GB of images | ~0.20 |
-| **Total** | | **≈ $4–6 per month** (≈ $20 with an always-warm API) |
+| Glue | 1 full run, 10 × G.1X, 30–45 min | 2.2–3.3 |
+| S3 | ≈ 100 GB; `raw/` moves to Standard-IA after 30 days | ~2.5 |
+| Athena | a few validation queries | < 0.50 |
+| Lambda, API Gateway, CloudFront | ~50,000 requests | ~0 (free tier) |
+| Cognito | under 10,000 monthly users | 0 |
+| CloudWatch | 5 alarms, 1 dashboard, logs | ~0.50 |
+| KMS | 1 key | 1.00 |
+| SNS, EventBridge, Budgets | | ~0 |
+| **Total** | | **≈ $5 per month at rest (mostly S3), ≈ $7–8 with a monthly refresh** |
 
-[TODO cloud day: replace with the official Pricing Calculator estimate (link + screenshot).]
+[TODO cloud day: replace with the official AWS Pricing Calculator estimate (export link + screenshot).]
 
 **How to reduce the cost further**
 
-- **Dataproc:** Spot (preemptible) secondary workers (60–90% cheaper); clusters are already deleted after every run.
-- **Storage:**
-  - a lifecycle rule moving `raw/` to Nearline/Coldline after 30 days;
-  - deleting `curated/`, since it can always be regenerated;
-  - zstd compression for `curated/`, which is currently larger than the raw data.
-- **API:** caching responses to avoid repeated BigQuery scans.
+- **Glue:** the Flex execution class (about $0.29 per DPU-hour) for non-urgent runs; fewer workers if the scaling experiment shows little gain.
+- **Storage:** keep one copy of the trip data (`raw/` can be downloaded again, `curated/` regenerated); zstd compression for `curated/`, currently larger than the raw data. `raw/` already moves to Standard-IA (Glacier is blocked on the free plan).
+- **API and queries:** already near zero (2 MB of cached tables; Athena refuses queries over 25 GB).
 
 ---
 
@@ -339,7 +366,10 @@ Scenario: data refreshed once a month (one full Dataproc run of about 2 hours on
 3. **Validation needs an independent source of truth.** Comparing Spark's counts with the row counts stored in the Parquet files themselves caught real problems that unit tests could not.
 4. **A dashboard can be "correct" and still mislead.** Users reported that "all years show the same data" and that Uber showed zero during COVID. Every number was technically right: the totals covered all years, and the missing data was simply missing. We fixed this with filter-aware figures and explicit "no data" and "partial year" notices.
 5. **Security has to be tested, not assumed.** Forged-token tests, a dependency audit and a review of our own IAM found real issues: account enumeration, a vulnerable web-framework version, and a deploy role that was too broad.
-6. **Local first, cloud last, works when everything is code.** Building and testing everything locally, with the Firebase Auth emulator and CSV files in place of BigQuery, kept cloud costs near zero. Terraform and CI made the cloud step repeatable. [TODO cloud day: what still differed on GCP.]
+6. **Open the cloud account first.** We opened it last. On 23 Nov Google's fraud check denied our free-trial sign-up; rather than wait for a review this close to the deadline, we moved to AWS (23–25 Nov).
+7. **The free plan shaped the design.** Its policies block EMR (so Glue; only argument parsing changed), IAM identity providers (so a CI key), Regions other than eu-north-1, and CloudWatch Synthetics (so no uptime check); the 20-query Athena quota moved the API to S3. Lesson: read the account's policies and quotas before designing.
+8. **Small porting problems.** The local Cognito stand-in has no CORS, so locally the API forwards login calls (refused in production); PyJWT won't read `file://` keys, so tests serve them over HTTP; pandas 3 needs `manylinux_2_28` wheels (fine on Lambda's Amazon Linux 2023), and the 47 MB package goes through S3, close to the 50 MB direct-upload limit; Cognito's emailed confirmation code needed a new "Check your email" step.
+9. **Local first, cloud last, works when everything is code.** Building and testing locally (a Cognito stand-in, CSV files for the cloud data) kept cloud costs near zero and made the provider change a two-day job: only Terraform, the workflows and the login code changed. [TODO cloud day: what still differed on AWS.]
 
 ---
 
@@ -347,15 +377,16 @@ Scenario: data refreshed once a month (one full Dataproc run of about 2 hours on
 
 | Member | Contribution |
 |---|---|
-| [Member 1] (project lead) | Architecture; Spark pipeline and validation; API and web app; Terraform and GitHub Actions; local QA and security review; report editor |
-| [Member 2] | Security review and evidence (login/401 checks, KMS, IAM); cost estimate with the Pricing Calculator; report sections 5 and 10 [confirm] |
-| [Member 3] | Load test and scaling evidence; monitoring dashboard and alert; challenges and lessons learned; report sections 6, 7 and 11 [confirm] |
+| [Member 1] (project lead) | Architecture; Spark pipeline and validation; API and web app; Terraform and GitHub Actions; move from Google Cloud to AWS; local QA and security review; report editor |
+| [Member 2] | Security review and evidence (login/401 checks, KMS, IAM); cost estimate with the AWS Pricing Calculator; report sections 5 and 10 [confirm] |
+| [Member 3] | Load test and scaling evidence; monitoring dashboard and alarms; challenges and lessons learned; report sections 6, 7 and 11 [confirm] |
 
 ---
 
 ## Appendix A: how to run it
 
-- **Repository:** https://github.com/Brazily13/nyc-taxi-at-scale (README §1 for running locally, README §2 for deploying to GCP).
-- **Local quick start:** `scripts/dev.sh` (API + Auth emulator at http://localhost:8000).
-- **Full data and rebuild:** `scripts/finish_data_and_rebuild.sh`.
+- **Repository:** https://github.com/Brazily13/nyc-taxi-at-scale (README §1 for running locally, README §2 for deploying to AWS).
+- **Local:** `scripts/dev.sh` (API + Cognito stand-in at http://localhost:8000; any email code works); tests `.venv/bin/pytest -q` (51); full data and rebuild `scripts/finish_data_and_rebuild.sh`.
+- **AWS, once (project lead):** `infra/bootstrap_aws.sh` → `terraform apply -var-file=prod.tfvars` → confirm the SNS email → `aws iam create-access-key --user-name nyc-taxi-ci` → GitHub secrets (the key) and variables (`terraform output github_variables`).
+- **AWS, then:** Actions → "Ingest TLC data to S3" → "Data pipeline (AWS Glue)" → push to `main` (Deploy). Remove everything with `terraform destroy`.
 - **Live dashboard:** [TODO cloud day: URL].

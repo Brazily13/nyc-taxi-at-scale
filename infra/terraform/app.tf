@@ -86,9 +86,10 @@ data "aws_iam_policy_document" "api" {
     actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.data.arn}/tables/*"]
   }
+  # Decrypt only: the API never writes anything (Athena mode also writes encrypted query results).
   statement {
     sid       = "UseDataKey"
-    actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
+    actions   = local.api_uses_athena ? ["kms:Decrypt", "kms:GenerateDataKey"] : ["kms:Decrypt"]
     resources = [aws_kms_key.data.arn]
   }
   # Only when the API queries through Athena (api_data_backend = "athena").
@@ -218,7 +219,7 @@ resource "aws_apigatewayv2_integration" "lambda" {
 
 resource "aws_apigatewayv2_route" "health" {
   api_id    = aws_apigatewayv2_api.api.id
-  route_key = "GET /api/health" # public: uptime checks and the deploy smoke test
+  route_key = "GET /api/health" # public: the deploy smoke test and quick manual checks
   target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
 }
 

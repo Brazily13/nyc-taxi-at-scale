@@ -1,24 +1,24 @@
 # Project status
 
-**Last updated:** 2026-11-25 14:28 · **Updated by:** Claude (with project lead)
+**Last updated:** 2026-11-25 14:51 · **Updated by:** Claude (with project lead)
 
-> **Where we stopped exactly:** 🔁 **Moved to AWS** (Google denied the GCP free trial; the support request to Google is no longer needed). The AWS account is on the **free plan: $100 credits, home Region eu-north-1** (its rules block Amazon EMR and IAM OIDC providers, so Spark runs on **AWS Glue** and CI uses one least-privilege IAM user key). **All code and Terraform are converted and committed** (Glue, S3, Athena, Lambda + API Gateway, CloudFront, Cognito, KMS, CloudWatch, SNS, EventBridge, Budgets); 48 tests pass, `terraform validate` passes, and the local app works end to end with a Cognito stand-in (sign-up with email code, sign-in, dashboard, sign-out; 15-s load test 0 failures). ⏳ The report, QA report, security review, plan and architecture diagram are being rewritten for AWS. **Next: cloud day on AWS** (README §2): `infra/bootstrap_aws.sh` → `terraform apply` → CI access key + GitHub secrets/variables → confirm the SNS email → Ingest workflow → Pipeline workflow → Deploy → live URL → load test → screenshots → AWS Pricing Calculator. The local app is stopped (start it with `scripts/dev.sh`); the project lead's local login is kept in the git-ignored `.dev-users`, so it comes back on every start.
+> **Where we stopped exactly:** 🔁 **Moved to AWS** (Google denied the GCP free trial; the support request to Google is no longer needed). The AWS account is on the **free plan: $100 credits, home Region eu-north-1** (its rules block Amazon EMR and IAM OIDC providers, so Spark runs on **AWS Glue** and CI uses one least-privilege IAM user key). **All code and Terraform are converted and committed** (Glue, S3, Athena, Lambda + API Gateway, CloudFront, Cognito, KMS, CloudWatch, SNS, EventBridge, Budgets); 51 tests pass, GitHub CI is green, `terraform validate` passes, and the local app works end to end with a Cognito stand-in (sign-up with email code, sign-in, dashboard, sign-out; 15-s load test 0 failures). The report, QA report (56 issues), security review, plan, README and architecture diagram are rewritten for AWS; the Spark-vs-MapReduce comparison ran locally (identical outputs). **Next: cloud day on AWS** (README §2): `infra/bootstrap_aws.sh` → `terraform apply` → CI access key + GitHub secrets/variables → confirm the SNS email → Ingest workflow → Pipeline workflow → Deploy → live URL → load test → screenshots → AWS Pricing Calculator. The local app is stopped (start it with `scripts/dev.sh`); the project lead's local login is kept in the git-ignored `.dev-users`, so it comes back on every start.
 
 ## Done ✅
 
 | Area | What | Evidence |
 |---|---|---|
 | Plan | Requirements + 15-mark rubric mapping, architecture, report outline, demo script | [PROJECT_PLAN.md](PROJECT_PLAN.md) |
-| Spark pipeline | `jobs/clean.py` (schema drift, nanosecond timestamps, per-row quality tags), `jobs/aggregate.py` (10 result tables), MapReduce comparison | `jobs/` |
-| Tests | **48 passing**: Spark pipeline, API, and security regression tests (real RS256 Cognito tokens: forged, wrong key, expired, wrong audience/pool, access token; fuzzing every endpoint × filter; no schema exposure; production guard for local overrides; Athena backend; Lambda handler) | `.venv/bin/pytest -q` |
+| Spark pipeline | `jobs/clean.py` (schema drift, nanosecond timestamps, per-row quality tags), `jobs/aggregate.py` (10 result tables), MapReduce comparison (ran 25 Nov, yellow 2023: identical outputs, 3,017 keys; MapReduce 35 s vs Spark 9 s) | `jobs/`, `report/mr_benchmarks.csv` |
+| Tests | **51 passing**: Spark pipeline, API, and security regression tests (real RS256 Cognito tokens: forged, wrong key, expired, wrong audience/pool, access token; fuzzing every endpoint × filter; no schema exposure; production guard for local overrides; S3 and Athena backends; Lambda handler) | `.venv/bin/pytest -q` |
 | CI speed | Test job back to ~1 min (switched `pip` → `uv`; pip's resolver took 7.5 min) | GitHub Actions |
 | QA + security review | 12 QA bugs + 10 security findings fixed (account enumeration, vulnerable Starlette, over-broad deploy IAM, …); auth verified against a production-mode server | [report/QA_SECURITY_REVIEW.md](report/QA_SECURITY_REVIEW.md) |
 | UI redesign | Split-screen login (animated NYC skyline, moving taxi, checker-cab band), sign-in/create toggle, show-password, spinners; dashboard: sticky header, filter chips, KPI count-up, balanced grids, no overflow at any width | `web/public/` |
 | Real-data check | Jan 2024 (3.02M rows): Spark counts = Parquet metadata counts exactly; sanity checks pass | `report/raw_counts_local.csv` |
-| API | FastAPI, CSV locally / Athena on AWS, runs on Lambda via Mangum; Cognito ID token required (401 without), checked by API Gateway and again by the API | `api/` |
+| API | FastAPI, CSV locally / result tables read from S3 on AWS (Athena optional), runs on Lambda via Mangum; Cognito ID token required (401 without), checked by API Gateway and again by the API | `api/` |
 | Web app | Login (Amazon Cognito, email-code step for new accounts) + 7 dashboard tabs; KPIs and chart titles follow the year + service filters; works locally with a Cognito stand-in (moto) | `web/public/`, `scripts/dev.sh` |
-| Report draft | All 12 sections written, ~9–10 pages; architecture diagram; cloud-day placeholders marked | [report/REPORT.md](report/REPORT.md) |
-| Testing and QA report | Separate report: approach, 38 tests, validation, QA passes, security review, all 43 issues with found/fixed times, cause, fix, verification and commit | [report/QA_REPORT.md](report/QA_REPORT.md) |
+| Report draft | All 12 sections rewritten for AWS (~11–12 pages); architecture diagram redrawn for AWS; 17 `[TODO cloud day]` markers for cloud evidence | [report/REPORT.md](report/REPORT.md) |
+| Testing and QA report | Separate report: approach, 51 tests, validation, QA passes, security review, all 56 issues (13 from the move to AWS) with found/fixed times, cause, fix, verification and commit | [report/QA_REPORT.md](report/QA_REPORT.md) |
 | Load test | Local, 50 users × 1 min: 2,436 requests, 0 failures, p95 13 ms | `report/loadtest/` |
 | IaC | Terraform for all AWS resources (KMS, S3, Glue jobs, Athena, Glue Data Catalog, Cognito, Lambda, API Gateway, CloudFront, IAM, CloudWatch dashboard + 5 alarms, SNS, EventBridge, Budgets); `terraform validate` passes. GCP version replaced on 25 Nov | `infra/terraform/` |
 | CI/CD | `ci.yml` (tests, Terraform, Lambda package); `deploy.yml`, `pipeline.yml`, `ingest.yml` ready for AWS (they skip until the AWS variables exist) | GitHub Actions |
@@ -28,7 +28,7 @@
 
 ## In progress ⏳
 
-- Rewriting the report, QA report, security review, project plan and architecture diagram for AWS (README already done).
+- Nothing running.
 
 ## Not committed yet 📝
 
@@ -61,7 +61,7 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 1. Commit + push; confirm CI green ✅
 2. **QA (teammates):** run the app locally, try every tab and filter, try logging in with wrong passwords, report bugs
 3. ✅ Report draft + separate QA report written. Still to do: team names + IDs, export both to PDF/Word
-4. **Cloud day (AWS, README §2):** `aws login` → `infra/bootstrap_aws.sh` → `terraform apply` → `aws iam create-access-key --user-name nyc-taxi-ci` + GitHub secrets/variables → confirm SNS email → Ingest workflow → Pipeline workflow → Deploy workflow → live URL → cloud load test + alarm email → screenshots → AWS Pricing Calculator. Check the Lambda concurrency quota first (new accounts can be limited to 10)
+4. **Cloud day (AWS, README §2):** `aws login` → `infra/bootstrap_aws.sh` → `terraform apply` → `aws iam create-access-key --user-name nyc-taxi-ci` + GitHub secrets/variables → confirm SNS email → Ingest workflow → Pipeline workflow → Deploy workflow → live URL → cloud load test + alarm email → screenshots → AWS Pricing Calculator. Quotas already checked: Lambda 400 concurrent executions, Athena 20 concurrent queries
 5. Report final + 2 timed demo rehearsals
 
 ## Before submission checklist
@@ -111,3 +111,5 @@ Done by Claude on 2026-11-22 (details in [report/QA_SECURITY_REVIEW.md](report/Q
 | 2026-11-25 14:00 | Local app stopped after the project lead's look (ports 8000, 9099 and 4000 free, no server processes left). The emulator login went with it |
 | 2026-11-25 14:20 | **Moved the project to AWS** instead of waiting for Google. The AWS account is on the free plan ($100 credits; home Region eu-north-1; EMR and IAM OIDC providers blocked by AWS's rules), so: Spark → AWS Glue, GCS → S3, BigQuery → Athena, Cloud Run → Lambda + API Gateway, Firebase Hosting → S3 + CloudFront, Firebase Auth → Cognito, Cloud Monitoring → CloudWatch + SNS + EventBridge, keyless CI → one least-privilege IAM user key |
 | 2026-11-25 14:28 | AWS code and Terraform committed (fd1d183): 48 tests pass, `terraform validate` passes, Lambda package builds (47 MB zip, 126 MB unzipped). Local app re-tested in the browser with a Cognito stand-in: sign-up with email code, sign-in, reload, Cloud tab, sign-out; local load test 143 requests, 0 failures. Local server stopped. README rewritten for AWS; report, QA report, security review, plan and diagram being rewritten |
+| 2026-11-25 14:55 | GitHub CI green on the AWS code (tests, Terraform, Lambda package built on Linux and answering an API Gateway event). Checked the account's Service Quotas in eu-north-1: **Lambda 400 concurrent executions** (fits the 200-user load test), **Athena only 20 concurrent queries**. Because every new Lambda instance would start Athena queries under load, the API now reads the published result files straight from S3 (Athena stays for SQL validation). 51 tests pass |
+| 2026-11-25 14:51 | Documents rewritten for AWS (report, QA report, security review, plan, diagram). A review of the AWS code found 4 more issues, all fixed (QA issues 53–56): API Gateway throttle raised 100 → 300 requests/s (a 200-user test sends ~165/s); the cloud load-test login now gets a random password per run and is deleted afterwards; the CI key goes in the `production` GitHub environment (main only) used by all three AWS workflows; the state bucket refuses plain HTTP. Local Spark-vs-MapReduce comparison run: identical outputs. Card-owner details removed from the reports. 51 tests pass |

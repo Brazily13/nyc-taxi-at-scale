@@ -244,7 +244,7 @@ def services_param(services: str | None = Query(None, max_length=64, description
 # ---------------------------------------------------------------- endpoints
 @app.get("/api/health")
 def health():
-    """Public: used by the uptime check and the deploy smoke test."""
+    """Public: used by the deploy smoke test and quick manual checks."""
     return {"status": "ok", "backend": DATA_BACKEND}
 
 

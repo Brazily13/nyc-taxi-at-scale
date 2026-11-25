@@ -47,14 +47,14 @@ variable "api_memory_mb" {
 }
 
 variable "api_throttle_rps" {
-  description = "API Gateway steady-state limit (requests/second); protects the bill from abuse"
+  description = "API Gateway steady-state limit (requests/second); protects the credits from abuse. 200 load-test users send about 165/s, so 300 leaves headroom"
   type        = number
-  default     = 100
+  default     = 300
 }
 
 variable "api_throttle_burst" {
   type    = number
-  default = 200
+  default = 600
 }
 
 variable "traffic_alert_per_minute" {

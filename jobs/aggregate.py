@@ -29,7 +29,7 @@ def run(spark, curated_path: str, zones_path: str, out_base: str) -> list[str]:
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(allow_abbrev=False)   # Glue passes extra --options; never prefix-match them
     ap.add_argument("--curated", required=True)
     ap.add_argument("--zones", required=True)
     ap.add_argument("--out", required=True)
