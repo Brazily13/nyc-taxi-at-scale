@@ -1,10 +1,11 @@
 """NYC Taxi at Scale: dashboard API (FastAPI).
 
-Runs locally (results from CSV files) and on AWS Lambda behind API Gateway (results from Athena).
+Runs locally (results from CSV files) and on AWS Lambda behind API Gateway (results from S3).
 
 Environment
-  DATA_BACKEND          csv (default) | athena
+  DATA_BACKEND          csv (default) | s3 | athena
   DATA_DIR              folder with <table>.csv            (csv backend; default: ../data/results)
+  DATA_BUCKET           bucket holding tables/<table>/<table>.csv   (s3 backend, the production default)
   ATHENA_DATABASE       Glue Data Catalog database, e.g. tlc   (athena backend)
   ATHENA_WORKGROUP      Athena workgroup (holds the encrypted result location and the scan limit)
   COGNITO_REGION        Region of the Cognito user pool (default eu-north-1)
@@ -32,6 +33,7 @@ from fastapi.responses import JSONResponse, Response
 ROOT = Path(__file__).resolve().parent.parent
 DATA_BACKEND = os.getenv("DATA_BACKEND", "csv")
 DATA_DIR = Path(os.getenv("DATA_DIR", ROOT / "data" / "results"))
+DATA_BUCKET = os.getenv("DATA_BUCKET", "")
 ATHENA_DATABASE = os.getenv("ATHENA_DATABASE", "tlc")
 ATHENA_WORKGROUP = os.getenv("ATHENA_WORKGROUP", "tlc")
 COGNITO_REGION = os.getenv("COGNITO_REGION", "eu-north-1")
@@ -47,9 +49,9 @@ REJECT_REASONS = ["missing_timestamp", "pickup_outside_file_month", "bad_duratio
                   "bad_distance", "bad_speed", "negative_fare", "bad_zone"]
 ALLOWED_SERVICES = {"yellow", "green", "fhvhv"}
 
-# Safety guard: the local overrides (signing keys from a file or the local Cognito, a proxy to it)
-# must never be active when serving real data (Athena backend = production), so refuse to start.
-if DATA_BACKEND == "athena":
+# Safety guard: the local overrides (signing keys from a local server or the local Cognito, a proxy
+# to it) must never be active when serving real data (any cloud backend = production): refuse to start.
+if DATA_BACKEND != "csv":
     for _var in ("COGNITO_JWKS_URL", "COGNITO_LOCAL_ENDPOINT", "SERVE_WEB"):
         if os.getenv(_var):
             raise RuntimeError(f"{_var} must not be set in production")
@@ -175,7 +177,25 @@ def _athena_table(name: str) -> pd.DataFrame:
     return pd.read_csv(_client("s3").get_object(Bucket=bucket, Key=key)["Body"])
 
 
+def _s3_table(name: str) -> pd.DataFrame:
+    """Read the published table file (the same object Athena's table points at) straight from S3.
+    Used in production: each new Lambda instance reads ~2 MB once, with no Athena query limit."""
+    from botocore.exceptions import ClientError
+    try:
+        body = _client("s3").get_object(Bucket=DATA_BUCKET, Key=f"tables/{name}/{name}.csv")["Body"]
+    except ClientError as e:
+        # A table that was never published (e.g. benchmarks before the scaling experiment). Without
+        # list permission on that key S3 answers AccessDenied instead of NoSuchKey.
+        if e.response["Error"]["Code"] in ("NoSuchKey", "AccessDenied", "404", "403"):
+            log.info(json.dumps({"level": "WARNING", "message": "table not published", "table": name}))
+            return pd.DataFrame()
+        raise
+    return pd.read_csv(body)
+
+
 def _load(name: str) -> pd.DataFrame:
+    if DATA_BACKEND == "s3":
+        return _s3_table(name)
     if DATA_BACKEND == "athena":
         return _athena_table(name)
     path = DATA_DIR / f"{name}.csv"

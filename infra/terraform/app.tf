@@ -66,8 +66,12 @@ data "aws_iam_policy_document" "lambda_trust" {
 
 resource "aws_iam_role" "api" {
   name               = "${local.name}-api"
-  description        = "Dashboard API: query the result tables through Athena, nothing else"
+  description        = "Dashboard API: read the published result tables, nothing else"
   assume_role_policy = data.aws_iam_policy_document.lambda_trust.json
+}
+
+locals {
+  api_uses_athena = var.api_data_backend == "athena"
 }
 
 data "aws_iam_policy_document" "api" {
@@ -76,30 +80,6 @@ data "aws_iam_policy_document" "api" {
     actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
     resources = ["${aws_cloudwatch_log_group.api_lambda.arn}:*"]
   }
-  statement {
-    sid       = "RunQueriesInOurWorkgroup"
-    actions   = ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults", "athena:StopQueryExecution"]
-    resources = [aws_athena_workgroup.tlc.arn]
-  }
-  statement {
-    sid     = "ReadTableDefinitions"
-    actions = ["glue:GetDatabase", "glue:GetTable", "glue:GetTables", "glue:GetPartition", "glue:GetPartitions"]
-    resources = [
-      "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:catalog",
-      "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:database/${aws_glue_catalog_database.tlc.name}",
-      "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:table/${aws_glue_catalog_database.tlc.name}/*",
-    ]
-  }
-  statement {
-    sid       = "ListOnlyTablesAndQueryResults"
-    actions   = ["s3:ListBucket", "s3:GetBucketLocation"]
-    resources = [aws_s3_bucket.data.arn]
-    condition {
-      test     = "StringLike"
-      variable = "s3:prefix"
-      values   = ["tables/*", "athena-results/*"]
-    }
-  }
   # Result tables only. raw/ and curated/ (the full trip records) are NOT readable by the API.
   statement {
     sid       = "ReadResultTables"
@@ -107,14 +87,51 @@ data "aws_iam_policy_document" "api" {
     resources = ["${aws_s3_bucket.data.arn}/tables/*"]
   }
   statement {
-    sid       = "QueryResultFiles"
-    actions   = ["s3:GetObject", "s3:PutObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"]
-    resources = ["${aws_s3_bucket.data.arn}/athena-results/*"]
-  }
-  statement {
     sid       = "UseDataKey"
     actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
     resources = [aws_kms_key.data.arn]
+  }
+  # Only when the API queries through Athena (api_data_backend = "athena").
+  dynamic "statement" {
+    for_each = local.api_uses_athena ? [1] : []
+    content {
+      sid       = "RunQueriesInOurWorkgroup"
+      actions   = ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults", "athena:StopQueryExecution"]
+      resources = [aws_athena_workgroup.tlc.arn]
+    }
+  }
+  dynamic "statement" {
+    for_each = local.api_uses_athena ? [1] : []
+    content {
+      sid     = "ReadTableDefinitions"
+      actions = ["glue:GetDatabase", "glue:GetTable", "glue:GetTables", "glue:GetPartition", "glue:GetPartitions"]
+      resources = [
+        "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:catalog",
+        "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:database/${aws_glue_catalog_database.tlc.name}",
+        "arn:${data.aws_partition.this.partition}:glue:${var.region}:${local.account_id}:table/${aws_glue_catalog_database.tlc.name}/*",
+      ]
+    }
+  }
+  dynamic "statement" {
+    for_each = local.api_uses_athena ? [1] : []
+    content {
+      sid       = "ListOnlyTablesAndQueryResults"
+      actions   = ["s3:ListBucket", "s3:GetBucketLocation"]
+      resources = [aws_s3_bucket.data.arn]
+      condition {
+        test     = "StringLike"
+        variable = "s3:prefix"
+        values   = ["tables/*", "athena-results/*"]
+      }
+    }
+  }
+  dynamic "statement" {
+    for_each = local.api_uses_athena ? [1] : []
+    content {
+      sid       = "QueryResultFiles"
+      actions   = ["s3:GetObject", "s3:PutObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"]
+      resources = ["${aws_s3_bucket.data.arn}/athena-results/*"]
+    }
   }
 }
 
@@ -154,7 +171,8 @@ resource "aws_lambda_function" "api" {
 
   environment {
     variables = {
-      DATA_BACKEND         = "athena"
+      DATA_BACKEND         = var.api_data_backend
+      DATA_BUCKET          = aws_s3_bucket.data.bucket
       ATHENA_WORKGROUP     = aws_athena_workgroup.tlc.name
       ATHENA_DATABASE      = aws_glue_catalog_database.tlc.name
       COGNITO_REGION       = var.region

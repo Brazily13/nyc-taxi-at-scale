@@ -1,8 +1,8 @@
 # NYC Taxi at Scale
 
-**Big-data analytics on AWS: Spark on AWS Glue → Athena → a secure, auto-scaling web dashboard.**
+**Big-data analytics on AWS: Spark on AWS Glue → S3 + Athena → a secure, auto-scaling web dashboard.**
 
-PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green taxis, Uber/Lyft; about two billion rows, 2019 to today) as serverless AWS Glue jobs. The pipeline validates every row and publishes the results as Athena tables. A login-protected dashboard serves them through a FastAPI backend on AWS Lambda behind API Gateway (serverless, auto-scaling) and a static front end on CloudFront (CDN). Amazon Cognito handles login. Terraform defines all the infrastructure; GitHub Actions tests and deploys it; CloudWatch watches it.
+PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green taxis, Uber/Lyft; about two billion rows, 2019 to today) as serverless AWS Glue jobs. The pipeline validates every row and publishes the results as tables in S3, queryable with Athena. A login-protected dashboard serves them through a FastAPI backend on AWS Lambda behind API Gateway (serverless, auto-scaling) and a static front end on CloudFront (CDN). Amazon Cognito handles login. Terraform defines all the infrastructure; GitHub Actions tests and deploys it; CloudWatch watches it.
 
 > The project was first built for Google Cloud. Google denied the free-trial sign-up, so on 25 Nov 2026 it moved to an AWS account on the **free plan** ($100 credits, home Region **eu-north-1**). That plan blocks Amazon EMR (so Spark runs on Glue) and IAM OIDC providers (so CI uses one least-privilege IAM user key). Details in [STATUS.md](STATUS.md).
 
@@ -11,8 +11,8 @@ See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the requirements and rubric mapping, 
 ```
 TLC open data ─(ingest workflow)─► S3 raw/ (KMS) ─► AWS Glue / PySpark ─► S3 curated/, results/
                                                                               │ tools/load_athena.py
-Browser ─HTTPS─► CloudFront ─► S3 site (private, OAC)                         ▼
-   │                 └─/api/*─► API Gateway (Cognito JWT check) ─► Lambda (FastAPI) ─► Athena + Glue Data Catalog
+Browser ─HTTPS─► CloudFront ─► S3 site (private, OAC)               S3 tables/ ◄── Athena + Glue Data Catalog
+   │                 └─/api/*─► API Gateway (Cognito JWT check) ─► Lambda (FastAPI) ─┘   (SQL validation, analysis)
    └─ login ─► Amazon Cognito ── ID token checked again on every API call
 CloudWatch dashboard + alarms ─► SNS ─► email      GitHub Actions + Terraform: CI/CD + IaC      AWS Budgets $20
 ```
@@ -125,7 +125,7 @@ scripts/loadtest.sh https://<id>.cloudfront.net 200 4  # Lambda auto-scaling und
 - **Authentication:** Amazon Cognito (email + password, email-code verification, 8-character minimum). API Gateway checks the Cognito ID token before Lambda runs, and the API checks it again (signature, issuer, audience, expiry, token type). Every `/api/*` route except `/api/health` returns **401** without a valid token.
 - **In transit:** HTTPS only (CloudFront redirects HTTP; API Gateway and Cognito are HTTPS-only; S3 bucket policies deny non-HTTPS requests), HSTS, CSP, `X-Frame-Options: DENY`.
 - **At rest:** customer-managed AWS KMS key (yearly rotation) on the data bucket, Athena query results, Glue job output and logs, CloudWatch log groups and the SNS topic.
-- **Least privilege:** the Glue role reads raw data and writes curated/results only; the API's Lambda role can read only the result tables (not `raw/` or `curated/`); the CI user can deploy code and run the pipeline but can't change IAM, KMS or Terraform-managed settings. Both buckets block public access; the site bucket is readable only by this CloudFront distribution. API Gateway throttles at 100 requests/s.
+- **Least privilege:** the Glue role reads raw data and writes curated/results only; the API's Lambda role can read only the published result tables in S3 (not `raw/` or `curated/`; it reads them directly because the account allows only 20 concurrent Athena queries); the CI user can deploy code and run the pipeline but can't change IAM, KMS or Terraform-managed settings. Both buckets block public access; the site bucket is readable only by this CloudFront distribution. API Gateway throttles at 100 requests/s.
 
 ## Validation summary
 

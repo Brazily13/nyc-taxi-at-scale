@@ -26,6 +26,20 @@ variable "glue_workers" {
   default     = 10
 }
 
+variable "api_data_backend" {
+  description = <<-EOT
+    Where the API reads the result tables: "s3" (default) reads the published files straight from S3;
+    "athena" runs SELECT * through Athena. The account allows only 20 concurrent Athena queries, and
+    every new Lambda instance would start some, so S3 is the safer choice under load.
+  EOT
+  type        = string
+  default     = "s3"
+  validation {
+    condition     = contains(["s3", "athena"], var.api_data_backend)
+    error_message = "api_data_backend must be \"s3\" or \"athena\"."
+  }
+}
+
 variable "api_memory_mb" {
   description = "Lambda memory; CPU grows with memory, so 1024 MB keeps pandas responses fast"
   type        = number

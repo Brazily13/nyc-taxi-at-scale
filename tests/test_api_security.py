@@ -239,6 +239,40 @@ def test_athena_backend_retries_throttling_and_reads_results(monkeypatch):
     sys.modules.pop("api.main", None)
 
 
+class _FakeS3Tables:
+    """S3 holding one published table; anything else is missing (S3 says AccessDenied without list rights)."""
+    def __init__(self):
+        from botocore.exceptions import ClientError
+        self.ClientError = ClientError
+
+    def get_object(self, Bucket, Key):
+        assert Bucket == "data-bucket"
+        if Key == "tables/hour_dow/hour_dow.csv":
+            return {"Body": io.BytesIO(b"service,year,pickup_dow,pickup_hour,trips\nyellow,2024,2,8,60\n")}
+        raise self.ClientError({"Error": {"Code": "AccessDenied", "Message": "Access Denied"}}, "GetObject")
+
+
+def test_s3_backend_reads_published_tables(monkeypatch):
+    monkeypatch.setenv("DATA_BACKEND", "csv")
+    sys.modules.pop("api.main", None)
+    m = importlib.import_module("api.main")
+    monkeypatch.setattr(m, "DATA_BACKEND", "s3")
+    monkeypatch.setattr(m, "DATA_BUCKET", "data-bucket")
+    monkeypatch.setattr(m, "_aws", {"s3": _FakeS3Tables()})
+    df = m._load("hour_dow")
+    assert df.trips.tolist() == [60] and df.pickup_hour.dtype.kind == "i"
+    assert m._load("benchmarks").empty                       # never published -> empty, not a 500
+    sys.modules.pop("api.main", None)
+
+
+@pytest.mark.parametrize("backend", ["s3", "athena"])
+def test_cloud_backends_count_as_production(backend):
+    env = {**os.environ, "DATA_BACKEND": backend, "SERVE_WEB": "1"}
+    r = subprocess.run([sys.executable, "-c", "import api.main"], cwd=ROOT, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "must not be set in production" in r.stderr
+
+
 def test_lambda_handler_serves_api_gateway_events(monkeypatch):
     """The exact event shape API Gateway (HTTP API, payload v2) sends to Lambda."""
     monkeypatch.setenv("DATA_BACKEND", "csv")
