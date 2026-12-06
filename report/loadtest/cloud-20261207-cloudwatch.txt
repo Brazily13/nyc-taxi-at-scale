@@ -1,0 +1,23 @@
+Cloud load test, 2026-12-06 22:32-22:36 UTC (2026-12-07 00:32-00:36 Cairo)
+Target: live API (plan B) https://2erexmbpld.execute-api.eu-north-1.amazonaws.com
+Command: scripts/loadtest.sh <live URL> 200 4   (200 users, ramp 7/s, 4 min, from a laptop in Cairo)
+Report: report/loadtest/loadtest-20261207-003202.html (+ _stats.csv, _stats_history.csv)
+
+Locust (client side)
+  requests 39,646   failures 0 (0.00%)   throughput 165 req/s
+  latency  median 130 ms   p95 290 ms   p99 700 ms   max 9.4 s (first requests on new Lambda instances)
+
+CloudWatch (server side, eu-north-1, 1-minute periods)
+  Lambda ConcurrentExecutions max   67   (scaled out on its own; account limit 400)
+  Lambda cold starts                59   (Init Duration avg 2,540 ms, max 3,185 ms)
+  Lambda Throttles / Errors         0 / 0
+  API Gateway 5xx / 4xx             0 / 0
+  API Gateway requests per minute   peak 10,800 (180 req/s)
+
+Alarms
+  nyc-taxi-traffic-spike       OK -> ALARM at 22:33:09 UTC (threshold > 600 requests/min), email sent via SNS nyc-taxi-alerts
+  nyc-taxi-high-latency-p95    stayed OK (threshold p95 > 1.5 s for 2 min; measured p95 290 ms)
+  nyc-taxi-lambda-errors, -lambda-throttled, -server-errors   stayed OK
+
+Clean-up: the temporary Cognito load-test account (random password) was deleted when the test ended
+(AdminGetUser -> UserNotFoundException).
