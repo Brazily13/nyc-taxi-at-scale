@@ -74,7 +74,9 @@ jobs:
           # Security: data endpoints must refuse requests without a login token
           test "$(code "$URL/api/meta")" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer forged.token.here' "$URL/api/meta")" = 401
-          # and the site must send its security headers
-          curl -sI "$URL/" | grep -qi '^strict-transport-security:'
-          curl -sI "$URL/" | grep -qi '^content-security-policy:'
+          # and the site must send its security headers (GET: plan B's API Gateway routes only GET)
+          HEADERS="$(curl -s -D - -o /dev/null "$URL/")"
+          grep -qi '^strict-transport-security:' <<<"$HEADERS"
+          grep -qi '^content-security-policy:' <<<"$HEADERS"
+          grep -qi '^x-frame-options: *deny' <<<"$HEADERS"
           echo "Live at $URL"
