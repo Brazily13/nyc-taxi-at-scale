@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the full pipeline on AWS Glue (serverless Spark): clean (raw -> curated) then aggregate
+# Run the full pipeline on AWS Glue (serverless Spark; plan A): clean (raw -> curated) then aggregate
 # (curated -> results). Nothing to create or delete: Glue starts workers for the run and stops
 # billing when it ends.
 #
@@ -8,11 +8,14 @@
 #     M =  5 workers (20 vCPU)
 #     L = 10 workers (40 vCPU)
 #
+# With SPARK_ENGINE=ec2 in config.env (plan B) it runs infra/run_pipeline_ec2.sh instead.
 # Timings and estimated cost are appended to report/benchmarks.csv.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source config.env
 export AWS_REGION
+# Plan B (no Glue on this account yet): one EC2 instance runs the same jobs.
+if [[ "${SPARK_ENGINE:-glue}" == ec2 ]]; then exec infra/run_pipeline_ec2.sh "$@"; fi
 
 CONFIG="${1:-L}"
 YEARS="${2:-2019-2026}"

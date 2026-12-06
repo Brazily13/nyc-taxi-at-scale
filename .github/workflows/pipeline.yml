@@ -1,12 +1,12 @@
-name: Data pipeline (AWS Glue)
+name: Data pipeline (Spark on AWS)
 
-# Manual button: runs the Spark pipeline on AWS Glue (clean -> aggregate), publishes the results
+# Manual button: runs the Spark pipeline (AWS Glue, or one EC2 instance in plan B), publishes the results
 # as Athena tables (the live app picks them up automatically) and validates them.
 on:
   workflow_dispatch:
     inputs:
       workers:
-        description: "Spark workers: S (2 = 8 vCPU), M (5 = 20 vCPU), L (10 = 40 vCPU)"
+        description: "Size. Glue: S/M/L = 2/5/10 workers (8/20/40 vCPU). EC2 (plan B): S/M/L = 2/4/8 vCPU"
         default: L
         type: choice
         options: [S, M, L]
@@ -45,9 +45,12 @@ jobs:
           GLUE_WORKER_TYPE=G.1X
           ATHENA_WORKGROUP=${{ vars.ATHENA_WORKGROUP }}
           ATHENA_DATABASE=tlc
+          SPARK_ENGINE=${{ vars.SPARK_ENGINE }}
+          SPARK_LAUNCH_TEMPLATE=${{ vars.SPARK_LAUNCH_TEMPLATE }}
+          ALERT_TOPIC_ARN=${{ vars.ALERT_TOPIC_ARN }}
           EOF
 
-      - name: Run Spark on Glue (clean, then aggregate)
+      - name: Run Spark (Glue jobs, or one EC2 instance in plan B)
         run: infra/run_pipeline.sh "${{ inputs.workers }}" "${{ inputs.years }}"
 
       - name: Publish results as Athena tables
