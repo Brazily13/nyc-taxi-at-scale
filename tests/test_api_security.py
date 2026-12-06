@@ -273,6 +273,25 @@ def test_cloud_backends_count_as_production(backend):
     assert r.returncode != 0 and "must not be set in production" in r.stderr
 
 
+def test_missing_table_is_not_cached_for_long(monkeypatch):
+    """Regression: an empty answer (results not published yet) was cached for an hour."""
+    monkeypatch.setenv("DATA_BACKEND", "csv")
+    sys.modules.pop("api.main", None)
+    m = importlib.import_module("api.main")
+    monkeypatch.setattr(m, "CACHE_TTL", 3600)
+    calls = []
+    frames = iter([pd.DataFrame(), pd.DataFrame({"a": [1]})])
+    monkeypatch.setattr(m, "_load", lambda name: calls.append(name) or next(frames))
+    clock = [1000.0]
+    monkeypatch.setattr(m.time, "time", lambda: clock[0])
+    assert m.table("dq_summary").empty
+    clock[0] += 61                                   # a minute later the table has been published
+    assert m.table("dq_summary").a.tolist() == [1]
+    clock[0] += 600                                  # a full table stays cached
+    assert m.table("dq_summary").a.tolist() == [1] and len(calls) == 2
+    sys.modules.pop("api.main", None)
+
+
 def test_plan_b_lambda_serves_the_site_with_security_headers(monkeypatch):
     """SERVE_STATIC=1 (no CloudFront): pages come from the API, with CSP, and it is allowed in production."""
     monkeypatch.setenv("DATA_BACKEND", "s3")

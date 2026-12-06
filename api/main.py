@@ -219,7 +219,9 @@ def table(name: str) -> pd.DataFrame:
             return hit[1]
     df = _load(name)
     with _cache_lock:
-        _cache[name] = (now, df)
+        # A missing table is remembered for 60 s only, so newly published results show up quickly
+        # (a full table stays for CACHE_TTL_SECONDS).
+        _cache[name] = (now - CACHE_TTL + 60 if df.empty else now, df)
     return df
 
 
