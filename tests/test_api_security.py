@@ -273,6 +273,26 @@ def test_cloud_backends_count_as_production(backend):
     assert r.returncode != 0 and "must not be set in production" in r.stderr
 
 
+def test_plan_b_lambda_serves_the_site_with_security_headers(monkeypatch):
+    """SERVE_STATIC=1 (no CloudFront): pages come from the API, with CSP, and it is allowed in production."""
+    monkeypatch.setenv("DATA_BACKEND", "s3")
+    monkeypatch.setenv("SERVE_STATIC", "1")
+    for var in ("SERVE_WEB", "COGNITO_LOCAL_ENDPOINT", "COGNITO_JWKS_URL"):
+        monkeypatch.delenv(var, raising=False)
+    sys.modules.pop("api.main", None)
+    m = importlib.import_module("api.main")
+    c = TestClient(m.app)
+    page = c.get("/")
+    assert page.status_code == 200 and "<html" in page.text.lower()
+    assert "default-src 'self'" in page.headers["content-security-policy"]
+    assert page.headers["cache-control"] == "no-cache"
+    vendor = c.get("/vendor/PLOTLY-LICENSE.txt")
+    assert vendor.status_code == 200 and "immutable" in vendor.headers["cache-control"]
+    assert c.post("/__cognito").status_code in (404, 405)        # no login forwarder in production
+    assert c.get("/api/meta").status_code == 401                  # data still needs a login
+    sys.modules.pop("api.main", None)
+
+
 def test_lambda_handler_serves_api_gateway_events(monkeypatch):
     """The exact event shape API Gateway (HTTP API, payload v2) sends to Lambda."""
     monkeypatch.setenv("DATA_BACKEND", "csv")

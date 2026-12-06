@@ -60,7 +60,8 @@ resource "aws_iam_role_policy" "glue_data" {
 
 # Everything a job writes (S3 output, logs) is encrypted with our key.
 resource "aws_glue_security_configuration" "tlc" {
-  name = "${local.name}-encrypted"
+  count = local.use_glue ? 1 : 0
+  name  = "${local.name}-encrypted"
   encryption_configuration {
     s3_encryption {
       s3_encryption_mode = "SSE-KMS"
@@ -77,7 +78,8 @@ resource "aws_glue_security_configuration" "tlc" {
 }
 
 locals {
-  s3 = "s3://${aws_s3_bucket.data.bucket}"
+  use_glue = var.spark_engine == "glue"
+  s3       = "s3://${aws_s3_bucket.data.bucket}"
   common_job_args = {
     "--extra-py-files"                   = "${local.s3}/code/tlc_common.py"
     "--TempDir"                          = "${local.s3}/tmp/glue/"
@@ -108,7 +110,7 @@ locals {
 }
 
 resource "aws_glue_job" "job" {
-  for_each               = local.glue_jobs
+  for_each               = local.use_glue ? local.glue_jobs : {}
   name                   = "${local.name}-${each.key}"
   description            = each.value.description
   role_arn               = aws_iam_role.glue.arn
@@ -118,7 +120,7 @@ resource "aws_glue_job" "job" {
   timeout                = 180 # minutes: a runaway job can't burn the budget
   max_retries            = 0
   execution_class        = "STANDARD"
-  security_configuration = aws_glue_security_configuration.tlc.name
+  security_configuration = aws_glue_security_configuration.tlc[0].name
 
   command {
     name            = "glueetl"
@@ -135,6 +137,7 @@ resource "aws_glue_job" "job" {
 
 # ------------------------------------------------------------------ alert when a Spark job fails
 resource "aws_cloudwatch_event_rule" "glue_failed" {
+  count       = local.use_glue ? 1 : 0
   name        = "${local.name}-glue-job-failed"
   description = "A pipeline Spark job failed, timed out or was stopped with an error"
   event_pattern = jsonencode({
@@ -148,8 +151,9 @@ resource "aws_cloudwatch_event_rule" "glue_failed" {
 }
 
 resource "aws_cloudwatch_event_target" "glue_failed" {
-  rule = aws_cloudwatch_event_rule.glue_failed.name
-  arn  = aws_sns_topic.alerts.arn
+  count = local.use_glue ? 1 : 0
+  rule  = aws_cloudwatch_event_rule.glue_failed[0].name
+  arn   = aws_sns_topic.alerts.arn
   input_transformer {
     input_paths    = { job = "$.detail.jobName", state = "$.detail.state", run = "$.detail.jobRunId", msg = "$.detail.message" }
     input_template = "\"NYC taxi pipeline: Glue job <job> ended in state <state> (run <run>). <msg>\""

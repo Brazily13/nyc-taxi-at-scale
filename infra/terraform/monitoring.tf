@@ -175,10 +175,14 @@ locals {
       metrics = [["AWS/Lambda", "Duration", "FunctionName", local.fn, { stat = "p95", label = "p95 duration" }],
       [".", "Invocations", ".", ".", { stat = "Sum", label = "invocations", yAxis = "right" }]]
     }
-    glue = {
-      title   = "Spark pipeline (Glue): run time and workers"
+    # Plan A shows the Glue jobs, plan B the Spark instance's CPU (chosen as JSON text: the two differ in shape).
+    glue = jsondecode(local.use_glue ? jsonencode({
+      title   = "Spark pipeline (Glue): run time"
       metrics = [for j in aws_glue_job.job : ["Glue", "glue.driver.aggregate.elapsedTime", "JobName", j.name, "JobRunId", "ALL", "Type", "count", { stat = "Maximum", label = "${j.name} elapsed (ms)" }]]
-    }
+      }) : jsonencode({
+      title   = "Spark pipeline (EC2 instance): CPU use"
+      metrics = [[{ expression = "SEARCH('{AWS/EC2,InstanceId} MetricName=\"CPUUtilization\"', 'Average', 60)", id = "cpu", label = "CPU %" }]]
+    }))
     athena = {
       title   = "Athena: data scanned per query (bytes)"
       metrics = [["AWS/Athena", "ProcessedBytes", "WorkGroup", aws_athena_workgroup.tlc.name, "QueryState", "SUCCEEDED", "QueryType", "DML", { stat = "Sum" }]]

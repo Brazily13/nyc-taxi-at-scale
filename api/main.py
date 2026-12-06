@@ -14,6 +14,7 @@ Environment
   COGNITO_JWKS_URL      local/tests only: where to fetch signing keys instead of Cognito
   COGNITO_LOCAL_ENDPOINT  local only: the local Cognito (moto) that /__cognito forwards to
   SERVE_WEB             1 = also serve ../web as the front end (local dev only)
+  SERVE_STATIC          1 = serve the site's files in production too (plan B: no CloudFront); never the local login forwarder
   CACHE_TTL_SECONDS     how long result tables stay in memory (default 300)
 """
 from __future__ import annotations
@@ -79,7 +80,9 @@ async def security_and_logging(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     if not request.url.path.startswith("/api/"):
-        response.headers["Cache-Control"] = "no-cache"   # always revalidate, so new deploys show at once
+        # Always revalidate, so new deploys show at once; the versioned Plotly file never changes.
+        response.headers["Cache-Control"] = ("public, max-age=31536000, immutable"
+                                             if request.url.path.startswith("/vendor/") else "no-cache")
         # Same policy CloudFront sends in production (infra/terraform/app.tf). Locally the login
         # calls go to this server (/__cognito), so 'self' covers them.
         response.headers["Content-Security-Policy"] = (
@@ -388,5 +391,12 @@ if os.getenv("SERVE_WEB") == "1":
                     "X-Amz-Target": request.headers.get("x-amz-target", "")})
             return Response(content=r.content, status_code=r.status_code,
                             media_type="application/x-amz-json-1.1")
+
+    app.mount("/", StaticFiles(directory=ROOT / "web" / "public", html=True), name="web")
+
+# ---------------------------------------------------------------- plan B: the Lambda serves the site too
+# Without CloudFront, API Gateway sends GET / and GET /{proxy+} here. Files only: no login forwarder.
+elif os.getenv("SERVE_STATIC") == "1":
+    from fastapi.staticfiles import StaticFiles
 
     app.mount("/", StaticFiles(directory=ROOT / "web" / "public", html=True), name="web")

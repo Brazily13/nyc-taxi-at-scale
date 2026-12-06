@@ -14,6 +14,30 @@ variable "github_repo" {
   type        = string
 }
 
+# ---- Plan A / plan B switches. Plan A (default) is the intended design. Plan B exists because a new
+# AWS account can be refused CloudFront and AWS Glue until AWS Support verifies it.
+variable "spark_engine" {
+  description = "Where Spark runs: \"glue\" (plan A: serverless Glue jobs) or \"ec2\" (plan B: one short-lived EC2 instance per run, same jobs in Spark local mode)"
+  type        = string
+  default     = "glue"
+  validation {
+    condition     = contains(["glue", "ec2"], var.spark_engine)
+    error_message = "spark_engine must be \"glue\" or \"ec2\"."
+  }
+}
+
+variable "enable_cdn" {
+  description = "true (plan A): site on S3 + CloudFront. false (plan B): the Lambda serves the site too, through API Gateway (still HTTPS, no CDN)"
+  type        = bool
+  default     = true
+}
+
+variable "spark_instance_type" {
+  description = "Plan B instance size. The account's on-demand quota is 8 vCPU: m7i.large (2), m7i.xlarge (4), m7i.2xlarge (8, 32 GB)"
+  type        = string
+  default     = "m7i.2xlarge"
+}
+
 variable "glue_worker_type" {
   description = "Glue worker size: G.1X = 4 vCPU / 16 GB (1 DPU), G.2X = 8 vCPU / 32 GB (2 DPU)"
   type        = string

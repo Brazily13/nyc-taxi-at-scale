@@ -179,7 +179,8 @@ resource "aws_lambda_function" "api" {
       COGNITO_REGION       = var.region
       COGNITO_USER_POOL_ID = aws_cognito_user_pool.users.id
       COGNITO_CLIENT_ID    = aws_cognito_user_pool_client.web.id
-      CACHE_TTL_SECONDS    = "3600" # results only change when the pipeline runs
+      CACHE_TTL_SECONDS    = "3600"                     # results only change when the pipeline runs
+      SERVE_STATIC         = var.enable_cdn ? "0" : "1" # plan B: the Lambda serves the site too
     }
   }
 
@@ -229,6 +230,14 @@ resource "aws_apigatewayv2_route" "data" {
   target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.cognito.id
+}
+
+# Plan B (no CloudFront): the site's pages and files come from the same Lambda, without login.
+resource "aws_apigatewayv2_route" "site" {
+  for_each  = var.enable_cdn ? toset([]) : toset(["GET /", "GET /{proxy+}"])
+  api_id    = aws_apigatewayv2_api.api.id
+  route_key = each.value
+  target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
 }
 
 resource "aws_cloudwatch_log_group" "api_access" {
@@ -303,18 +312,21 @@ resource "aws_cloudfront_origin_access_control" "web" {
 
 # Only this CloudFront distribution may read the site bucket; the bucket itself stays private.
 data "aws_iam_policy_document" "web_bucket" {
-  statement {
-    sid       = "CloudFrontReadsSite"
-    actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.web.arn}/*"]
-    principals {
-      type        = "Service"
-      identifiers = ["cloudfront.amazonaws.com"]
-    }
-    condition {
-      test     = "StringEquals"
-      variable = "AWS:SourceArn"
-      values   = [aws_cloudfront_distribution.site.arn]
+  dynamic "statement" {
+    for_each = var.enable_cdn ? [1] : []
+    content {
+      sid       = "CloudFrontReadsSite"
+      actions   = ["s3:GetObject"]
+      resources = ["${aws_s3_bucket.web.arn}/*"]
+      principals {
+        type        = "Service"
+        identifiers = ["cloudfront.amazonaws.com"]
+      }
+      condition {
+        test     = "StringEquals"
+        variable = "AWS:SourceArn"
+        values   = [aws_cloudfront_distribution.site[0].arn]
+      }
     }
   }
   statement {
@@ -413,6 +425,7 @@ locals {
 }
 
 resource "aws_cloudfront_distribution" "site" {
+  count               = var.enable_cdn ? 1 : 0
   enabled             = true
   comment             = "NYC Taxi at Scale dashboard"
   default_root_object = "index.html"

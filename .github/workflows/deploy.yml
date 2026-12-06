@@ -1,7 +1,7 @@
 name: Deploy
 
-# Builds the API package, deploys it to AWS Lambda, publishes the front end to S3 + CloudFront,
-# then smoke-tests the live URL. Skipped until the AWS variables exist in the repo settings.
+# Builds the API package, deploys it to AWS Lambda, publishes the front end to S3 + CloudFront
+# (plan A; in plan B the Lambda serves the site itself), then smoke-tests the live URL. Skipped until the AWS variables exist in the repo settings.
 on:
   push:
     branches: [main]
@@ -38,6 +38,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Written first: plan B packs it into the Lambda, plan A uploads it with the site.
+      - name: Write the login settings for the page (config.json)
+        run: |
+          cat > web/public/config.json <<JSON
+          {"region": "${{ vars.AWS_REGION }}", "userPoolId": "${{ vars.COGNITO_USER_POOL_ID }}", "clientId": "${{ vars.COGNITO_CLIENT_ID }}"}
+          JSON
+
       - name: Build and deploy the API to Lambda
         run: |
           scripts/build_lambda.sh
@@ -47,11 +54,10 @@ jobs:
             --s3-bucket "${{ vars.DATA_BUCKET }}" --s3-key "$KEY" --query LastUpdateStatus --output text
           aws lambda wait function-updated-v2 --function-name "${{ vars.LAMBDA_FUNCTION }}"
 
+      # Plan A only. In plan B (no CloudFront) the Lambda just deployed also serves the site.
       - name: Publish the front end (S3 + CloudFront)
+        if: vars.CLOUDFRONT_ID != ''
         run: |
-          cat > web/public/config.json <<JSON
-          {"region": "${{ vars.AWS_REGION }}", "userPoolId": "${{ vars.COGNITO_USER_POOL_ID }}", "clientId": "${{ vars.COGNITO_CLIENT_ID }}"}
-          JSON
           aws s3 sync web/public "s3://${{ vars.WEB_BUCKET }}" --delete --only-show-errors \
             --cache-control "no-cache"
           aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_ID }}" --paths "/*" \
