@@ -4,9 +4,9 @@
 # results/, reports its status to S3 and terminates itself. Called by infra/run_pipeline.sh.
 #
 #   infra/run_pipeline_ec2.sh [S|M|L] [years]
-#     S = m7i.large   (2 vCPU,  8 GB)  $0.1071/h     (eu-north-1 on-demand, AWS Price List API, Dec 2026)
-#     M = m7i.xlarge  (4 vCPU, 16 GB)  $0.2142/h
-#     L = m7i.2xlarge (8 vCPU, 32 GB)  $0.4284/h     (the account's on-demand quota is 8 vCPU)
+#     S   = c7i-flex.large (2 vCPU, 4 GB)  $0.0908/h   (eu-north-1 on-demand, AWS Price List API, Dec 2026)
+#     M/L = m7i-flex.large (2 vCPU, 8 GB)  $0.1018/h
+#   AWS's free plan allows only Free Tier eligible instance types, and these are the largest.
 #
 # Timings and cost are appended to report/benchmarks.csv.
 set -euo pipefail
@@ -18,9 +18,8 @@ CONFIG="${1:-L}"
 YEARS="${2:-2019-2026}"
 SERVICES="${SERVICES:-yellow,green,fhvhv}"
 case "$CONFIG" in
-  S) TYPE=m7i.large ;;
-  M) TYPE=m7i.xlarge ;;
-  L) TYPE=m7i.2xlarge ;;
+  S) TYPE=c7i-flex.large ;;
+  M|L) TYPE=m7i-flex.large ;;
   *) echo "config must be S, M or L" >&2; exit 1 ;;
 esac
 RUN_ID="ec2-$(echo "$CONFIG" | tr 'A-Z' 'a-z')-$(date +%m%d%H%M%S)"

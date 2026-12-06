@@ -33,9 +33,9 @@ variable "enable_cdn" {
 }
 
 variable "spark_instance_type" {
-  description = "Plan B instance size. The account's on-demand quota is 8 vCPU: m7i.large (2), m7i.xlarge (4), m7i.2xlarge (8, 32 GB)"
+  description = "Plan B instance size. The free plan allows only Free Tier eligible types; the largest is m7i-flex.large (2 vCPU, 8 GB)"
   type        = string
-  default     = "m7i.2xlarge"
+  default     = "m7i-flex.large"
 }
 
 variable "glue_worker_type" {

@@ -51,7 +51,17 @@ python3.11 -m pip install -q "pyspark==3.5.8" "pyarrow>=15" "pandas>=2.1" || exi
 STEP=download
 mkdir -p /data /opt/jobs
 aws s3 cp --only-show-errors --recursive "s3://$BUCKET/code/" /opt/jobs/ --exclude "*" --include "*.py" --exclude "lambda/*" || exit 1
-timed T_DL aws s3 sync --only-show-errors "s3://$BUCKET/raw/" /data/raw/
+# Only the services and years this run processes (plus the zone lookup), not the whole raw/ folder.
+download_raw() {
+  local svc y
+  aws s3 cp --only-show-errors "s3://$BUCKET/raw/taxi_zone_lookup.csv" /data/raw/taxi_zone_lookup.csv || return 1
+  for svc in ${SERVICES//,/ }; do
+    for y in $(python3 -c "import sys; print(' '.join(str(y) for p in sys.argv[1].split(',') for y in (range(int(p.split('-')[0]), int(p.split('-')[-1]) + 1))))" "$YEARS"); do
+      aws s3 sync --only-show-errors "s3://$BUCKET/raw/$svc/" "/data/raw/$svc/" --exclude "*" --include "${svc}_tripdata_${y}-*" || return 1
+    done
+  done
+}
+timed T_DL download_raw
 
 # Leave ~4 GB for the OS and Python; Spark local mode runs everything in the driver JVM.
 MEM_GB=$(( $(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo) - 4 ))

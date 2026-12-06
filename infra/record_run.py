@@ -12,7 +12,9 @@ import os
 
 PRICE_PER_DPU_HOUR = 0.44          # USD, AWS Glue Spark jobs (standard execution class)
 DPU_PER_WORKER = {"G.1X": 1, "G.2X": 2, "G.4X": 4, "G.8X": 8}
-EC2_PRICE_PER_HOUR = {"m7i.large": 0.1071, "m7i.xlarge": 0.2142, "m7i.2xlarge": 0.4284}   # USD, Linux
+# USD per hour, Linux. The free plan allows only Free Tier eligible types (the flex ones below).
+EC2_PRICE_PER_HOUR = {"c7i-flex.large": 0.09077, "m7i-flex.large": 0.10175,
+                      "m7i.large": 0.1071, "m7i.xlarge": 0.2142, "m7i.2xlarge": 0.4284}
 
 
 def record(row: dict, out: str) -> None:

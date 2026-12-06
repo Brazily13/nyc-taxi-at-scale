@@ -6,13 +6,16 @@ on:
   workflow_dispatch:
     inputs:
       workers:
-        description: "Size. Glue: S/M/L = 2/5/10 workers (8/20/40 vCPU). EC2 (plan B): S/M/L = 2/4/8 vCPU"
+        description: "Size. Glue: S/M/L = 2/5/10 workers (8/20/40 vCPU). EC2 (plan B, free plan): S = 2 vCPU/4 GB, M/L = 2 vCPU/8 GB"
         default: L
         type: choice
         options: [S, M, L]
       years:
         description: "Years to process, e.g. 2019-2026"
         default: "2019-2026"
+      services:
+        description: "Services, comma separated"
+        default: "yellow,green,fhvhv"
 
 permissions:
   contents: read
@@ -51,7 +54,7 @@ jobs:
           EOF
 
       - name: Run Spark (Glue jobs, or one EC2 instance in plan B)
-        run: infra/run_pipeline.sh "${{ inputs.workers }}" "${{ inputs.years }}"
+        run: SERVICES="${{ inputs.services }}" infra/run_pipeline.sh "${{ inputs.workers }}" "${{ inputs.years }}"
 
       - name: Publish results as Athena tables
         run: python tools/load_athena.py
