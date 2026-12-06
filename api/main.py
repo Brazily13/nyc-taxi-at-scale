@@ -29,6 +29,7 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +68,8 @@ log.propagate = False
 
 # No interactive docs and no published schema: nothing to help an attacker map the API.
 app = FastAPI(title="NYC Taxi at Scale API", docs_url=None, redoc_url=None, openapi_url=None)
+# Compress responses: API Gateway does not, and the chart library alone is 4.5 MB (about 1.4 MB gzipped).
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 
 @app.middleware("http")

@@ -293,6 +293,29 @@ def test_plan_b_lambda_serves_the_site_with_security_headers(monkeypatch):
     sys.modules.pop("api.main", None)
 
 
+def test_plan_b_compresses_big_files_through_lambda(monkeypatch):
+    """The 4.5 MB chart library must come back gzipped and base64-flagged through API Gateway + Lambda."""
+    monkeypatch.setenv("DATA_BACKEND", "s3")
+    monkeypatch.setenv("SERVE_STATIC", "1")
+    for var in ("SERVE_WEB", "COGNITO_LOCAL_ENDPOINT", "COGNITO_JWKS_URL"):
+        monkeypatch.delenv(var, raising=False)
+    for mod in ("api.main", "api.lambda_handler"):
+        sys.modules.pop(mod, None)
+    h = importlib.import_module("api.lambda_handler").handler
+    path = "/vendor/plotly-2.35.2.min.js"
+    r = h({"version": "2.0", "routeKey": "GET /{proxy+}", "rawPath": path, "rawQueryString": "",
+           "headers": {"host": "x.execute-api.eu-north-1.amazonaws.com", "accept-encoding": "gzip, br"},
+           "requestContext": {"http": {"method": "GET", "path": path, "protocol": "HTTP/1.1",
+                                       "sourceIp": "203.0.113.1", "userAgent": "pytest"},
+                              "requestId": "r2", "stage": "$default"}, "isBase64Encoded": False}, None)
+    assert r["statusCode"] == 200 and r["headers"]["content-encoding"] == "gzip" and r["isBase64Encoded"]
+    raw = (ROOT / "web" / "public" / path.lstrip("/")).stat().st_size
+    assert len(base64.b64decode(r["body"])) < raw / 2           # well under half the size
+    assert len(r["body"]) < 6 * 1024 * 1024                     # Lambda's response limit
+    for mod in ("api.main", "api.lambda_handler"):
+        sys.modules.pop(mod, None)
+
+
 def test_lambda_handler_serves_api_gateway_events(monkeypatch):
     """The exact event shape API Gateway (HTTP API, payload v2) sends to Lambda."""
     monkeypatch.setenv("DATA_BACKEND", "csv")
