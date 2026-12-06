@@ -41,6 +41,7 @@ output "github_variables" {
     WEB_BUCKET            = aws_s3_bucket.web.bucket
     CLOUDFRONT_ID         = var.enable_cdn ? aws_cloudfront_distribution.site[0].id : ""
     APP_URL               = local.app_url
+    API_URL               = aws_apigatewayv2_api.api.api_endpoint
     SPARK_ENGINE          = var.spark_engine
     SPARK_LAUNCH_TEMPLATE = local.use_ec2 ? aws_launch_template.spark[0].name : ""
     ALERT_TOPIC_ARN       = aws_sns_topic.alerts.arn

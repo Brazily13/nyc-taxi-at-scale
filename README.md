@@ -110,6 +110,17 @@ scripts/loadtest.sh http://127.0.0.1:8000 100 2   # → report/loadtest/*.html
 
 The app is live at the `APP_URL` variable (`https://<id>.cloudfront.net`).
 
+### Fallbacks while AWS verifies a new account
+
+A brand-new AWS account can be refused CloudFront ("Your account must be verified…") and AWS Glue ("Account … is denied access") until AWS Support verifies it. The project has two fallbacks:
+
+- **Plan B (Terraform switches):** add `spark_engine = "ec2"` and `enable_cdn = false` to `prod.tfvars`, then `terraform apply` and re-set the GitHub variables from `terraform output github_variables`. Spark then runs on one short-lived EC2 instance (the free plan allows only Free Tier types; the largest is m7i-flex.large, 2 vCPU / 8 GB), and the Lambda serves the site through API Gateway (HTTPS, same security headers, no CDN). Remove the two lines to go back to plan A.
+- **Plan C (optional): front end on Vercel's CDN.** Vercel serves only the static pages; `/api/*` is rewritten to API Gateway, so login, API and data stay on AWS. To turn it on:
+  1. Create a free Vercel account (Hobby plan) and a token: Vercel → Account Settings → Tokens → Create.
+  2. In GitHub → Settings → Environments → `production`: add the secret `VERCEL_TOKEN`.
+  3. In GitHub → Settings → Secrets and variables → Actions → Variables: add `VERCEL_PROJECT` = `nyc-taxi-at-scale`.
+  4. Run Actions → Deploy. The log prints the production address (`https://<project>.vercel.app`); add it as the variable `VERCEL_URL` so later deploys smoke-test it too.
+
 ### Experiments (for the report)
 
 ```bash

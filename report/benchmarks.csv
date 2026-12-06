@@ -1,0 +1,2 @@
+run_id,config,vcpus,workers,worker_type,years,services,clean_s,aggregate_s,wall_s_incl_startup,est_cost_usd,all_jobs_done
+ec2-l-1206174959,L,2,1,m7i-flex.large,2024,yellow,95,61,250,0.007,True
