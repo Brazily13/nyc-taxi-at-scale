@@ -1,2 +1,3 @@
 run_id,config,vcpus,workers,worker_type,years,services,clean_s,aggregate_s,wall_s_incl_startup,est_cost_usd,all_jobs_done
 ec2-l-1206174959,L,2,1,m7i-flex.large,2024,yellow,95,61,250,0.007,True
+ec2-l-1206155529,L,2,1,m7i-flex.large,2019-2026,"yellow,green,fhvhv",3953,1775,6665,0.188,True
