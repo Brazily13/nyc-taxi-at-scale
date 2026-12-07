@@ -89,23 +89,44 @@ export async function resendCode(email) {
   await call("ResendConfirmationCode", { ClientId: cfg.clientId, Username: email });
 }
 
+export const SESSION_EXPIRED = "Your session expired. Please sign in again.";
+let refreshing = null;
+
 // A valid ID token for the API; refreshed silently a minute before it expires (tokens last 1 hour).
+// The dashboard asks for several tables at once, so they share one refresh.
 export async function idToken() {
   if (!session) throw new Error("Not signed in");
   if (session.exp - 60 > Date.now() / 1000) return session.id;
-  const r = await call("InitiateAuth", {
-    ClientId: cfg.clientId, AuthFlow: "REFRESH_TOKEN_AUTH",
-    AuthParameters: { REFRESH_TOKEN: session.refresh },
-  });
-  save(r.AuthenticationResult);
-  return session.id;
+  refreshing ||= refresh().finally(() => { refreshing = null; });
+  return refreshing;
 }
 
-export async function signOut() {
-  const refresh = session?.refresh;
+async function refresh() {
+  try {
+    const r = await call("InitiateAuth", {
+      ClientId: cfg.clientId, AuthFlow: "REFRESH_TOKEN_AUTH",
+      AuthParameters: { REFRESH_TOKEN: session.refresh },
+    });
+    save(r.AuthenticationResult);
+    return session.id;
+  } catch (e) {
+    // Cognito refused the refresh token (it lasts 1 day, or it was revoked, or the account was
+    // removed): end the session and show the sign-in page, not a dashboard that can't load data.
+    if (["NotAuthorizedException", "UserNotFoundException", "InvalidParameterException"].includes(e.code)) {
+      signOut(SESSION_EXPIRED);
+      throw new Error(SESSION_EXPIRED);
+    }
+    throw new Error("Could not reach the sign-in service. Check your connection and try again.");
+  }
+}
+
+// reason: optional message for the sign-in page (e.g. SESSION_EXPIRED).
+export async function signOut(reason = "") {
+  if (!session) return;
+  const token = session.refresh;
   session = null;
   try { sessionStorage.removeItem(KEY); } catch { /* ignore */ }
-  notify();
+  listeners.forEach((fn) => fn(null, reason));
   // Revoke the refresh token too, so a copied token can't mint new sessions.
-  if (refresh) call("RevokeToken", { ClientId: cfg.clientId, Token: refresh }).catch(() => {});
+  if (token) call("RevokeToken", { ClientId: cfg.clientId, Token: token }).catch(() => {});
 }

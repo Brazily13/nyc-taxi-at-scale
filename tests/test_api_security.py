@@ -94,6 +94,14 @@ def _status(client, tok):
     return client.get("/api/meta", headers={"Authorization": f"Bearer {tok}"}).status_code
 
 
+def test_only_successful_api_answers_may_be_cached(client):
+    ok = client.get("/api/meta", headers={"Authorization": f"Bearer {token()}"})
+    assert ok.status_code == 200 and ok.headers["cache-control"] == "private, max-age=60"
+    for headers in ({}, {"Authorization": "Bearer a.b.c"}):
+        denied = client.get("/api/meta", headers=headers)
+        assert denied.status_code == 401 and denied.headers["cache-control"] == "no-store"
+
+
 def _b64(d):
     return base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")
 

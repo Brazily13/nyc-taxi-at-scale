@@ -94,7 +94,9 @@ async def security_and_logging(request: Request, call_next):
             "img-src 'self' data: blob:; "
             f"connect-src 'self' https://cognito-idp.{COGNITO_REGION}.amazonaws.com; frame-ancestors 'none'")
     if request.url.path.startswith("/api/"):
-        response.headers["Cache-Control"] = "private, max-age=60"
+        # Data may be reused by this browser for 60 s; errors never (a cached 401 or 503 would keep
+        # showing after the user signs in again or the results are published).
+        response.headers["Cache-Control"] = "private, max-age=60" if response.status_code < 400 else "no-store"
         log.info(json.dumps({"level": "INFO", "message": "request", "path": request.url.path,
                              "status": response.status_code, "latency_ms": round(ms, 1)}))
     return response

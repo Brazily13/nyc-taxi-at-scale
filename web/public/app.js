@@ -120,7 +120,7 @@ $("login-form").addEventListener("submit", async (ev) => {
 });
 $("signout-btn").addEventListener("click", () => auth.signOut());
 
-async function onAuthChange(user) {
+async function onAuthChange(user, reason = "") {
   $("login-view").classList.toggle("hidden", !!user);
   $("app-view").classList.toggle("hidden", !user);
   if (user) {
@@ -130,6 +130,8 @@ async function onAuthChange(user) {
     await start();
   } else {
     setMode("signin");
+    showError("");   // clears a leftover dashboard error before the next sign-in
+    if (reason) $("login-error").textContent = reason;
   }
 }
 auth.onChange(onAuthChange);
@@ -138,7 +140,7 @@ auth.onChange(onAuthChange);
 async function api(path) {
   const token = await auth.idToken();
   const r = await fetch(path, { headers: { Authorization: `Bearer ${token}` } });
-  if (r.status === 401) { await auth.signOut(); throw new Error("Your session expired. Please sign in again."); }
+  if (r.status === 401) { auth.signOut(auth.SESSION_EXPIRED); throw new Error(auth.SESSION_EXPIRED); }
   if (!r.ok) throw new Error(`Could not load data (HTTP ${r.status}). Please try again.`);
   return r.json();
 }
@@ -148,6 +150,7 @@ const state = { meta: null, year: null, services: [], tab: "overview", started: 
 const qs = (extra = {}) => new URLSearchParams({ services: state.services.join(","), ...extra }).toString();
 
 function showError(msg) {
+  if (!auth.currentUser()) msg = "";   // signed out meanwhile: the sign-in page shows the reason
   $("app-error").textContent = msg || "";
   $("app-error").classList.toggle("hidden", !msg);
 }
