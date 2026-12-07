@@ -22,7 +22,7 @@ const PAGES = {
   money: ["Money", "Fares by borough, price per mile and tipping."],
   congestion: ["Congestion", "Traffic speeds before and after congestion pricing."],
   quality: ["Data quality", "How many records each validation rule rejected."],
-  performance: ["Cloud performance", "Spark on AWS Glue: runtime and cost vs number of workers."],
+  performance: ["Cloud performance", "Spark on AWS: runtime and cost of a full pipeline run, by machine size."],
 };
 
 // ------------------------------------------------------------------ auth
@@ -367,25 +367,34 @@ const RENDER = {
 
   async performance() {
     const { benchmarks, mapreduce } = await api("/api/performance");
-    const ok = benchmarks.filter((b) => b.all_jobs_done);
+    // Charts compare only runs over the whole dataset (every year and service): a test run on one
+    // year must not be mixed with full runs. Every run, test runs included, is in the table below.
+    const years = state.meta.years, services = [...state.meta.services].sort().join(",");
+    const isFull = (b) => {
+      const [from, to = from] = String(b.years).split("-").map(Number);
+      return from <= years[0] && to >= years[years.length - 1] && String(b.services).split(",").sort().join(",") === services;
+    };
+    const ok = benchmarks.filter((b) => b.all_jobs_done && isFull(b));
+    $("perf-table").innerHTML = benchmarks.length || mapreduce.length ? "" : `<div class="empty">No benchmark runs yet.</div>`;
     if (!ok.length) {
       ["c-bench-time", "c-bench-cost"].forEach((id) => {
-        $(id).closest(".card").querySelector(".card-title").textContent = id === "c-bench-time" ? "Job time vs Spark workers" : "Cost per run";
-        $(id).innerHTML = `<div class="empty">⏳ Appears after the Glue scaling experiment runs on AWS.</div>`;
+        $(id).closest(".card").querySelector(".card-title").textContent = id === "c-bench-time" ? "Job time by machine size" : "Cost per run";
+        $(id).innerHTML = `<div class="empty">⏳ Appears after a full pipeline run on AWS.</div>`;
       });
-      $("perf-table").innerHTML = `<div class="empty">No benchmark runs yet.</div>`;
-      return;
+    } else {
+      const label = (d) => `${d.workers} × ${d.worker_type} (${d.vcpus} vCPU)`;
+      const byCfg = Object.values(groupBy(ok, "vcpus")).map((r) => {
+        const med = (k) => r.map((d) => d[k]).sort((a, b) => a - b)[Math.floor((r.length - 1) / 2)];
+        return { label: label(r[0]), vcpus: r[0].vcpus, clean: med("clean_s"), agg: med("aggregate_s"), cost: med("est_cost_usd") };
+      }).sort((a, b) => a.vcpus - b.vcpus);
+      plot("c-bench-time", "Job time, full dataset (seconds, median of runs)", [
+        { x: byCfg.map((d) => d.label), y: byCfg.map((d) => d.clean), name: "clean", type: "bar", marker: { color: "#4C6EF5" } },
+        { x: byCfg.map((d) => d.label), y: byCfg.map((d) => d.agg), name: "aggregate", type: "bar", marker: { color: "#F5B301" } }],
+        layout({ barmode: "stack" }));
+      plot("c-bench-cost", "Estimated cost per full run (USD)", [{ x: byCfg.map((d) => d.label), y: byCfg.map((d) => d.cost),
+        type: "bar", marker: { color: "#2E9E5B" } }], layout({ yaxis: { tickprefix: "$", gridcolor: css("--border") } }));
     }
-    const byCfg = Object.values(groupBy(ok, "vcpus")).map((r) => {
-      const med = (k) => r.map((d) => d[k]).sort((a, b) => a - b)[Math.floor((r.length - 1) / 2)];
-      return { vcpus: r[0].vcpus, clean: med("clean_s"), agg: med("aggregate_s"), cost: med("est_cost_usd") };
-    }).sort((a, b) => a.vcpus - b.vcpus);
-    plot("c-bench-time", "Job time (seconds, median) vs Spark workers (vCPU)", [
-      { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.clean), name: "clean", type: "bar", marker: { color: "#4C6EF5" } },
-      { x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.agg), name: "aggregate", type: "bar", marker: { color: "#F5B301" } }],
-      layout({ barmode: "stack" }));
-    plot("c-bench-cost", "Estimated cost per run (USD)", [{ x: byCfg.map((d) => d.vcpus + " vCPU"), y: byCfg.map((d) => d.cost),
-      type: "bar", marker: { color: "#2E9E5B" } }], layout({ yaxis: { tickprefix: "$", gridcolor: css("--border") } }));
+    if (!benchmarks.length && !mapreduce.length) return;
     const rows = [...benchmarks, ...mapreduce];
     const cols = [...new Set(rows.flatMap(Object.keys))];
     $("perf-table").innerHTML = `<table><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${rows.map((r) =>
