@@ -1,7 +1,8 @@
 name: Deploy
 
 # Builds the API package, deploys it to AWS Lambda, publishes the front end to S3 + CloudFront
-# (plan A; in plan B the Lambda serves the site itself), then smoke-tests the live URL. Skipped until the AWS variables exist in the repo settings.
+# (plan A; in plan B the Lambda serves the site itself) and, if switched on, to Vercel (plan C),
+# then smoke-tests the live URLs. Skipped until the AWS variables exist in the repo settings.
 on:
   push:
     branches: [main]
@@ -65,30 +66,45 @@ jobs:
 
       # Plan C (optional): the same front end on Vercel's CDN, /api/* rewritten to API Gateway.
       # Runs only when the VERCEL_PROJECT variable is set and the VERCEL_TOKEN secret exists.
+      - uses: actions/setup-node@v5
+        if: vars.VERCEL_PROJECT != ''
+        with:
+          node-version: "22"
+
       - name: Publish the front end to Vercel (plan C)
         if: vars.VERCEL_PROJECT != ''
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           PROJECT: ${{ vars.VERCEL_PROJECT }}
+          VERCEL_TELEMETRY_DISABLED: "1"
         run: |
+          test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN secret missing in the production environment"; exit 1; }
           python scripts/vercel_config.py "${{ vars.API_URL }}" "${{ vars.AWS_REGION }}"
-          cd build/vercel
-          npx --yes vercel@66.5.0 project add "$PROJECT" --token "$VERCEL_TOKEN" >/dev/null 2>&1 || true
-          npx --yes vercel@66.5.0 link --yes --project "$PROJECT" --token "$VERCEL_TOKEN"
-          npx --yes vercel@66.5.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+          # Deploy from a folder outside the Git checkout, so the CLI never offers to connect the
+          # GitHub repo (Vercel would then also build the whole repo on every push).
+          SITE="$RUNNER_TEMP/vercel-site"; rm -rf "$SITE"; cp -r build/vercel "$SITE"; cd "$SITE"
+          vc() { npx --yes vercel@66.5.0 "$@" --token "$VERCEL_TOKEN"; }
+          vc project inspect "$PROJECT" >/dev/null 2>&1 || vc project create "$PROJECT"
+          vc link --yes --project "$PROJECT"
+          vc deploy --prod --yes
 
+      # VERCEL_URL only if Vercel gave the project another address (name already taken).
       - name: Smoke test the Vercel site (plan C)
-        if: vars.VERCEL_PROJECT != '' && vars.VERCEL_URL != ''
+        if: vars.VERCEL_PROJECT != ''
         run: |
-          URL="${{ vars.VERCEL_URL }}"
+          URL="${{ vars.VERCEL_URL }}"; URL="${URL:-https://${{ vars.VERCEL_PROJECT }}.vercel.app}"
           code() { curl -s -o /dev/null -w '%{http_code}' "$1"; }
           for i in $(seq 1 20); do [ "$(code "$URL/api/health")" = 200 ] && break; sleep 5; done
           test "$(code "$URL/")" = 200
+          test "$(code "$URL/config.json")" = 200
           test "$(code "$URL/api/health")" = 200
+          # /api/* goes through to API Gateway, which still refuses requests without a valid login
           test "$(code "$URL/api/meta")" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer forged.token.here' "$URL/api/meta")" = 401
           HEADERS="$(curl -s -D - -o /dev/null "$URL/")"
           grep -qi '^content-security-policy:' <<<"$HEADERS"
           grep -qi '^strict-transport-security:' <<<"$HEADERS"
+          grep -qi '^x-frame-options: *deny' <<<"$HEADERS"
           echo "Plan C live at $URL"
 
       - name: Smoke test the live site

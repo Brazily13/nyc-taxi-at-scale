@@ -42,8 +42,11 @@ def main(api_url: str, region: str) -> None:
         "cleanUrls": False,
         "trailingSlash": False,
         "rewrites": [{"source": "/api/:path*", "destination": f"{api_url}/api/:path*"}],
+        # The Cache-Control rules never overlap (no reliance on which of two matching rules wins), and
+        # /api/* keeps the API's own caching: data private for 60 s, errors no-store.
         "headers": [
-            {"source": "/(.*)", "headers": security + [{"key": "Cache-Control", "value": "no-cache"}]},
+            {"source": "/(.*)", "headers": security},
+            {"source": "/((?!vendor/|api/).*)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
             {"source": "/vendor/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
         ],
     }
