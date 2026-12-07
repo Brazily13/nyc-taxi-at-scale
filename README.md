@@ -81,7 +81,10 @@ scripts/loadtest.sh http://127.0.0.1:8000 100 2   # → report/loadtest/*.html
 
 ### One-time setup (about 20 min, the only manual steps)
 
-1. Sign in to the AWS account and give the CLI credentials for it (for example `aws login`). Check the project's home Region in AWS Settings → Project → Additional info (here: `eu-north-1`).
+1. Sign in to the AWS account and give the CLI credentials for it (for example `aws login`). Check the project's home Region in AWS Settings → Project → Additional info (here: `eu-north-1`). Terraform 1.9 and boto3 can't read an `aws login` session directly, so in each new terminal export its temporary keys first (nothing is written to disk):
+   ```bash
+   eval "$(aws configure export-credentials --format env)"
+   ```
 2. Create the Terraform state bucket and lock table:
    ```bash
    infra/bootstrap_aws.sh                 # writes infra/terraform/backend.hcl (git-ignored)
