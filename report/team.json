@@ -1,0 +1,9 @@
+{
+  "team_number": "",
+  "project_number": "",
+  "members": [
+    {"name": "", "id": "", "role": "Team leader · data and big-data pipeline"},
+    {"name": "", "id": "", "role": "Application and security"},
+    {"name": "", "id": "", "role": "Infrastructure, automation and operations"}
+  ]
+}

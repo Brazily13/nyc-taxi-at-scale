@@ -120,7 +120,7 @@ Accepted design decisions, with reasons, are in `report/QA_SECURITY_REVIEW.md` Â
 
 ## 6. Issue log: everything that broke, and when it was fixed
 
-We kept a timestamped log while building (`STATUS.md`, the git history and the build session's transcript). From it, this table lists **all 68 problems** we hit, in the order they were found, including the small ones. "Fixed" is the time the fix was verified, not when it was written.
+We kept a timestamped log while building (`STATUS.md`, the git history and the build session's transcript). From it, this table lists **all 69 problems** we hit, in the order they were found, including the small ones. "Fixed" is the time the fix was verified, not when it was written.
 
 | # | Found | Fixed | Area | What was broken | Found by |
 |---|---|---|---|---|---|

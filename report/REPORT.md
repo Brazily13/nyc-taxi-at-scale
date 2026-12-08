@@ -236,7 +236,7 @@ A full **security review** (22 Nov) found 11 issues: 10 fixed, and 1 (a develope
 
 **Why the API reads S3, not Athena.** The account allows only **20 active Athena queries at once**. Our first AWS version queried Athena from every new Lambda environment, so in a 200-user test a burst of cold starts would queue on that limit, each query adding about 1–2 s. The tables are tiny (about 2 MB) and cached anyway, so the API now reads them as files from S3: faster, no such limit, and a narrower permission. Athena stays for validation and analysis; one Terraform variable (`api_data_backend`) switches the API back.
 
-**Load test on the live system (7 Dec).** `scripts/loadtest.sh` runs Locust: it creates a temporary Cognito user, signs in, and has every simulated user call the dashboard's API endpoints. We ran **200 users for 4 minutes** against the live API, from a laptop in Cairo:
+**Load test on the live system (6 Dec, 22:31 UTC; 00:31 on 7 Dec in Cairo).** `scripts/loadtest.sh` runs Locust: it creates a temporary Cognito user, signs in, and has every simulated user call the dashboard's API endpoints. We ran **200 users for 4 minutes** against the live API, from a laptop in Cairo:
 
 | Measure | Result |
 |---|---|
@@ -270,7 +270,7 @@ All monitoring is defined in Terraform (`infra/terraform/monitoring.tf`, plus th
 
 | Alarm | Condition | Seen live |
 |---|---|---|
-| Traffic spike | More than 600 API requests in a minute | **Fired during the load test (7 Dec, 22:33 UTC); email received** |
+| Traffic spike | More than 600 API requests in a minute | **Fired during the load test (6 Dec, 22:33 UTC); email received** |
 | High API latency | p95 above 1.5 s for 2 minutes | Fired on 6 Dec while the first live page loaded a 4.5 MB chart library uncompressed (issue 63); back to OK after the fix |
 | API server errors | More than 5 responses with a 5xx status per minute, 2 minutes in a row | Stayed OK |
 | Lambda throttled | Any request rejected because the concurrency limit was reached | Stayed OK (0 throttles) |
@@ -412,4 +412,3 @@ Scenario: data refreshed once a month (one full Spark run), about 1,000 dashboar
 - **Local:** `scripts/dev.sh` (API + Cognito stand-in at http://localhost:8000; any email code works); tests `.venv/bin/pytest -q` (55); full data and rebuild `scripts/finish_data_and_rebuild.sh`.
 - **AWS, once (team leader):** `infra/bootstrap_aws.sh` → `terraform apply -var-file=prod.tfvars` → confirm the SNS email → `aws iam create-access-key --user-name nyc-taxi-ci` → GitHub secrets (the key) and variables (`terraform output github_variables`) → `gh secret set VERCEL_TOKEN --env production` and `scripts/enable_vercel.sh nyc-taxi-app`.
 - **AWS, then:** Actions → "Ingest TLC data to S3" → "Data pipeline" → push to `main` (Deploy). Remove everything with `terraform destroy` (and delete the Vercel project).
-- **Live dashboard:** https://nyc-taxi-app.vercel.app

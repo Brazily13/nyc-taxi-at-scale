@@ -161,7 +161,7 @@ Shared by all three: 6. Report quality (1.5) and 7. Demo and Q&A (1).
    - `ingest.yml` and `pipeline.yml`: one-click data download and Spark run.
 3. **Scalability:** Lambda scales out per request. **Load test** (`scripts/loadtest.sh`, Locust): 200 users × 4 min, 39,646 requests, 0 failures, p95 290 ms; CloudWatch shows Lambda going from 0 to 67 concurrent copies with 0 throttles.
 4. **Monitoring:** dashboard `nyc-taxi-operations` + 5 alarms (traffic spike > 600 requests/min, p95 latency > 1.5 s, 5xx errors, Lambda throttles, Lambda errors) → SNS → email. The traffic-spike alarm **fired during the load test** and the email arrived. Budget alerts at $20/month.
-5. **Testing and QA** (`report/QA_REPORT.md`): 55 tests and 68 issues tracked with cause, fix and verification.
+5. **Testing and QA** (`report/QA_REPORT.md`): 55 tests and 69 issues tracked with cause, fix and verification.
 
 **Demo (≈3 min):** start the load test → while it runs, show a green GitHub Actions deploy run and the Terraform files → open the CloudWatch dashboard (concurrency rising, latency flat) → show the alarm in ALARM state and the alarm email.
 
@@ -185,7 +185,7 @@ Shared by all three: 6. Report quality (1.5) and 7. Demo and Q&A (1).
 | 6:15–9:15 | 3 | Load test running → CloudWatch dashboard scaling → alarm email; green deploy run + Terraform |
 | 9:15–10:00 | 1 | Wrap-up: cost per month, one lesson learned (GCP → AWS move, plan B) |
 
-Start the load test about 1 minute before Member 3's slot so the dashboard has data. Keep a screenshot of every console screen as a backup in case the network is slow.
+Start the load test at 5:00 (about 1 minute before Member 3's slot) so the dashboard has data and the alarm fires during Member 3's part. **The full run sheet** (tabs to open, exact commands, what to say, fallbacks, who answers what) is `deliverables/B_Live_Demo.pdf`; run `scripts/demo_preflight.sh` 30 minutes before (must end "11 passed, 0 failed").
 
 ---
 
@@ -196,4 +196,6 @@ Start the load test about 1 minute before Member 3's slot so the dashboard has d
 - [x] **Report figures** (8 Dec): CloudWatch during the load test (Figure 2), the traffic-spike alarm firing (Figure 3) and a green Deploy run (Figure 4), in `report/figures/`.
 - [x] **AWS Pricing Calculator (Member 2):** section 10.2 scenario built at calculator.aws: $4.53/month, $54.36 for 12 months; screenshot is Figure 5 in `report/REPORT.md`.
 - [x] **Repository made public** (8 Dec), after checking its whole history for secrets: none found; a committed Terraform plan file holding the alert email was removed from the history first.
+- [x] **Deliverables folder** (8 Dec): `deliverables/A_Report.pdf` (cover + 11 pages), `deliverables/B_Live_Demo.pdf` (run sheet), and source code = the repo README. Dry run on 8 Dec: preflight 11/11, small live load test 0 failures, Athena demo query OK, `terraform plan` no changes.
+- [ ] Names and IDs into `report/team.json`, then `python scripts/build_report_pdf.py` to put them on the report cover.
 - [ ] Each member: sign in on the live URL once on your own laptop, and rehearse your 3 minutes with a timer.

@@ -6,6 +6,8 @@ PySpark processes NYC Taxi & Limousine Commission trip records (Yellow and Green
 
 > The project was first built for Google Cloud. Google denied the free-trial sign-up, so on 25 Nov 2026 it moved to an AWS account on the **free plan** ($100 credits, home Region **eu-north-1**). That plan blocks Amazon EMR (so Spark runs on Glue) and IAM OIDC providers (so CI uses one least-privilege IAM user key). Details in [STATUS.md](STATUS.md).
 
+> **Live now (Dec 2026): https://nyc-taxi-app.vercel.app.** Until AWS verifies the new account it refuses Glue and CloudFront, so the project runs as **plan B + plan C** (see "Fallbacks" in section 2): Spark on a short-lived EC2 instance, and the site on Vercel's CDN with `/api/*` forwarded to API Gateway. Login, API, data and monitoring stay on AWS. Course deliverables (report PDF, live-demo run sheet) are in **[deliverables/](deliverables/)**.
+
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the requirements and rubric mapping, the report outline and the demo script, and **[STATUS.md](STATUS.md) for current progress and exactly where we stopped**.
 
 ```
