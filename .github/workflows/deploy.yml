@@ -78,6 +78,8 @@ jobs:
           PROJECT: ${{ vars.VERCEL_PROJECT }}
           VERCEL_TELEMETRY_DISABLED: "1"
         run: |
+          # A pasted token often carries a trailing space or newline; the CLI refuses those.
+          VERCEL_TOKEN="$(printf '%s' "$VERCEL_TOKEN" | tr -d '[:space:]')"
           test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN secret missing in the production environment"; exit 1; }
           python scripts/vercel_config.py "${{ vars.API_URL }}" "${{ vars.AWS_REGION }}"
           # Deploy from a folder outside the Git checkout, so the CLI never offers to connect the
