@@ -193,6 +193,7 @@ Start the load test about 1 minute before Member 3's slot so the dashboard has d
 
 - [ ] **Names and student IDs, team number, project number:** fill them on the evaluation form and the report cover (`report/forms/SET472_Evaluation_Form_filled.pdf` has them blank so you can write them by hand).
 - [x] **Report updated to the live setup** (8 Dec): plan B and Vercel throughout, new architecture diagram, measured cloud numbers, live security checks (`report/security_checks_cloud.txt`), Athena cross-check passed for all 278 months (`report/athena_check_cloud.txt`), real spend $0.50.
-- [ ] **Screenshots for the report (4) and the Pricing Calculator export:** CloudWatch dashboard during a load test (Member 3), the alarm email (Member 3), a green Deploy run (Member 3), the AWS Pricing Calculator estimate for section 10.2 (Member 2). Each has a marked spot in `report/REPORT.md`.
+- [x] **Report figures** (8 Dec): CloudWatch during the load test (Figure 2), the traffic-spike alarm firing (Figure 3) and a green Deploy run (Figure 4), in `report/figures/`.
+- [ ] **AWS Pricing Calculator export (Member 2):** build the section 10.2 scenario at calculator.aws, save the share link, and add it as Figure 5 in `report/REPORT.md`.
 - [x] **Repository made public** (8 Dec), after checking its whole history for secrets: none found; a committed Terraform plan file holding the alert email was removed from the history first.
 - [ ] Each member: sign in on the live URL once on your own laptop, and rehearse your 3 minutes with a timer.

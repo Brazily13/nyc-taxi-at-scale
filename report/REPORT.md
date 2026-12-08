@@ -251,7 +251,9 @@ A full **security review** (22 Nov) found 11 issues: 10 fixed, and 1 (a develope
 
 *Sources: `report/loadtest/loadtest-20261207-003202.html` (Locust) and `report/loadtest/cloud-20261207-cloudwatch.txt` (CloudWatch). The temporary load-test account was deleted when the test ended.*
 
-[Figure 2: CloudWatch dashboard during the load test: Lambda concurrent executions rising to 67 while p95 latency stays flat. **Screenshot to add.**]
+![CloudWatch during the load test](figures/fig2_loadtest_cloudwatch.png)
+
+*Figure 2: CloudWatch during the live load test (rendered by CloudWatch from the dashboard's own metrics, 6 Dec 22:29–22:39 UTC). Requests climb to about 10,800 per minute with no 4xx or 5xx; Lambda scales from 0 to 67 instances on its own with no throttling; API Gateway latency is high only in the first minute, while new instances start (cold starts), then stays flat.*
 
 For comparison, the local baseline (50 users for 1 minute, 21 Nov) gave 2,436 requests, 0 failures and a p95 of 13 ms: the cloud numbers include the network round trip from Cairo to Stockholm.
 
@@ -279,7 +281,9 @@ All monitoring is defined in Terraform (`infra/terraform/monitoring.tf`, plus th
 - **No uptime check:** CloudWatch Synthetics is not in the free plan. The 5xx and Lambda-error alarms catch a broken API and every deploy tests the live URL, but a total outage with no traffic would go unnoticed.
 - **Logs:** one JSON line per API request (path, status, latency) and API Gateway access logs in CloudWatch Logs, encrypted with our key; Spark logs in S3. Stack traces go only to the logs, never to the user.
 
-[Figure 3: the traffic-spike alarm email. **Screenshot to add.**]
+![Traffic-spike alarm](figures/fig3_alarm_traffic_spike.png)
+
+*Figure 3: the traffic-spike alarm during the load test. Requests per minute cross the 600 threshold; the alarm goes to ALARM at 22:33:09 and back to OK at 22:37:09 UTC. The alarm history records "Successfully executed action arn:aws:sns:eu-north-1:…:nyc-taxi-alerts" at both moments, and the team received both emails.*
 
 ---
 
@@ -299,7 +303,9 @@ Nothing is deployed by hand except a one-time set-up by the team leader (README 
 
 All 43 CI runs to 8 Dec are green; the latest deploy (8 Dec) published to Vercel and passed every smoke-test check.
 
-[Figure 4: a green Deploy run in GitHub Actions. **Screenshot to add.**]
+![Green Deploy run](figures/fig4_deploy_run.png)
+
+*Figure 4: a Deploy run in GitHub Actions (8 Dec): build and deploy the API to Lambda, publish the site to Vercel, then smoke-test both addresses. The CloudFront step is skipped because plan A is off.*
 
 ---
 
