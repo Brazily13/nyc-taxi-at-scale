@@ -1,6 +1,7 @@
 """Build the deliverable PDFs with headless Chrome:
   deliverables/A_Report.pdf     from report/REPORT.md (cover page + report)
   deliverables/B_Live_Demo.pdf  from deliverables/B_Live_Demo.md (demo run sheet)
+  deliverables/Tech_Stack.pdf   from deliverables/Tech_Stack.md (technology stack)
 
     pip install markdown            # once
     python scripts/build_report_pdf.py
@@ -130,4 +131,12 @@ demo = demo.replace("[ ]", "&#9744;")
 print_pdf(f"<!doctype html><html><head><meta charset='utf-8'><base href='{REPORT.as_uri()}/'>"
           f"<title>NYC Taxi at Scale: live demo run sheet</title><style>{css}</style></head>"
           f"<body>{demo}</body></html>", ROOT / "deliverables" / "B_Live_Demo.pdf")
+# Technology stack: same style, with the architecture diagram.
+stack_md = (ROOT / "deliverables" / "Tech_Stack.md").read_text()
+stack = markdown.markdown(stack_md, extensions=["tables", "fenced_code", "sane_lists"])
+stack = stack.replace("<p>@@DIAGRAM@@</p>", '<figure><img src="architecture.svg" style="max-height:120mm">'
+                      "<figcaption>Architecture as deployed (plan B + Vercel)</figcaption></figure>")
+print_pdf(f"<!doctype html><html><head><meta charset='utf-8'><base href='{REPORT.as_uri()}/'>"
+          f"<title>NYC Taxi at Scale: technology stack</title><style>{css}</style></head>"
+          f"<body>{stack}</body></html>", ROOT / "deliverables" / "Tech_Stack.pdf")
 sys.exit(0)
