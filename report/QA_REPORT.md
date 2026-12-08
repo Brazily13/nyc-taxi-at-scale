@@ -347,26 +347,26 @@ Each entry gives the symptom, the cause, the fix, how the fix was verified, and 
   - *Symptom:* right after the first deploy (6 Dec, 17:44) the live login page took about 10 s to appear. At 17:45 CloudWatch emailed that the p95 latency alarm (above 1.5 s for 2 minutes) had fired; it went back to OK about 2 minutes later.
   - *Cause:* in plan B (issue 58) the Lambda serves the site itself. It sent the 4.5 MB Plotly file uncompressed (API Gateway HTTP APIs don't compress, and CloudFront would have), the `<script>` tag held up the page until the file arrived, and each new Lambda instance adds a cold start of about 2.5 s.
   - *Fix:* Plotly is loaded with `defer`, so the login page shows first, and the API compresses responses of 1 KB or more (`GZipMiddleware`): Plotly goes from 4.5 MB to 1.3 MB, sent base64-encoded through Lambda, under its 6 MB response limit. The file has a version in its name and is cached by the browser for a year.
-  - *Verified:* a new test sends the big file through the Lambda handler and checks it arrives compressed and under 6 MB; Deploy green at 17:46. In the 200-user load test (7 Dec) p95 was 290 ms and the latency alarm stayed OK. Commit `92d2064`.
+  - *Verified:* a new test sends the big file through the Lambda handler and checks it arrives compressed and under 6 MB; Deploy green at 17:46. In the 200-user load test (7 Dec) p95 was 290 ms and the latency alarm stayed OK. Commit `d5c9844`.
 - **65. "Could not load data (HTTP 503)" on the live dashboard.**
   - *Symptom:* the user signed in on the live site (6 Dec, 17:59) and every chart was empty with "Could not load data (HTTP 503)".
   - *Cause:* two things. The result tables weren't published yet (the full cloud run had just started), so the API answered 503 "No results loaded yet". And the API kept a missing table in memory for the full hour it keeps real tables, so each Lambda instance would have gone on answering 503 for up to an hour after the tables arrived.
   - *Fix:* a missing table is remembered for 60 s only. Meanwhile the laptop run's results (same code, same data) were published as the tables, so the dashboard showed data at once; the cloud run's results replaced them at 19:46.
-  - *Verified:* new test (a missing table is looked up again after 60 s); Deploy green at 18:00:57; the live API log shows every signed-in request answered 200 from then on. Commit `eb10530`.
+  - *Verified:* new test (a missing table is looked up again after 60 s); Deploy green at 18:00:57; the live API log shows every signed-in request answered 200 from then on. Commit `3ac211e`.
 - **66. "Refresh Token has expired" on an open dashboard.**
   - *Symptom:* on 8 Dec (00:41) the user's dashboard tab, open since 6 Dec, showed Cognito's raw message "Refresh Token has expired" and empty charts, with the user still shown as signed in.
   - *Cause:* the page renews its 1-hour login token with Cognito's refresh token, which lasts 1 day (our setting, kept as a security choice). When the renewal was refused, the page showed the error and stayed on the dashboard. The 401 path had a smaller version of the same problem: it signed the user out, but the sign-in page showed no reason.
   - *Fix:* a refused renewal (or a 401 from the API) ends the session, and the sign-in page says "Your session expired. Please sign in again."; network failures don't sign the user out. The dashboard asks for several tables at once, and they now share one renewal call.
-  - *Verified:* locally with the Cognito stand-in, three cases: an expired refresh token (sign-in page with the message, session cleared), a valid one (exactly one renewal call, dashboard loads), and a token the API rejects (sign-in page with the message). After the deploy, on the live site with a fake expired session against the real Cognito: sign-in page with the message (00:47). Commit `b1efc2a`.
+  - *Verified:* locally with the Cognito stand-in, three cases: an expired refresh token (sign-in page with the message, session cleared), a valid one (exactly one renewal call, dashboard loads), and a token the API rejects (sign-in page with the message). After the deploy, on the live site with a fake expired session against the real Cognito: sign-in page with the message (00:47). Commit `998dfe8`.
 - **67. API errors could be reused by the browser.**
   - *Symptom:* found while testing issue 66 (00:44): every `/api/*` answer had `Cache-Control: private, max-age=60`, errors included. A browser could keep showing a 401 after the user signed in again, or a 503 for a minute after the data arrived (issue 65).
   - *Fix:* only successful answers may be cached for 60 s; errors are sent with `no-store`.
-  - *Verified:* new test (200 → `private, max-age=60`; 401 without a token and with a bad one → `no-store`); 55 tests pass. Commit `b1efc2a`.
+  - *Verified:* new test (200 → `private, max-age=60`; 401 without a token and with a bad one → `no-store`); 55 tests pass. Commit `998dfe8`.
 - **68. Cloud tab showed the test run as the full pipeline.**
   - *Symptom:* found while updating this report (8 Dec, 00:51). The Cloud performance tab charted "2 vCPU: clean 95 s, aggregate 61 s, $0.007", although the full run took 1 h 51 min and $0.188. It also still said "Spark on AWS Glue" and "Appears after the Glue scaling experiment", and the footer said "Processed with Apache Spark on AWS Glue".
   - *Cause:* the charts took the median run for each vCPU count. Both plan B runs used 2 vCPU: the one-year test run (yellow 2024) and the full run, and with two runs the median code picked the smaller. The texts were written before plan B.
   - *Fix:* the charts use only runs over the whole dataset (every year and service in the data), labelled by machine, e.g. "1 × m7i-flex.large (2 vCPU)"; the table below still lists every run, test runs included. The texts say "Spark on AWS".
-  - *Verified:* locally with both runs in the benchmarks file: charts show 3,953 s + 1,775 s and $0.188, and the table lists both runs and the MapReduce comparison; 55 tests pass; Deploy green at 00:55. Commit `d469897`.
+  - *Verified:* locally with both runs in the benchmarks file: charts show 3,953 s + 1,775 s and $0.188, and the table lists both runs and the MapReduce comparison; 55 tests pass; Deploy green at 00:55. Commit `22a117b`.
 - **69. Athena counted yellow 2024 twice.**
   - *Symptom:* the first Athena cross-check on AWS (8 Dec, 17:02; `validation/athena_checks.sql`, query 1) matched Spark's `dq_summary` for 266 of 278 months; the 12 yellow 2024 months had exactly twice as many rows.
   - *Cause:* the one-year test run (6 Dec, 17:53) wrote its cleaned files for yellow 2024 to `curated/`. The full run (19:45) uploaded its own files for the same months under a different Spark job id with `aws s3 sync`, which adds and updates files but never removes old ones, so Athena read both sets. The result tables and the dashboard were not affected: each run aggregates its own local copy.
@@ -457,17 +457,17 @@ Each entry gives the symptom, the cause, the fix, how the fix was verified, and 
   - *Symptom:* `terraform apply` for plan B (6 Dec, 17:24): "Error: Inconsistent conditional result types" in `monitoring.tf`.
   - *Cause:* the CloudWatch dashboard shows Glue job times in plan A and the Spark instance's CPU in plan B, chosen with `condition ? {…} : {…}`. The two widget objects have different fields, and Terraform requires both sides of a conditional to have the same type.
   - *Fix:* each side is encoded to JSON text first: `jsondecode(condition ? jsonencode(a) : jsonencode(b))`.
-  - *Verified:* plan and apply succeeded (17:27). Commit `3532785`.
+  - *Verified:* plan and apply succeeded (17:27). Commit `b9d7513`.
 - **61. CI policy over IAM's size limit.**
   - *Symptom:* `terraform apply` (17:25): "LimitExceeded: Maximum policy size of 2048 bytes" for the CI user's policy.
   - *Cause:* the CI user's permissions were an inline user policy, which IAM caps at 2,048 characters. Plan B added the statements CI needs to start and stop the Spark instance (launch from our template only, pass its role, tag at launch, terminate only instances tagged `role=spark-run`, read the run status).
   - *Fix:* the same statements as a customer-managed policy (limit 6,144 characters) attached to the user. Statements for services not in use (CloudFront in plan B, Glue in plan B) are left out.
-  - *Verified:* apply succeeded (17:27); later every workflow ran with this policy, and the CI user launched the full-run instance itself. Commit `3532785`.
+  - *Verified:* apply succeeded (17:27); later every workflow ran with this policy, and the CI user launched the full-run instance itself. Commit `b9d7513`.
 - **62. First live deploy failed its smoke test.**
-  - *Symptom:* the first Deploy run (6 Dec, 17:40, commit `48b039e`) built and deployed the Lambda, then failed in "Smoke test the live site". GitHub also emailed the failure.
+  - *Symptom:* the first Deploy run (6 Dec, 17:40, commit `ad8de84`) built and deployed the Lambda, then failed in "Smoke test the live site". GitHub also emailed the failure.
   - *Cause:* the smoke test read the security headers with `curl -sI`, which sends a HEAD request. In plan B, API Gateway has routes only for GET, so `HEAD /` got 404 (CloudFront would have answered it).
   - *Fix:* the headers are read from a GET (`curl -s -D - -o /dev/null`), which works in both plans.
-  - *Verified:* the next Deploy run was green (17:42:57), and every one since. Commit `4f84f12`.
+  - *Verified:* the next Deploy run was green (17:42:57), and every one since. Commit `ef411e2`.
 
 **Tooling and local environment**
 
@@ -572,19 +572,19 @@ Each entry gives the symptom, the cause, the fix, how the fix was verified, and 
   - *Symptom:* the first `terraform apply` (6 Dec, 17:14) created 51 of 53 resources. CloudFront answered "AccessDenied: Your account must be verified before you can add new CloudFront resources. To verify your account, please contact AWS Support".
   - *Cause:* AWS holds some services on a brand-new account until it has been verified by hand.
   - *What we did:* sent a support case (6 Dec). Meanwhile **plan B**, a Terraform switch (`enable_cdn = false`): API Gateway also sends `GET /` and `GET /{proxy+}` to the Lambda, which serves the site with the same security headers as CloudFront's policy (CSP, HSTS, `nosniff`, `DENY` framing); the web bucket stays private. The price is no CDN cache: every page load reaches Lambda (issue 63). Plan A was retried twice on 6 Dec, after the user confirmed the account: still refused. **Plan C** (the front end on Vercel's CDN, `/api/*` forwarded to API Gateway, login and data still on AWS) is ready but off.
-  - *Verified:* plan B applied at 17:29 (`terraform plan` clean); the live site serves the pages with the headers; a new test checks the Lambda serves the site with them. Commits `3532785`, `38be99b` (plan C).
+  - *Verified:* plan B applied at 17:29 (`terraform plan` clean); the live site serves the pages with the headers; a new test checks the Lambda serves the site with them. Commits `b9d7513`, `2f2a700` (plan C).
   - *Status:* open until AWS verifies the account. Going back to plan A: remove two lines from `prod.tfvars`, apply, and re-set the GitHub variables.
 - **59. AWS Glue refused until AWS verifies the account.**
   - *Symptom:* in the same apply, creating the Glue security configuration and both jobs failed with "AccessDeniedException: Account … is denied access"; creating a test job from the CLI gave the same answer.
   - *Cause:* the same hold as issue 58.
   - *What we did:* plan B's second switch (`spark_engine = "ec2"`): the pipeline runs on **one short-lived EC2 instance** started from a launch template (IMDSv2 only, no inbound ports, a 200 GB disk encrypted with the project's KMS key, a role that can only read `raw/` and `code/` and write `curated/`, `results/` and `tmp/`). It runs the same two Spark jobs in local mode, uploads the results, writes its status and log to S3, and shuts down, which terminates it. The workflow stops it after 4 hours at most. The Glue jobs and their schedule are created only in plan A.
-  - *Verified:* a test run on one year (yellow 2024: clean 95 s, aggregate 61 s, $0.007), then the full run (6 Dec, 17:55–19:46): 2,023,634,064 rows in 1 h 51 min, about $0.19; the instance terminated itself; validation 7 pass / 0 fail; the result tables match the laptop run (8 of 10 identical, 3 values differ by 0.0001). Commits `3532785`, `c1b7391`.
+  - *Verified:* a test run on one year (yellow 2024: clean 95 s, aggregate 61 s, $0.007), then the full run (6 Dec, 17:55–19:46): 2,023,634,064 rows in 1 h 51 min, about $0.19; the instance terminated itself; validation 7 pass / 0 fail; the result tables match the laptop run (8 of 10 identical, 3 values differ by 0.0001). Commits `b9d7513`, `264dc49`.
   - *Status:* open until AWS verifies the account (then the Glue runs and the scaling experiment, issue 64).
 - **64. Only Free Tier machine types on the free plan.**
   - *Symptom:* the first plan B Spark launch (17:48): "InvalidParameterCombination … The specified instance type is not eligible for Free Tier".
   - *Cause:* the free plan allows only Free Tier eligible EC2 types. The largest is m7i-flex.large (2 vCPU, 8 GB), so the planned scaling sizes (m7i.large, xlarge and 2xlarge: 2, 4 and 8 vCPU) can't run.
   - *Fix:* config S = c7i-flex.large (2 vCPU, 4 GB) and M/L = m7i-flex.large. The instance also downloads only the services and years a run needs.
-  - *Verified:* the test run on m7i-flex.large succeeded (17:54). Commit `260406f`.
+  - *Verified:* the test run on m7i-flex.large succeeded (17:54). Commit `08e39f4`.
   - *Consequence:* no scaling up on this account: the full run took 1 h 51 min on 2 vCPU, against 774 s on the laptop. The scaling experiment needs Glue workers (plan A) once AWS verifies the account (main report).
 
 ## 8. Still open
