@@ -360,11 +360,13 @@ Scenario: data refreshed once a month (one full Spark run), about 1,000 dashboar
 | KMS | 1 key | 1.00 |
 | SNS, Budgets | | ≈ 0 |
 | Vercel | Hobby plan | 0 |
-| **Total** | | **≈ $4.50 per month** (≈ $4.30 at rest, mostly S3 and KMS) |
+| **Total** | | **≈ $4.50 per month** (≈ $4.30 at rest, mostly S3 and KMS; the AWS Pricing Calculator gives $4.53, Figure 5) |
 
 **Plan A for comparison:** a Glue run on 10 G.1X workers for 30–45 min costs about $2.2–3.3 (Flex class: about $1.5–2.2), but finishes in well under an hour instead of two. CloudFront would replace Vercel at ≈ $0 within its free tier.
 
-[Figure 5: AWS Pricing Calculator estimate for the scenario above (export link). **To add.**]
+![AWS Pricing Calculator estimate](figures/fig5_pricing_calculator.png)
+
+*Figure 5: the same scenario in the AWS Pricing Calculator (Europe (Stockholm), 8 Dec): **$4.53 per month, $54.36 for 12 months**: S3 $2.42, KMS $1.03, CloudWatch $0.54 (1 GB of logs; the dashboard and 5 alarms are inside the always-free 3 dashboards / 10 alarms), Athena $0.29 (300 queries × 0.2 GB), EC2 $0.20 (m7i-flex.large, 2 h), API Gateway $0.05, Lambda $0.00. Cognito, SNS, Budgets and Vercel are free at this scale and are not in the calculator.*
 
 **How to reduce the cost further**
 
