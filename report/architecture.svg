@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 910" width="1280" height="910" font-family="Inter, Helvetica, Arial, sans-serif">
-  <title>NYC Taxi at Scale: architecture on AWS</title>
+  <title>NYC Taxi at Scale: architecture on AWS (as deployed, plan B)</title>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#5f6368"/>
@@ -28,7 +28,7 @@
 
   <!-- AWS boundary -->
   <rect x="205" y="15" width="1060" height="880" rx="16" fill="none" stroke="#232f3e" stroke-width="2"/>
-  <text x="225" y="40" class="t" fill="#232f3e">AWS account (free plan) · Region eu-north-1 (Stockholm) · created by Terraform · CloudFront, IAM, Budgets are global</text>
+  <text x="225" y="40" class="t" fill="#232f3e">AWS account (free plan) · Region eu-north-1 (Stockholm) · created by Terraform · as deployed (plan B)</text>
 
   <!-- lanes -->
   <rect x="215" y="52" width="1040" height="190" rx="10" fill="#fafbfc" stroke="#e8eaed"/>
@@ -42,7 +42,7 @@
   <rect class="box ext" x="20" y="110" width="160" height="80"/>
   <text x="32" y="132" class="t">NYC TLC open data</text>
   <text x="32" y="152" class="b">monthly Parquet files</text>
-  <text x="32" y="170" class="b">278 files · 45 GB</text>
+  <text x="32" y="170" class="b">278 files · 44 GB</text>
 
   <rect class="box data" x="240" y="110" width="180" height="80"/>
   <text x="252" y="132" class="t">Amazon S3 · raw/</text>
@@ -50,11 +50,11 @@
   <text x="252" y="170" class="b">private · KMS-encrypted</text>
 
   <rect class="box comp" x="470" y="95" width="312" height="110"/>
-  <text x="482" y="117" class="t">AWS Glue 5.0 · serverless Spark</text>
+  <text x="482" y="117" class="t">Amazon EC2 · Spark (one run = one VM)</text>
   <text x="482" y="137" class="b">PySpark: clean → aggregate (10 tables)</text>
-  <text x="482" y="155" class="b">2 / 5 / 10 G.1X workers (4 vCPU each)</text>
-  <text x="482" y="173" class="b">billed per second, nothing to delete</text>
-  <text x="482" y="191" class="b">180-min timeout · output + logs KMS</text>
+  <text x="482" y="155" class="b">m7i-flex.large · 2 vCPU · 8 GB · 1 h 51 min</text>
+  <text x="482" y="173" class="b">terminates itself · no inbound ports</text>
+  <text x="482" y="191" class="b">plan A: AWS Glue, 2 / 5 / 10 workers</text>
 
   <rect class="box data" x="830" y="110" width="200" height="80"/>
   <text x="842" y="132" class="t">Amazon S3</text>
@@ -78,19 +78,22 @@
   <text x="1022" y="232" class="l">load_athena.py</text>
 
   <!-- ================= lane 2: serving ================= -->
-  <rect class="box ext" x="20" y="330" width="160" height="90"/>
-  <text x="32" y="352" class="t">Users</text>
-  <text x="32" y="372" class="b">web browser</text>
-  <text x="32" y="390" class="b">(desktop or phone)</text>
+  <rect class="box ext" x="20" y="285" width="160" height="70"/>
+  <text x="32" y="307" class="t">Users</text>
+  <text x="32" y="327" class="b">web browser</text>
+  <text x="32" y="345" class="b">(desktop or phone)</text>
 
-  <rect class="box web" x="240" y="290" width="210" height="80"/>
-  <text x="252" y="312" class="t">Amazon CloudFront (CDN)</text>
-  <text x="252" y="332" class="b">HTTPS only · HSTS · CSP</text>
-  <text x="252" y="350" class="b">/api/* → API Gateway</text>
+  <rect class="box web" x="20" y="390" width="160" height="110"/>
+  <text x="32" y="412" class="t">Vercel CDN</text>
+  <text x="32" y="432" class="b">nyc-taxi-app.vercel.app</text>
+  <text x="32" y="450" class="b">static site · HTTPS only</text>
+  <text x="32" y="468" class="b">HSTS · CSP · frame DENY</text>
+  <text x="32" y="486" class="b">/api/* → API Gateway</text>
 
-  <rect class="box data" x="240" y="392" width="210" height="62"/>
-  <text x="252" y="414" class="t">S3 site bucket (private)</text>
-  <text x="252" y="434" class="b">readable only via OAC</text>
+  <rect x="240" y="290" width="210" height="70" rx="10" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="252" y="312" class="b" font-weight="700">Plan A (waiting for AWS)</text>
+  <text x="252" y="330" class="b">CloudFront CDN + private</text>
+  <text x="252" y="348" class="b">S3 site bucket (replaces Vercel)</text>
 
   <rect class="box sec" x="240" y="478" width="210" height="86"/>
   <text x="252" y="500" class="t">Amazon Cognito</text>
@@ -122,14 +125,12 @@
   <text x="1022" y="508" class="b">validation, ad-hoc queries</text>
   <text x="1022" y="526" class="b">25 GB per-query scan limit</text>
 
-  <path class="flow" d="M180 352 L238 335"/>
-  <text x="186" y="330" class="l">HTTPS</text>
-  <path class="flow" d="M180 405 L238 505"/>
-  <text x="172" y="480" class="l">sign in</text>
-  <path class="flow" d="M345 370 V390"/>
-  <text x="352" y="385" class="l">OAC</text>
-  <path class="flow" d="M450 330 H488"/>
-  <text x="454" y="322" class="l">/api/*</text>
+  <path class="flow" d="M100 355 V388"/>
+  <text x="106" y="376" class="l">HTTPS</text>
+  <path class="flow" d="M180 345 L238 500"/>
+  <text x="196" y="452" class="l">sign in</text>
+  <path class="flow" d="M180 420 L488 372"/>
+  <text x="300" y="384" class="l">/api/* (HTTPS)</text>
   <path class="flow" d="M450 515 L580 392"/>
   <text x="500" y="472" class="l">ID token</text>
   <path class="flow" d="M690 340 H728"/>
@@ -154,22 +155,22 @@
   <rect class="box ops" x="240" y="635" width="260" height="125"/>
   <text x="252" y="657" class="t">Automation (IaC + CI/CD)</text>
   <text x="252" y="677" class="b">Terraform creates everything here</text>
-  <text x="252" y="695" class="b">(applied by the project lead)</text>
+  <text x="252" y="695" class="b">(applied by the team leader)</text>
   <text x="252" y="715" class="b">CI: least-privilege IAM user key</text>
-  <text x="252" y="733" class="b">deploy: Lambda → S3 site → CDN</text>
-  <text x="252" y="751" class="b">pipeline: Glue → Athena → checks</text>
+  <text x="252" y="733" class="b">deploy: Lambda → Vercel → smoke test</text>
+  <text x="252" y="751" class="b">pipeline: EC2 Spark → Athena → checks</text>
 
   <rect class="box ops" x="530" y="635" width="260" height="125"/>
   <text x="542" y="657" class="t">Amazon CloudWatch</text>
   <text x="542" y="677" class="b">dashboard: requests, p95 latency,</text>
-  <text x="542" y="695" class="b">Lambda concurrency, Glue, Athena</text>
+  <text x="542" y="695" class="b">Lambda concurrency, Spark, Athena</text>
   <text x="542" y="715" class="b">5 alarms: traffic, latency, 5xx,</text>
   <text x="542" y="733" class="b">Lambda throttles, Lambda errors</text>
   <text x="542" y="751" class="b">logs encrypted with KMS</text>
 
   <rect class="box sec" x="820" y="635" width="240" height="125"/>
   <text x="832" y="657" class="t">IAM · least privilege</text>
-  <text x="832" y="677" class="b">Glue role: raw → curated, results</text>
+  <text x="832" y="677" class="b">Spark role: raw → curated, results</text>
   <text x="832" y="695" class="b">API role: tables/ only,</text>
   <text x="846" y="713" class="b">no raw/ or curated/</text>
   <text x="832" y="733" class="b">CI user: deploy + run jobs,</text>
@@ -186,12 +187,12 @@
 
   <rect class="box ops" x="240" y="785" width="260" height="70"/>
   <text x="252" y="807" class="t">Amazon SNS topic (KMS)</text>
-  <text x="252" y="827" class="b">alarms + Glue failures → email</text>
+  <text x="252" y="827" class="b">alarms + Spark failures → email</text>
 
   <rect class="box ops" x="560" y="785" width="230" height="70"/>
-  <text x="572" y="807" class="t">Amazon EventBridge</text>
-  <text x="572" y="827" class="b">Glue job FAILED / TIMEOUT /</text>
-  <text x="572" y="845" class="b">ERROR → SNS</text>
+  <text x="572" y="807" class="t">Spark run failed</text>
+  <text x="572" y="827" class="b">EC2 instance → SNS directly</text>
+  <text x="572" y="845" class="b">(plan A: EventBridge rule)</text>
 
   <rect class="box ops" x="820" y="785" width="240" height="70"/>
   <text x="832" y="807" class="t">AWS Budgets</text>
@@ -207,7 +208,7 @@
   <path class="ctl" d="M545 762 V812 H502"/>
   <text x="549" y="778" class="l">alarms</text>
   <path class="ctl" d="M560 835 H502"/>
-  <text x="505" y="851" class="l">Glue failed</text>
+  <text x="505" y="851" class="l">failed</text>
   <path class="flow" d="M240 820 H182"/>
   <text x="194" y="813" class="l">email</text>
   <path class="ctl" d="M940 857 V872 H100 V857"/>

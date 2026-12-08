@@ -1,0 +1,13 @@
+Athena cross-check, 2026-12-08 (workgroup tlc; query 1 of validation/athena_checks.sql over curated_trips)
+compared with results/dq_summary.csv written by Spark in the full cloud run
+Query a731ba8e-36d7-4365-8ff5-0bcaef4aedbb: 177.8 MB scanned, 17.1 s engine time, cost < $0.001
+Months:     Athena 278 | Spark 278
+Total rows: Athena 2,023,634,064 | Spark 2,023,634,064
+Valid rows: Athena 1,937,758,087 | Spark 1,937,758,087
+Months that differ: 0
+RESULT: PASS (exact match for every month)
+
+First attempt the same day (query 3b83eeca-...): 12 months differed, all yellow 2024, each exactly 2x.
+Cause: the 6 Dec yellow-2024 test run's curated files were still in S3 when the full run uploaded its
+own (different Spark job id), so Athena read both. Fix (QA issue 69): deleted the 24 stale files (1.3 GB),
+and each run now replaces the partitions it writes (sync --delete; Spark role may delete curated/trips/* only).

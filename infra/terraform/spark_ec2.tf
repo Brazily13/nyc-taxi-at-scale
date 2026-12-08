@@ -47,6 +47,11 @@ data "aws_iam_policy_document" "spark_ec2" {
     resources = ["${aws_s3_bucket.data.arn}/raw/*", "${aws_s3_bucket.data.arn}/code/*"]
   }
   statement {
+    sid       = "ReplaceCuratedPartitions" # sync --delete of the partitions a run rewrites (issue 69)
+    actions   = ["s3:DeleteObject"]
+    resources = ["${aws_s3_bucket.data.arn}/curated/trips/*"]
+  }
+  statement {
     sid       = "WriteOutputsAndStatus"
     actions   = ["s3:PutObject", "s3:GetObject", "s3:AbortMultipartUpload"]
     resources = ["${aws_s3_bucket.data.arn}/curated/*", "${aws_s3_bucket.data.arn}/results/*", "${aws_s3_bucket.data.arn}/tmp/*"]

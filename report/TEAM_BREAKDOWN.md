@@ -54,7 +54,7 @@ Terraform creates all AWS resources · GitHub Actions tests, deploys, ingests an
 | **Amazon CloudWatch** | Metrics, logs, alarms | Dashboard `nyc-taxi-operations` (requests, 4xx/5xx, latency p50/p95/p99, Lambda concurrency and throttles, duration); 5 alarms; JSON request logs | Managed monitoring | 3 |
 | **Amazon SNS** | Notifications | Topic (encrypted) that emails the team when an alarm fires | Managed | 3 |
 | **AWS Budgets** | Cost alerts | $20/month budget; emails at 50%, 90%, 100% and forecast 100% | Managed | 3 |
-| **Amazon EventBridge** | Event routing | Rule that emails the team if a Spark (Glue) job fails | Managed | 3 |
+| **Amazon EventBridge** | Event routing | Plan A only: a rule that emails the team if a Glue job fails (in plan B the EC2 instance publishes its own failure to SNS) | Managed | 3 |
 
 Built and ready, but blocked on the account until AWS Support answers: **AWS Glue jobs** (serverless Spark, 2/5/10 workers) and **Amazon CloudFront** (CDN).
 
@@ -85,9 +85,9 @@ Built and ready, but blocked on the account until AWS Support answers: **AWS Glu
 | Data | 278 files, 44 GB, 2,023,634,064 rows; 4.24% rejected as invalid |
 | Cloud Spark run | 1 h 51 min on one m7i-flex.large (clean 66 min, aggregate 30 min), about $0.19 |
 | Laptop run | 774 s (the laptop has more cores than the free-plan machine) |
-| Validation | 7 pass / 0 fail; cloud results match the laptop run |
+| Validation | 7 pass / 0 fail; cloud results match the laptop run; Athena and Spark agree for all 278 months |
 | Load test | 200 users × 4 min, 39,646 requests, **0 failures**, p95 290 ms, Lambda 0 → 67 copies, 0 throttles; traffic alarm fired and emailed |
-| Cost | ≈ $5/month at rest (mostly S3), ≈ $7–8 with a monthly data refresh |
+| Cost | **$0.50 actually spent** so far (Cost Explorer, 25 Nov – 8 Dec); ≈ $4.50/month to keep running with a monthly refresh (mostly S3 and the KMS key) |
 | Tests | 55 automated tests, all passing |
 
 ---
@@ -138,7 +138,7 @@ Shared by all three: 6. Report quality (1.5) and 7. Demo and Q&A (1).
 5. **Encryption at rest:** our own **KMS key** on top of S3's default encryption, for data, Athena results, logs and SNS.
 6. **Least privilege (IAM):** the API role can read only `tables/*`; the CI user can deploy code but cannot change IAM or KMS. Secrets live in GitHub's encrypted `production` environment, never in the code.
 7. **Security review** (`report/QA_SECURITY_REVIEW.md`): 10 security findings fixed (account enumeration, a vulnerable library, an over-broad deploy policy...).
-8. **Cost** (report section 10): ≈ $5/month at rest, ≈ $7–8 with a monthly refresh; ways to cut it (Glue Flex, one copy of the data, zstd).
+8. **Cost** (report section 10): $0.50 spent so far; ≈ $4.50/month to keep running (S3 ≈ $2.40, KMS $1, CloudWatch ≈ $0.50, one Spark run ≈ $0.20); ways to cut it (one copy of the data, zstd, Spot instances for Spark).
 
 **Demo (≈3 min):** open the live URL → sign in → walk through 2–3 tabs and the filters → in a terminal `curl https://nyc-taxi-app.vercel.app/api/meta` → **401** → show the Cognito user pool, the KMS key and the API role's policy in the console.
 
@@ -192,6 +192,7 @@ Start the load test about 1 minute before Member 3's slot so the dashboard has d
 ## 6. Before the demo (open items)
 
 - [ ] **Names and student IDs, team number, project number:** fill them on the evaluation form and the report cover (`report/forms/SET472_Evaluation_Form_filled.pdf` has them blank so you can write them by hand).
-- [ ] **Report still has 17 `[TODO cloud day]` markers** and still describes Glue and CloudFront as the running setup. Update sections 2, 4, 6, 7, 8 and 10 to plan B (EC2 Spark, Lambda, Vercel) and add the screenshots. Self-mark 1.5 for report quality assumes this is done.
+- [x] **Report updated to the live setup** (8 Dec): plan B and Vercel throughout, new architecture diagram, measured cloud numbers, live security checks (`report/security_checks_cloud.txt`), Athena cross-check passed for all 278 months (`report/athena_check_cloud.txt`), real spend $0.50.
+- [ ] **Screenshots for the report (4) and the Pricing Calculator export:** CloudWatch dashboard during a load test (Member 3), the alarm email (Member 3), a green Deploy run (Member 3), the AWS Pricing Calculator estimate for section 10.2 (Member 2). Each has a marked spot in `report/REPORT.md`.
 - [ ] **The repository is private:** add the examiner as a collaborator or make it public before the demo, otherwise the link on the form doesn't open.
 - [ ] Each member: sign in on the live URL once on your own laptop, and rehearse your 3 minutes with a timer.

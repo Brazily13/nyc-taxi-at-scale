@@ -75,6 +75,14 @@ timed T_AGG python3.11 aggregate.py --curated /data/curated/trips --zones /data/
 
 STEP=upload
 upload() {
+  # Replace each service/year partition this run wrote (sync --delete), so files left there by an
+  # earlier run with a different Spark job id are removed instead of being counted twice (QA issue 69).
+  local part
+  for part in /data/curated/trips/service=*/year=*; do
+    [[ -d "$part" ]] || continue
+    aws s3 sync --only-show-errors --delete "$part/" "s3://$BUCKET/curated/trips/${part#/data/curated/trips/}/" \
+      --exclude "*.crc" --exclude "*_SUCCESS" || return 1
+  done
   aws s3 sync --only-show-errors /data/curated/ "s3://$BUCKET/curated/" --exclude "*.crc" --exclude "*_SUCCESS" &&
   aws s3 cp --only-show-errors --recursive /data/results/ "s3://$BUCKET/results/" --exclude "*" --include "*.csv"
 }

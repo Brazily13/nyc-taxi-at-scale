@@ -1,0 +1,44 @@
+Live security checks, 2026-12-08 (AWS account 097346687231, eu-north-1; Vercel nyc-taxi-app.vercel.app)
+
+Authentication
+  GET https://nyc-taxi-app.vercel.app/api/meta                     -> 401 (no token)
+  GET .../api/meta  Authorization: Bearer forged.token.here       -> 401
+  GET .../api/health (public)                                      -> 200 {"status":"ok","backend":"s3"}
+
+Encryption in transit
+  curl -I http://nyc-taxi-app.vercel.app/                          -> 308 redirect to https://
+  Vercel certificate: Google Trust Services (WR1), valid to 29 Jan 2027
+  API Gateway: TLSv1.3; nothing answers on port 80
+  Headers on every page: Strict-Transport-Security max-age=31536000; includeSubDomains,
+  Content-Security-Policy (connect-src 'self' + Cognito only), X-Frame-Options: DENY, nosniff
+
+Encryption at rest (one customer-managed KMS key, alias/nyc-taxi-data)
+  Key: KeyManager CUSTOMER, Enabled, automatic yearly rotation: True
+  S3 data bucket default encryption: aws:kms with this key
+  Athena workgroup tlc results: SSE_KMS with this key
+  SNS topic nyc-taxi-alerts: KmsMasterKeyId = this key
+  CloudWatch log groups /aws/lambda/nyc-taxi-api and /aws/apigateway/nyc-taxi-api: KMS-encrypted
+  Spark instance disk (launch template): encrypted with this key
+  S3 Block Public Access on the data bucket: all four settings true
+
+Least privilege (IAM policy simulator, simulate-custom-policy on each identity's own policy, HTTPS context)
+  API role nyc-taxi-api      s3:GetObject tables/*        allowed
+                             s3:GetObject raw/*           implicitDeny
+                             s3:GetObject curated/*       implicitDeny
+                             s3:PutObject tables/*        implicitDeny
+  Spark role nyc-taxi-spark-ec2  s3:GetObject raw/*       allowed
+                             s3:PutObject curated/*       allowed
+                             s3:PutObject raw/*           implicitDeny
+  CI user policy             s3:DeleteObject raw/*        implicitDeny
+                             s3:DeleteObject curated/*    implicitDeny
+                             iam:CreateUser               implicitDeny
+                             iam:PutRolePolicy            implicitDeny
+                             kms:ScheduleKeyDeletion      implicitDeny
+                             kms:DisableKey               implicitDeny
+  (simulate-principal-policy on the roles themselves returns explicitDeny for every action, including
+   allowed ones: the free plan's account-level guardrails are evaluated too, so the identity policies
+   were simulated on their own.)
+
+Actual spend (Cost Explorer, 25 Nov - 8 Dec, before credits; Cost Explorer lags about a day)
+  EC2 compute 0.197 · S3 0.158 · KMS 0.048 · EC2 other (disk) 0.043 · API Gateway 0.042 · VPC 0.011
+  Lambda, Cognito, CloudWatch, SNS, Athena, Glue: 0.00            TOTAL $0.50 of the $100 credits

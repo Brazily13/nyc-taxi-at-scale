@@ -18,7 +18,7 @@
 | Automated tests | **55**, all passing, on every push (all 43 CI runs so far green, to 8 Dec) |
 | Data validation | **7 pass, 0 fail, 1 warning** over 2,023,634,064 rows, on the laptop and on AWS (6 Dec); Spark's row count matches the source files for all 278 months; the AWS results match the laptop's (8 of 10 tables identical, 3 values differ by 0.0001) |
 | Security findings | **11** (22 Nov): 10 fixed, each carried over to AWS or replaced by an AWS equivalent (S4's branch limit is now an accepted decision); S11 closed on 25 Nov (its tool was removed with Firebase). Plus 9 accepted design decisions, 4 of them new with AWS |
-| Problems found | **68**: 66 fixed or explained, 2 open (issues 58–59: CloudFront and Glue wait for AWS to verify the account; plan B works around both). 6 were reported by the user, 19 caught by automated checks, 36 by our own QA passes, reviews and audits, and 7 came from the cloud providers' checks and account rules. Issues 44–56 come from the move to AWS, 57–68 from cloud day |
+| Problems found | **69**: 67 fixed or explained, 2 open (issues 58–59: CloudFront and Glue wait for AWS to verify the account; plan B works around both). 6 were reported by the user, 20 caught by automated checks, 36 by our own QA passes, reviews and audits, and 7 came from the cloud providers' checks and account rules. Issues 44–56 come from the move to AWS, 57–68 from cloud day |
 | Load test | **On AWS, 7 Dec, 200 users × 4 min: 39,646 requests, 0 failures, p95 290 ms; Lambda scaled to 67 instances with no throttling; the traffic alarm fired and emailed.** Locally: 21 Nov, 50 users × 1 min: 2,436 requests, 0 failures, p95 13 ms; 25 Nov, AWS version with the Cognito stand-in, 10 users × 15 s: 143 requests, 0 failures (smoke test only) |
 
 ---
@@ -192,6 +192,7 @@ We kept a timestamped log while building (`STATUS.md`, the git history and the b
 | 66 | 8 Dec 00:41 | 8 Dec 00:47 | API and web UI | A dashboard left open for more than a day showed "Refresh Token has expired" over empty charts | The user |
 | 67 | 8 Dec 00:44 | 8 Dec 00:47 | API and web UI | API error answers (401, 503) were marked cacheable for 60 s, so the browser could reuse an error | Our browser test |
 | 68 | 8 Dec 00:51 | 8 Dec 00:55 | API and web UI | The Cloud tab mixed a one-year test run into the full-run chart ("95 s, $0.007" for the whole pipeline) and still said "AWS Glue" | Our review |
+| 69 | 8 Dec 17:02 | 8 Dec 17:10 | Data and Spark | The Athena cross-check counted yellow 2024 exactly twice: a test run's cleaned files were still in S3 next to the full run's | Automated checks (Athena cross-check) |
 
 *Times for issues 44–56:* issue 44's times come from STATUS.md. Issues 45–51 were found and fixed during the one migration session on 25 Nov; their found times were not logged, so only the date is shown. They were verified together at 14:28 (48 tests, `terraform validate`, the Lambda package build and a browser test of the local app) and are in commit `fd1d183`. Issue 52 was found just after, while checking the account's quotas, and fixed in commit `eca4d79` (14:31). Issues 53–56 were found in a review of the AWS code and documents on 25 Nov and fixed together at 14:50.
 
@@ -201,7 +202,7 @@ We kept a timestamped log while building (`STATUS.md`, the git history and the b
 
 | Area | Issues |
 |---|---|
-| Data and Spark | 8 |
+| Data and Spark | 9 |
 | API and web UI | 14 |
 | Security | 14 |
 | CI/CD and infrastructure | 9 |
@@ -214,7 +215,7 @@ We kept a timestamped log while building (`STATUS.md`, the git history and the b
 | Found by | Issues |
 |---|---|
 | The user | 6 (issues 22, 24, 30, 34, 65, 66) |
-| Automated checks: tests, validation, CI and deploy workflows, audit tools, Spark, Terraform, Git and build errors, browser and safety checks | 19 |
+| Automated checks: tests, validation, CI and deploy workflows, audit tools, Spark, Terraform, Git and build errors, browser and safety checks | 20 |
 | Our own QA passes, reviews and audits | 36 |
 | The cloud providers' checks and account rules | 7 (issues 44–47, 58, 59, 64) |
 
@@ -366,6 +367,11 @@ Each entry gives the symptom, the cause, the fix, how the fix was verified, and 
   - *Cause:* the charts took the median run for each vCPU count. Both plan B runs used 2 vCPU: the one-year test run (yellow 2024) and the full run, and with two runs the median code picked the smaller. The texts were written before plan B.
   - *Fix:* the charts use only runs over the whole dataset (every year and service in the data), labelled by machine, e.g. "1 × m7i-flex.large (2 vCPU)"; the table below still lists every run, test runs included. The texts say "Spark on AWS".
   - *Verified:* locally with both runs in the benchmarks file: charts show 3,953 s + 1,775 s and $0.188, and the table lists both runs and the MapReduce comparison; 55 tests pass; Deploy green at 00:55. Commit `d469897`.
+- **69. Athena counted yellow 2024 twice.**
+  - *Symptom:* the first Athena cross-check on AWS (8 Dec, 17:02; `validation/athena_checks.sql`, query 1) matched Spark's `dq_summary` for 266 of 278 months; the 12 yellow 2024 months had exactly twice as many rows.
+  - *Cause:* the one-year test run (6 Dec, 17:53) wrote its cleaned files for yellow 2024 to `curated/`. The full run (19:45) uploaded its own files for the same months under a different Spark job id with `aws s3 sync`, which adds and updates files but never removes old ones, so Athena read both sets. The result tables and the dashboard were not affected: each run aggregates its own local copy.
+  - *Fix:* deleted the test run's 24 files (1.3 GB; derived data, rebuildable from `raw/`). `infra/ec2_spark_runner.sh` now syncs each service/year partition it wrote with `--delete`, so a run replaces what it rewrites and leaves other years alone; the Spark role may delete objects under `curated/trips/*` only (Terraform: 1 change).
+  - *Verified:* rerun of the same query (a731ba8e): all 278 months equal, 2,023,634,064 rows and 1,937,758,087 valid on both engines (`report/athena_check_cloud.txt`); IAM policy shows the new statement.
 
 **Security** (cross-referenced to the S-numbers in section 5)
 
@@ -589,10 +595,10 @@ Each entry gives the symptom, the cause, the fix, how the fix was verified, and 
 | One deprecation warning in every `pytest` run (`StarletteDeprecationWarning`, from the test client library) | Harmless; tests are unaffected |
 | Deploying on AWS: `infra/bootstrap_aws.sh`, `terraform apply`, the CI access key and GitHub secrets/variables, SNS email confirmed, then the Ingest, Pipeline and Deploy workflows and the live URL | ✅ 6 Dec, in plan B: every workflow green (Ingest: 278 files, 47.6 GB, row counts match the laptop); live at the API Gateway address |
 | CloudFront and Glue (plan A) | **Open:** waiting for AWS to verify the account (support case 6 Dec; issues 58–59). Then remove the two plan B lines from `prod.tfvars`, apply, and re-set the GitHub variables |
-| Live security checks: 401 without a token and with a forged one, HTTPS redirect and security headers, KMS key on the bucket, Athena results, logs and SNS topic, Block Public Access, Cognito settings, IAM policy simulator (the API role is denied on `raw/` and `curated/`), the CI user's permissions enough for every workflow (issue 46) | Partly done: 401 without a token (6 Dec) and a rejected fake session (8 Dec, issue 66); the security headers are checked by the smoke test of every deploy; the CI user's permissions ran every workflow, the full-run instance included; the SNS topic delivered alarm emails. The rest is still to do (security review §2.5) |
+| Live security checks: 401 without a token and with a forged one, HTTPS redirect and security headers, KMS key on the bucket, Athena results, logs and SNS topic, Block Public Access, Cognito settings, IAM policy simulator (the API role is denied on `raw/` and `curated/`), the CI user's permissions enough for every workflow (issue 46) | ✅ 8 Dec (`report/security_checks_cloud.txt`): 401 without a token and with a forged one on the Vercel address; HTTP → HTTPS redirect (308), TLS 1.3, HSTS/CSP/frame headers; one customer-managed KMS key (rotation on) on the bucket, Athena results, SNS topic and both log groups; Block Public Access all on; Cognito: 8-character passwords, email verification, user-existence errors hidden, 60-minute ID tokens, no client secret in the page; IAM policy simulator on each identity's own policy: API role allowed on `tables/*`, denied on `raw/`, `curated/` and writes; CI user denied on deleting data and on IAM/KMS changes. The CI user's permissions ran every workflow; the SNS topic delivered alarm emails |
 | Live login: a real sign-up receives the email code (issue 51); wrong password and unknown email show the same message | Partly done: the email code arrived and the sign-up worked (6 Dec). The two messages are still to check on the live site |
 | Load test against Lambda (concurrent-executions graph) and the alarm email (the API Gateway throttle was raised to 300 requests/s for it; plan §7) | ✅ 7 Dec (section 4). Screenshots of the CloudWatch graphs and the alarm email are still to take for the main report |
-| Spark runs on AWS, scaling experiment, Athena cross-check (`validation/athena_checks.sql`). (The local Spark-vs-MapReduce comparison ran on 25 Nov: identical outputs, 3,017 keys; MapReduce 35 s, Spark 9 s; `report/mr_benchmarks.csv`.) | Full run ✅ 6 Dec on EC2 (issue 59). Scaling experiment: on this account only 2-vCPU machines are allowed (issue 64), so it needs Glue workers after the account is verified. Athena cross-check still to run |
+| Spark runs on AWS, scaling experiment, Athena cross-check (`validation/athena_checks.sql`). (The local Spark-vs-MapReduce comparison ran on 25 Nov: identical outputs, 3,017 keys; MapReduce 35 s, Spark 9 s; `report/mr_benchmarks.csv`.) | Full run ✅ 6 Dec on EC2 (issue 59). Scaling experiment: on this account only 2-vCPU machines are allowed (issue 64), so it needs Glue workers after the account is verified. Athena cross-check ✅ 8 Dec: all 278 months equal on both engines after issue 69 (`report/athena_check_cloud.txt`) |
 | Athena and Lake Formation settings on the new account | ✅ 6 Dec: `tools/load_athena.py` created all the Athena tables (Lake Formation didn't get in the way) |
 | Lambda concurrency quota | ✅ Checked 25 Nov: 400 concurrent executions; the load test used at most 67 |
 | AWS Pricing Calculator export | Still to do |
