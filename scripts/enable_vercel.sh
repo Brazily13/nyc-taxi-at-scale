@@ -2,14 +2,14 @@
 # Plan C: switch on the Vercel front end (README §2, "Plan C"). Run after the one-time steps there:
 # a Vercel account, and its token stored in GitHub with `gh secret set VERCEL_TOKEN --env production`.
 #
-#   scripts/enable_vercel.sh [project-name]      # default: nyc-taxi-at-scale
+#   scripts/enable_vercel.sh [project-name]      # default: nyc-taxi-app
 #
 # Sets the VERCEL_PROJECT variable, runs the Deploy workflow (which creates the Vercel project on its
 # first run, deploys build/vercel and smoke-tests the address) and waits for it.
 # Switch off again: gh variable delete VERCEL_PROJECT   (and delete the project in Vercel).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PROJECT="${1:-nyc-taxi-at-scale}"
+PROJECT="${1:-nyc-taxi-app}"
 REPO="$(gh repo view --json nameWithOwner --jq .nameWithOwner)"
 
 if ! gh secret list --env production -R "$REPO" | grep -q '^VERCEL_TOKEN'; then
