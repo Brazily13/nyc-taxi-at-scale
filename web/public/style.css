@@ -185,6 +185,9 @@ button { cursor: pointer; }
 .card:hover { box-shadow: var(--shadow-hover); }
 .card-title { font-size: 16px; font-weight: 700; margin: 2px 4px 6px; }
 .card-note { margin: 4px 4px 4px; color: var(--muted); font-size: 13px; }
+.card-desc { margin: 0 4px 10px; color: var(--muted); font-size: 13.5px; line-height: 1.5; max-width: 900px; }
+.panel-desc { margin: 0 2px 14px; color: var(--muted); font-size: 13.5px; line-height: 1.5; max-width: 1000px; }
+.card-desc b, .panel-desc b { color: var(--text); font-weight: 600; }
 .chart { position: relative; height: 380px; min-width: 0; width: 100%; }
 .chart.tall { height: 560px; }
 .chart:empty { border-radius: 12px; background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 37%, var(--surface-2) 63%);

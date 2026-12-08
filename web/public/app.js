@@ -16,13 +16,13 @@ const COLORS = { "Yellow taxi": "#E0A800", "Green taxi": "#2E9E5B", Uber: "#4C6E
   yellow: "#E0A800", green: "#2E9E5B", fhvhv: "#4C6EF5",
   Manhattan: "#F5B301", Brooklyn: "#4C6EF5", Queens: "#D6339B", Bronx: "#2E9E5B", "Staten Island": "#15AABF" };
 const PAGES = {
-  overview: ["Overview", "Trips, market share and headline numbers."],
-  demand: ["Demand", "When New Yorkers ride: hour of day × day of week."],
-  geography: ["Geography", "The busiest pickup zones and airport traffic."],
-  money: ["Money", "Fares by borough, price per mile and tipping."],
-  congestion: ["Congestion", "Traffic speeds before and after congestion pricing."],
-  quality: ["Data quality", "How many records each validation rule rejected."],
-  performance: ["Cloud performance", "Spark on AWS: runtime and cost of a full pipeline run, by machine size."],
+  overview: ["Overview", "The big picture: how many trips each company carried, how market share shifted, and the headline numbers for the year and services you pick above."],
+  demand: ["Demand", "When New Yorkers ride: pickups for every hour of the week, so peaks and quiet times stand out."],
+  geography: ["Geography", "Where rides start: the busiest pickup zones, and trips to and from the three airports."],
+  money: ["Money", "What rides cost: average fares and price per mile by borough, and how riders tip by payment type."],
+  congestion: ["Congestion", "How fast traffic moves: speeds in Manhattan before and after congestion pricing (5 Jan 2025), and by hour of day."],
+  quality: ["Data quality", "How trustworthy the data is: which of the 7 validation rules rejected records, and how the reject rate changes month to month. These charts cover all years."],
+  performance: ["Cloud performance", "How the pipeline runs on AWS: Spark job time and cost of a full run on the whole dataset, and a log of every run."],
 };
 
 // ------------------------------------------------------------------ auth

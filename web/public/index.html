@@ -131,48 +131,49 @@
 
       <main>
         <section data-panel="overview" class="panel">
+          <p class="panel-desc">Headline numbers for the selected year and services. <b>Trips</b> counts every record NYC published; <b>valid trips</b> are those that passed all 7 quality rules (see the Data quality tab). <b>Average fare</b> is the base fare before tips, tolls and surcharges; <b>passenger revenue</b> is the total paid by riders, including tips, tolls, taxes and fees. Every chart uses valid trips only.</p>
           <div class="kpis" id="kpis"></div>
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-monthly"></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">How many valid trips each company carried every month since 2019. The COVID-19 drop in spring 2020 and the slow recovery are visible, as is Uber and Lyft pulling far ahead of yellow and green cabs. The selected year is shaded.</p><div class="chart" id="c-monthly"></div>
             <p class="card-note">Dashed line: Manhattan congestion pricing starts (5 Jan 2025).</p></div>
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-share"></div></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">Each company's share of all trips by the selected services in a month, stacked to 100%. The chart starts at the first month every selected service has data (Uber and Lyft records begin in Feb 2019).</p><div class="chart" id="c-share"></div></div>
         </section>
 
         <section data-panel="demand" class="panel hidden">
-          <div class="card"><h3 class="card-title"></h3><div class="chart tall" id="c-heatmap"></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">Number of pickups for every hour of the week in the selected year. Each square is one hour on one weekday; hover for the exact count. Shows when demand peaks: commuting hours, weekday evenings and late weekend nights.</p><div class="chart tall" id="c-heatmap"></div>
             <p class="card-note">Darker = more pickups. Weekday evenings peak; Friday and Saturday nights stay busy.</p></div>
         </section>
 
         <section data-panel="geography" class="panel hidden">
-          <div class="card"><h3 class="card-title"></h3><div class="chart tall" id="c-zones"></div></div>
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-airports"></div></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">The 20 taxi zones with the most pickups in the selected year, coloured by borough. NYC is split into 263 official TLC zones; each trip is counted at its pickup zone.</p><div class="chart tall" id="c-zones"></div></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">Monthly trips that start or end at JFK, LaGuardia (LGA) or Newark (EWR). Airport traffic is a good sign of travel recovery after 2020. The selected year is shaded.</p><div class="chart" id="c-airports"></div></div>
         </section>
 
         <section data-panel="money" class="panel hidden">
           <div class="grid2">
-            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-fare"></div></div>
-            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-fpm"></div></div>
+            <div class="card"><h3 class="card-title"></h3><p class="card-desc">Average base fare (before tips, tolls and surcharges) by the borough where the trip started, per service. Groups with fewer than 1,000 trips are hidden because they are too noisy.</p><div class="chart" id="c-fare"></div></div>
+            <div class="card"><h3 class="card-title"></h3><p class="card-desc">Total fares divided by total miles for each borough: what a mile costs. Computed as a ratio of sums, so very short trips cannot inflate it. Short, slow trips make Manhattan miles among the most expensive.</p><div class="chart" id="c-fpm"></div></div>
           </div>
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-tips"></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">Average tip as a percentage of the fare, by how the rider paid (yellow and green cabs only; Uber and Lyft records have no payment type). Card riders tip about 22–25% of the fare.</p><div class="chart" id="c-tips"></div>
             <p class="card-note">Cash tips are not recorded in the data, so cash trips show ~0% tips.</p></div>
         </section>
 
         <section data-panel="congestion" class="panel hidden">
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-manhattan"></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">Average speed of trips that start and end in Manhattan, month by month (distance ÷ time). Higher means less traffic. Compare the months before and after congestion pricing started.</p><div class="chart" id="c-manhattan"></div>
             <p class="card-note">Dashed line: congestion pricing starts (5 Jan 2025). The charge zone is Manhattan below 60th St; this chart covers all of Manhattan.</p></div>
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-speedhour"></div></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">Average trip speed for each hour of the day by pickup borough, in the selected year. Speeds peak around 4–5 am and are lowest in the 3–5 pm rush; Manhattan is the slowest borough.</p><div class="chart" id="c-speedhour"></div></div>
         </section>
 
         <section data-panel="quality" class="panel hidden">
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-reasons"></div></div>
-          <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-rejectrate"></div></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">How many records each quality rule removed, across all years. A record gets the first rule it fails: missing time, pickup outside the file's month, duration under 1 minute or over 6 hours, distance 0 or over 200 miles, speed over 80 mph, negative fare, or an unknown zone. Rejected rows are kept and labelled, never deleted.</p><div class="chart" id="c-reasons"></div></div>
+          <div class="card"><h3 class="card-title"></h3><p class="card-desc">Percentage of each month's records that failed a quality rule. Spikes point to months where the published data had problems; a flat, low line means clean data.</p><div class="chart" id="c-rejectrate"></div></div>
         </section>
 
         <section data-panel="performance" class="panel hidden">
           <div class="grid2">
-            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-bench-time"></div></div>
-            <div class="card"><h3 class="card-title"></h3><div class="chart" id="c-bench-cost"></div></div>
+            <div class="card"><h3 class="card-title"></h3><p class="card-desc">How long the two Spark jobs took on the whole dataset (about 2 billion rows) for each machine size: <b>clean</b> applies the quality rules and writes Parquet, <b>aggregate</b> builds the summary tables this dashboard reads. Median of the full runs.</p><div class="chart" id="c-bench-time"></div></div>
+            <div class="card"><h3 class="card-title"></h3><p class="card-desc">Estimated AWS compute cost of one full pipeline run for each machine size, from the run time and the published hourly price.</p><div class="chart" id="c-bench-cost"></div></div>
           </div>
-          <div class="card" id="perf-card"><h3 class="card-title">All runs</h3><div id="perf-table" class="table-wrap"></div></div>
+          <div class="card" id="perf-card"><h3 class="card-title">All runs</h3><p class="card-desc">Every recorded run, test runs on a single year included: the Spark pipeline runs (machine, years and services covered, time per step, cost) and the Spark-vs-MapReduce runs (the same trips-per-zone count done by both engines, timed, with a check that the outputs match).</p><div id="perf-table" class="table-wrap"></div></div>
         </section>
       </main>
     </div>
