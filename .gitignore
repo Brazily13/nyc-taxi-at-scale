@@ -39,3 +39,7 @@ report/logs/
 report/runs/
 .DS_Store
 *.crc
+
+# Terraform plan files (hold a state snapshot and variable values)
+tfplan
+*.tfplan
