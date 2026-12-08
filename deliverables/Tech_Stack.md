@@ -8,26 +8,36 @@ Live app: https://nyc-taxi-app.vercel.app · Source: https://github.com/Brazily1
 
 @@DIAGRAM@@
 
+## Who is responsible for what
+
+The project is split into three equal parts. Each member owns one part of the stack, presents it in the demo and answers questions on it.
+
+| Member | Part | Owns in the stack | Demo slot | Report sections |
+|---|---|---|---|---|
+| **Member 1** (team leader) | Data and big-data pipeline | S3 data lake, ingest, Apache Spark on EC2, Athena + Glue Data Catalog, MapReduce comparison, data validation, the ingest and pipeline workflows | 0:00–3:15 and 9:00–10:00 | 1, 2, 3, 4 |
+| **Member 2** | Application and security | Front end (HTML/JS/Plotly) on Vercel, FastAPI back end on Lambda + API Gateway, Cognito login, HTTPS, KMS encryption, least-privilege IAM, secrets, cost estimate | 3:15–6:15 | 5, 10, 12 |
+| **Member 3** | Infrastructure, automation and operations | Terraform, GitHub Actions CI/CD, CloudWatch dashboard and alarms, SNS alerts, AWS Budgets, load testing (Locust), automated tests (pytest) and QA | 6:15–9:00 | 6, 7, 8, 9, 11 |
+
 ## 1. Stack at a glance
 
-| Layer | Technology | Runs on | Cloud model |
-|---|---|---|---|
-| Front end | HTML, CSS, vanilla JavaScript (ES modules), Plotly.js 2.35 | Vercel CDN (Hobby plan) | SaaS / CDN |
-| Back end (API) | Python 3.12, FastAPI, Mangum | AWS Lambda + API Gateway (HTTP API) | FaaS (serverless) |
-| Login | Amazon Cognito user pool (email verification, signed JWT tokens) | AWS managed | SaaS |
-| Big-data processing | Apache Spark 3.5 (PySpark), pyarrow, Java 17 | Amazon EC2 m7i-flex.large, self-terminating | IaaS |
-| Storage | Amazon S3 data lake, Parquet and CSV files | AWS managed | Storage service |
-| SQL check and analysis | Amazon Athena + Glue Data Catalog | AWS managed (serverless) | Serverless query |
-| Comparison engine | Hadoop Streaming–style MapReduce (Python mapper and reducer) | EC2 / laptop | n/a |
-| Encryption and access | AWS KMS (customer-managed key), IAM roles | AWS managed | n/a |
-| Infrastructure as code | Terraform 1.9 (AWS provider 6.x); state in S3 with a lock table | Laptop / CI | n/a |
-| CI/CD | GitHub Actions (4 workflows) | GitHub-hosted runners | n/a |
-| Monitoring | Amazon CloudWatch (dashboard, 5 alarms, logs), SNS email, AWS Budgets | AWS managed | n/a |
-| Testing | pytest (55 tests), Locust (load tests), moto (local Cognito) | Laptop / CI | n/a |
+| Layer | Technology | Runs on | Cloud model | Owner |
+|---|---|---|---|---|
+| Front end | HTML, CSS, vanilla JavaScript (ES modules), Plotly.js 2.35 | Vercel CDN (Hobby plan) | SaaS / CDN | Member 2 |
+| Back end (API) | Python 3.12, FastAPI, Mangum | AWS Lambda + API Gateway (HTTP API) | FaaS (serverless) | Member 2 |
+| Login | Amazon Cognito user pool (email verification, signed JWT tokens) | AWS managed | SaaS | Member 2 |
+| Big-data processing | Apache Spark 3.5 (PySpark), pyarrow, Java 17 | Amazon EC2 m7i-flex.large, self-terminating | IaaS | Member 1 |
+| Storage | Amazon S3 data lake, Parquet and CSV files | AWS managed | Storage service | Member 1 |
+| SQL check and analysis | Amazon Athena + Glue Data Catalog | AWS managed (serverless) | Serverless query | Member 1 |
+| Comparison engine | Hadoop Streaming–style MapReduce (Python mapper and reducer) | EC2 / laptop | n/a | Member 1 |
+| Encryption and access | AWS KMS (customer-managed key), IAM roles | AWS managed | n/a | Member 2 |
+| Infrastructure as code | Terraform 1.9 (AWS provider 6.x); state in S3 with a lock table | Laptop / CI | n/a | Member 3 |
+| CI/CD | GitHub Actions (4 workflows) | GitHub-hosted runners | n/a | Member 3 |
+| Monitoring | Amazon CloudWatch (dashboard, 5 alarms, logs), SNS email, AWS Budgets | AWS managed | n/a | Member 3 |
+| Testing | pytest (55 tests), Locust (load tests), moto (local Cognito) | Laptop / CI | n/a | Member 3 |
 
 **Deployment model:** public cloud, AWS region eu-north-1 (Stockholm), with Vercel as the CDN.
 
-## 2. Front end (`web/public/`)
+## 2. Front end (`web/public/`) · owner: Member 2
 
 | What | Used | How we used it |
 |---|---|---|
@@ -37,7 +47,7 @@ Live app: https://nyc-taxi-app.vercel.app · Source: https://github.com/Brazily1
 | Font | Inter (Google Fonts) | Typography |
 | Hosting | Vercel (Hobby, free) | Serves the static files from its global CDN; a rewrite forwards `/api/*` to API Gateway; sends security headers (CSP, HSTS, frame protection) |
 
-## 3. Back end (`api/`)
+## 3. Back end (`api/`) · owner: Member 2
 
 | What | Used | How we used it |
 |---|---|---|
@@ -49,7 +59,7 @@ Live app: https://nyc-taxi-app.vercel.app · Source: https://github.com/Brazily1
 | Hosting | AWS Lambda behind API Gateway (HTTP API) | Scales from 0 to many copies automatically; the gateway's JWT authorizer rejects calls without a valid token (401) |
 | Local run | uvicorn | `scripts/dev.sh` serves the API and the site at http://localhost:8000 |
 
-## 4. Login and security
+## 4. Login and security · owner: Member 2
 
 | What | Used | How we used it |
 |---|---|---|
@@ -59,7 +69,7 @@ Live app: https://nyc-taxi-app.vercel.app · Source: https://github.com/Brazily1
 | Least privilege | AWS IAM | **API role:** may read only `tables/*`. **Spark role:** may use only its own S3 folders. **CI user:** can deploy, but cannot change IAM or KMS |
 | Secrets | GitHub encrypted secrets (`production` environment, `main` branch only) | The AWS key and the Vercel token; none are in the code |
 
-## 5. Data and big-data pipeline (`ingest/`, `jobs/`, `validation/`)
+## 5. Data and big-data pipeline (`ingest/`, `jobs/`, `validation/`) · owner: Member 1
 
 | Step | Used | How we used it |
 |---|---|---|
@@ -73,18 +83,19 @@ Live app: https://nyc-taxi-app.vercel.app · Source: https://github.com/Brazily1
 | Comparison | MapReduce mapper and reducer (Python) | The same count done by both engines and timed, with a check that the outputs match |
 | Plan A (ready, blocked) | AWS Glue + Amazon CloudFront | In Terraform behind two switches; AWS has not yet allowed them on the new account |
 
-## 6. Infrastructure, automation and operations
+## 6. Infrastructure, automation and operations · owner: Member 3, except rows marked otherwise
 
-| What | Used | How we used it |
-|---|---|---|
-| Infrastructure as code | Terraform 1.9, AWS provider 6.x | Creates every AWS resource: buckets, KMS, Cognito, Lambda, API Gateway, IAM, the EC2 launch template, Athena, the dashboard, alarms, SNS and the budget. State is in S3 with a lock table |
-| CI | GitHub Actions `ci.yml` | On every push: 55 tests, `terraform fmt` + `validate`, and a build of the Lambda package that must answer `/api/health` |
-| CD | GitHub Actions `deploy.yml` | On a push to `main`: update Lambda, publish the site to Vercel, then smoke-test the live URLs |
-| Data workflows | GitHub Actions `ingest.yml`, `pipeline.yml` | One-click download, and one-click Spark run + Athena tables + validation |
-| Monitoring | CloudWatch dashboard `nyc-taxi-operations` | Requests, latency p50/p95/p99, Lambda concurrency and throttles, Spark runs, Athena data scanned |
-| Alerting | 5 CloudWatch alarms → SNS → email | Traffic spike, high latency, 5xx errors, throttles and Lambda errors. The traffic alarm fired in the load test |
-| Cost control | AWS Budgets ($20 a month), Cost Explorer | Emails at 50/90/100% of spend. Spent so far: $0.50. Estimate: $4.53 a month (AWS Pricing Calculator) |
-| Load testing | Locust (`scripts/loadtest.sh`) | 200 users × 4 min: 39,646 requests, 0 failures, p95 290 ms, Lambda scaled 0 → 67 |
+| What | Used | How we used it | Owner |
+|---|---|---|---|
+| Infrastructure as code | Terraform 1.9, AWS provider 6.x | Creates every AWS resource: buckets, KMS, Cognito, Lambda, API Gateway, IAM, the EC2 launch template, Athena, the dashboard, alarms, SNS and the budget. State is in S3 with a lock table | Member 3 |
+| CI | GitHub Actions `ci.yml` | On every push: 55 tests, `terraform fmt` + `validate`, and a build of the Lambda package that must answer `/api/health` | Member 3 |
+| CD | GitHub Actions `deploy.yml` | On a push to `main`: update Lambda, publish the site to Vercel, then smoke-test the live URLs | Member 3 |
+| Data workflows | GitHub Actions `ingest.yml`, `pipeline.yml` | One-click download, and one-click Spark run + Athena tables + validation | Member 1 |
+| Monitoring | CloudWatch dashboard `nyc-taxi-operations` | Requests, latency p50/p95/p99, Lambda concurrency and throttles, Spark runs, Athena data scanned | Member 3 |
+| Alerting | 5 CloudWatch alarms → SNS → email | Traffic spike, high latency, 5xx errors, throttles and Lambda errors. The traffic alarm fired in the load test | Member 3 |
+| Cost control | AWS Budgets ($20 a month), Cost Explorer | Emails at 50/90/100% of spend. Spent so far: $0.50 | Member 3 |
+| Cost estimate | AWS Pricing Calculator | $4.53 a month for the running system ($54.36 a year); ways to reduce it in report section 10 | Member 2 |
+| Load testing | Locust (`scripts/loadtest.sh`) | 200 users × 4 min: 39,646 requests, 0 failures, p95 290 ms, Lambda scaled 0 → 67 | Member 3 |
 
 ## 7. Why we chose them
 

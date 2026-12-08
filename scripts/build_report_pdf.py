@@ -133,10 +133,16 @@ print_pdf(f"<!doctype html><html><head><meta charset='utf-8'><base href='{REPORT
           f"<body>{demo}</body></html>", ROOT / "deliverables" / "B_Live_Demo.pdf")
 # Technology stack: same style, with the architecture diagram.
 stack_md = (ROOT / "deliverables" / "Tech_Stack.md").read_text()
+for i, m in enumerate(team["members"], 1):   # show names once report/team.json has them
+    if m["name"]:
+        stack_md = stack_md.replace(f"Member {i}", f"{m['name']} (Member {i})")
 stack = markdown.markdown(stack_md, extensions=["tables", "fenced_code", "sane_lists"])
+stack = re.sub(r"<td>([^<]*Member \d\)?)</td>", r'<td class="own">\1</td>', stack)   # keep owner on one line
+stack = stack.replace("<th>Owner</th>", '<th class="own">Owner</th>')
 stack = stack.replace("<p>@@DIAGRAM@@</p>", '<figure><img src="architecture.svg" style="max-height:120mm">'
                       "<figcaption>Architecture as deployed (plan B + Vercel)</figcaption></figure>")
 print_pdf(f"<!doctype html><html><head><meta charset='utf-8'><base href='{REPORT.as_uri()}/'>"
-          f"<title>NYC Taxi at Scale: technology stack</title><style>{css}</style></head>"
+          f"<title>NYC Taxi at Scale: technology stack</title><style>{css}"
+          ".own { white-space: nowrap; }</style></head>"
           f"<body>{stack}</body></html>", ROOT / "deliverables" / "Tech_Stack.pdf")
 sys.exit(0)
