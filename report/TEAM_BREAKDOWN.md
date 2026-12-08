@@ -3,7 +3,7 @@
 Study guide for the **demo on Wednesday 9 Dec 2026**. Every member shows part of the live demo, explains their own part, and answers the examiner's questions on it. Anyone absent loses 2 marks. The demo is at most 10 minutes.
 
 - **Live app:** https://nyc-taxi-app.vercel.app (the AWS address https://2erexmbpld.execute-api.eu-north-1.amazonaws.com also works)
-- **Code:** https://github.com/Brazily13/nyc-taxi-at-scale (private: the examiner needs access, see the end)
+- **Code:** https://github.com/Brazily13/nyc-taxi-at-scale (public)
 - **Cloud:** AWS, Region eu-north-1 (Stockholm), AWS free plan ($100 credits)
 
 ---
@@ -194,5 +194,5 @@ Start the load test about 1 minute before Member 3's slot so the dashboard has d
 - [ ] **Names and student IDs, team number, project number:** fill them on the evaluation form and the report cover (`report/forms/SET472_Evaluation_Form_filled.pdf` has them blank so you can write them by hand).
 - [x] **Report updated to the live setup** (8 Dec): plan B and Vercel throughout, new architecture diagram, measured cloud numbers, live security checks (`report/security_checks_cloud.txt`), Athena cross-check passed for all 278 months (`report/athena_check_cloud.txt`), real spend $0.50.
 - [ ] **Screenshots for the report (4) and the Pricing Calculator export:** CloudWatch dashboard during a load test (Member 3), the alarm email (Member 3), a green Deploy run (Member 3), the AWS Pricing Calculator estimate for section 10.2 (Member 2). Each has a marked spot in `report/REPORT.md`.
-- [ ] **The repository is private:** add the examiner as a collaborator or make it public before the demo, otherwise the link on the form doesn't open.
+- [x] **Repository made public** (8 Dec), after checking its whole history for secrets: none found; a committed Terraform plan file holding the alert email was removed from the history first.
 - [ ] Each member: sign in on the live URL once on your own laptop, and rehearse your 3 minutes with a timer.
