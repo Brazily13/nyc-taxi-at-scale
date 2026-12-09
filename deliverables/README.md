@@ -11,7 +11,7 @@
 **Supporting documents**
 
 - **Technology stack** (front end, back end, data, security, ops, and why each was chosen): [Tech_Stack.pdf](Tech_Stack.pdf) / [Tech_Stack.md](Tech_Stack.md)
-- **Evaluation form:** student parts filled in; names, IDs, team number and project number are left to write by hand. [report/forms/SET472_Evaluation_Form_filled.pdf](../report/forms/SET472_Evaluation_Form_filled.pdf)
+- **Evaluation form:** student parts, names and IDs filled in; team number and project number are left to write by hand. [report/forms/SET472_Evaluation_Form_filled.pdf](../report/forms/SET472_Evaluation_Form_filled.pdf)
 - **Team study guide and equal 3-way split:** [report/TEAM_BREAKDOWN.pdf](../report/TEAM_BREAKDOWN.pdf)
 - **Testing and QA report (69 issues):** [report/QA_REPORT.md](../report/QA_REPORT.md)
 - **Security review:** [report/QA_SECURITY_REVIEW.md](../report/QA_SECURITY_REVIEW.md)

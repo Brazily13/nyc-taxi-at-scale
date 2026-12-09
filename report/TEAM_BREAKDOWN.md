@@ -191,7 +191,7 @@ Start the load test at 5:00 (about 1 minute before Member 3's slot) so the dashb
 
 ## 6. Before the demo (open items)
 
-- [ ] **Evaluation form:** names, IDs, team number and project number are blank on `report/forms/SET472_Evaluation_Form_filled.pdf`, to write by hand.
+- [ ] **Evaluation form:** names and IDs are filled in; team number and project number are blank on `report/forms/SET472_Evaluation_Form_filled.pdf`, to write by hand.
 - [x] **Report updated to the live setup** (8 Dec): plan B and Vercel throughout, new architecture diagram, measured cloud numbers, live security checks (`report/security_checks_cloud.txt`), Athena cross-check passed for all 278 months (`report/athena_check_cloud.txt`), real spend $0.50.
 - [x] **Report figures** (8 Dec): CloudWatch during the load test (Figure 2), the traffic-spike alarm firing (Figure 3) and a green Deploy run (Figure 4), in `report/figures/`.
 - [x] **AWS Pricing Calculator (Member 2):** section 10.2 scenario built at calculator.aws: $4.53/month, $54.36 for 12 months; screenshot is Figure 5 in `report/REPORT.md`.
