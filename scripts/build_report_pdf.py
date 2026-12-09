@@ -1,7 +1,9 @@
 """Build the deliverable PDFs with headless Chrome:
   deliverables/A_Report.pdf     from report/REPORT.md (cover page + report)
+  deliverables/A_Report_fillable.pdf  the same, with typeable name/ID fields (while report/team.json is blank)
   deliverables/B_Live_Demo.pdf  from deliverables/B_Live_Demo.md (demo run sheet)
   deliverables/Tech_Stack.pdf   from deliverables/Tech_Stack.md (technology stack)
+  report/TEAM_BREAKDOWN.pdf     from report/TEAM_BREAKDOWN.md (team study guide)
 
     pip install markdown            # once
     python scripts/build_report_pdf.py
@@ -58,10 +60,9 @@ cover = f"""
 </section>
 """
 
-# Fill member names into section 12 when they are known.
+# Section 12: the member's name when known, otherwise a short blank line (same as the cover).
 for i, m in enumerate(team["members"], 1):
-    if m["name"]:
-        body_md = body_md.replace(f"[Member {i}]", m["name"])
+    body_md = body_md.replace(f"[Member {i}]", html.escape(m["name"]) or '<span class="blank short"></span>')
 
 body = markdown.markdown(body_md, extensions=["tables", "fenced_code", "sane_lists"])
 # Figure captions: an image paragraph followed by an italic "Figure n" paragraph.
@@ -103,6 +104,7 @@ h2 + table, h3 + table, h2 + figure { break-before: avoid; }
 .cover .team td { height: 11mm; vertical-align: middle; }
 .cover .note { margin-top: 12mm; font-size: 8.6pt; color: #424a53; border-left: 3px solid #0b3d91; padding: 2pt 8pt; background: #f4f7fc; }
 .blank { display: inline-block; min-width: 45mm; border-bottom: 1px solid #8c959f; height: 1em; }
+.blank.short { min-width: 18mm; }
 """
 page = (f"<!doctype html><html><head><meta charset='utf-8'><base href='{REPORT.as_uri()}/'>"
         f"<title>NYC Taxi at Scale: team project report</title><style>{css}</style></head>"
@@ -123,6 +125,9 @@ def print_pdf(page_html: str, out: Path) -> None:
 
 
 print_pdf(page, OUT)
+# While names are blank, also make the fillable copy (deliverables/A_Report_fillable.pdf).
+if not any(m["name"] for m in team["members"]):
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "make_fillable_report.py")], check=False)
 
 # Demo run sheet: same style, no cover, checkboxes shown as boxes.
 demo_md = (ROOT / "deliverables" / "B_Live_Demo.md").read_text()
@@ -145,4 +150,15 @@ print_pdf(f"<!doctype html><html><head><meta charset='utf-8'><base href='{REPORT
           f"<title>NYC Taxi at Scale: technology stack</title><style>{css}"
           ".own { white-space: nowrap; }</style></head>"
           f"<body>{stack}</body></html>", ROOT / "deliverables" / "Tech_Stack.pdf")
+# Team breakdown (study guide): the ASCII sketch is replaced by the real diagram before section 3.
+tb_md = (REPORT / "TEAM_BREAKDOWN.md").read_text()
+tb_md = re.sub(r"```\nCity TLC website.*?```", "", tb_md, flags=re.S)
+tb_md = tb_md.replace("\n## 3. ", "\n@@DIAGRAM@@\n\n## 3. ", 1)
+tb = markdown.markdown(tb_md, extensions=["tables", "fenced_code", "sane_lists"])
+tb = tb.replace("<p>@@DIAGRAM@@</p>", '<figure><img src="architecture.svg" style="max-height:150mm">'
+                "<figcaption>Architecture as deployed (plan B)</figcaption></figure>")
+tb = tb.replace("[ ]", "&#9744;").replace("[x]", "&#9745;")
+print_pdf(f"<!doctype html><html><head><meta charset='utf-8'><base href='{REPORT.as_uri()}/'>"
+          f"<title>NYC Taxi at Scale: team breakdown</title><style>{css}</style></head>"
+          f"<body>{tb}</body></html>", REPORT / "TEAM_BREAKDOWN.pdf")
 sys.exit(0)

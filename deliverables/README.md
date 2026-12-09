@@ -2,7 +2,7 @@
 
 | | Deliverable | File |
 |---|---|---|
-| **A** | Written report (cover + 11 pages) | [A_Report.pdf](A_Report.pdf), built from [report/REPORT.md](../report/REPORT.md) |
+| **A** | Written report (cover + 11 pages) | [A_Report.pdf](A_Report.pdf), built from [report/REPORT.md](../report/REPORT.md). **To add names:** open [A_Report_fillable.pdf](A_Report_fillable.pdf), type the team number, project number, names and IDs on the cover (names also appear in section 12), then save; that saved file is the final version |
 | **B** | Live demo (10 min + 5 min Q&A): run sheet with timings, clicks, commands, fallbacks and who answers what | [B_Live_Demo.pdf](B_Live_Demo.pdf) / [B_Live_Demo.md](B_Live_Demo.md) |
 | **C** | Source code: Git repository with a README explaining how to deploy | https://github.com/Brazily13/nyc-taxi-at-scale ([README](../README.md), section 2 "Deploy to AWS") |
 

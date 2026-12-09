@@ -197,5 +197,5 @@ Start the load test at 5:00 (about 1 minute before Member 3's slot) so the dashb
 - [x] **AWS Pricing Calculator (Member 2):** section 10.2 scenario built at calculator.aws: $4.53/month, $54.36 for 12 months; screenshot is Figure 5 in `report/REPORT.md`.
 - [x] **Repository made public** (8 Dec), after checking its whole history for secrets: none found; a committed Terraform plan file holding the alert email was removed from the history first.
 - [x] **Deliverables folder** (8 Dec): `deliverables/A_Report.pdf` (cover + 11 pages), `deliverables/B_Live_Demo.pdf` (run sheet), and source code = the repo README. Dry run on 8 Dec: preflight 11/11, small live load test 0 failures, Athena demo query OK, `terraform plan` no changes.
-- [ ] Names and IDs into `report/team.json`, then `python scripts/build_report_pdf.py` to put them on the report cover.
+- [ ] Names and IDs on the report: type them into `deliverables/A_Report_fillable.pdf` (cover fields; names fill section 12 too) and save it as the final copy. Or put them in `report/team.json` and run `python scripts/build_report_pdf.py`.
 - [ ] Each member: sign in on the live URL once on your own laptop, and rehearse your 3 minutes with a timer.
