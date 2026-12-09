@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Team | [Member 1 name, student ID] (team leader) · [Member 2 name, student ID] · [Member 3 name, student ID] |
+| Team | Mohamed Hani Mohamed, 192200288 (team leader) · Hazem Mohamed, 192200106 · Mahmoud Ayman, 192200089 |
 | Course / instructor | SET 472 Cloud Computing · Dr. Cherry Aly |
 | Live app | **https://nyc-taxi-app.vercel.app** (also https://2erexmbpld.execute-api.eu-north-1.amazonaws.com) |
 | Source code | https://github.com/Brazily13/nyc-taxi-at-scale |
@@ -400,15 +400,15 @@ Scenario: data refreshed once a month (one full Spark run), about 1,000 dashboar
 
 | Member | Area | Contribution | Report sections |
 |---|---|---|---|
-| [Member 1] (team leader) | Data and big-data pipeline | Ingest to S3; Spark jobs `clean.py` and `aggregate.py`; Spark on EC2; Athena tables and validation; MapReduce comparison | 1, 2, 3, 4 |
-| [Member 2] | Application and security | FastAPI back end on Lambda and API Gateway; web dashboard; Cognito login; HTTPS, KMS and least-privilege IAM; Vercel front end; security review; cost estimate | 5, 10, 12 |
-| [Member 3] | Infrastructure, automation and operations | Terraform; GitHub Actions CI/CD; load test; CloudWatch dashboard, alarms, SNS and Budgets; testing and QA report | 6, 7, 8, 9, 11 |
+| Mohamed Hani Mohamed (team leader) | Data and big-data pipeline | Ingest to S3; Spark jobs `clean.py` and `aggregate.py`; Spark on EC2; Athena tables and validation; MapReduce comparison | 1, 2, 3, 4 |
+| Hazem Mohamed | Application and security | FastAPI back end on Lambda and API Gateway; web dashboard; Cognito login; HTTPS, KMS and least-privilege IAM; Vercel front end; security review; cost estimate | 5, 10, 12 |
+| Mahmoud Ayman | Infrastructure, automation and operations | Terraform; GitHub Actions CI/CD; load test; CloudWatch dashboard, alarms, SNS and Budgets; testing and QA report | 6, 7, 8, 9, 11 |
 
 ---
 
 ## Appendix A: how to run it
 
-- **Repository:** https://github.com/Brazily13/nyc-taxi-at-scale (README §1 for running locally, README §2 for deploying to AWS).
+- **Repository:** https://github.com/Brazily13/nyc-taxi-at-scale (README §1: run locally; §2: deploy to AWS).
 - **Local:** `scripts/dev.sh` (API + Cognito stand-in at http://localhost:8000; any email code works); tests `.venv/bin/pytest -q` (55); full data and rebuild `scripts/finish_data_and_rebuild.sh`.
 - **AWS, once (team leader):** `infra/bootstrap_aws.sh` → `terraform apply -var-file=prod.tfvars` → confirm the SNS email → `aws iam create-access-key --user-name nyc-taxi-ci` → GitHub secrets (the key) and variables (`terraform output github_variables`) → `gh secret set VERCEL_TOKEN --env production` and `scripts/enable_vercel.sh nyc-taxi-app`.
-- **AWS, then:** Actions → "Ingest TLC data to S3" → "Data pipeline" → push to `main` (Deploy). Remove everything with `terraform destroy` (and delete the Vercel project).
+- **Then:** Actions → Ingest → Data pipeline → push to `main` (Deploy). `terraform destroy` removes it all.
